@@ -1,0 +1,45 @@
++ set -u
++ set -o pipefail
++ id
++ '[' -z http://litellm-proxy:4000/v1 ']'
++ echo CRISP_API_BASE=http://litellm-proxy:4000/v1
++ echo CRISP_API_MODEL=
++++ dirname /usr/c2rust_execution/c2rust_commands.sh
+++ cd /usr/c2rust_execution
+++ pwd
++ local_upload_py=/usr/c2rust_execution/local_upload.py
+++ cd /tmp/tmpi4nt18df
+++ pwd
++ export CRISP_LOG_DIR=/tmp/tmpi4nt18df
++ CRISP_LOG_DIR=/tmp/tmpi4nt18df
++ uv run --project /opt/tractor-crisp /opt/tractor-crisp/scripts/test_eval.py --no-git --relax-implicit-none /tmp/tmp34zr58hd/cesmoak_convert_josh/test_case -- --llm-mode agent_rand_target --on-accept /usr/c2rust_execution/local_upload.py
+   Building crisp @ file:///opt/tractor-crisp
+      Built crisp @ file:///opt/tractor-crisp
+Uninstalled 1 package in 3ms
+Installed 1 package in 2ms
+error: transpile of driver failed
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
++ cd /tmp/tmp34zr58hd/cesmoak_convert_josh/test_case
++ crisp checkout
++ cd translated_rust
++ cargo generate-lockfile
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
++ mkdir -p /tmp/tmpi4nt18df
++ mv -v translated_rust/Cargo.lock translated_rust/Cargo.toml translated_rust/build.rs translated_rust/c2rust-bin-convert.rs translated_rust/lib.rs translated_rust/rust-toolchain.toml translated_rust/src /tmp/tmpi4nt18df
++ mv -v crisp.toml /tmp/tmpi4nt18df
++ mv -v crisp-storage /tmp/tmpi4nt18df
++ [[ -n 0 ]]
++ [[ -n 0 ]]
++ chown -R 0:0 /tmp/tmpi4nt18df

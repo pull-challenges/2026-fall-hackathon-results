@@ -1,0 +1,48 @@
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+Error executing job with overrides: ['filename=build-ninja/compile_commands.json', 'export_symbols=build-ninja/driver.symbols', 'source_priority=build-ninja/driver.sources']
+Traceback (most recent call last):
+  File "/home/ideas_execution/IDEAS/src/ideas/init.py", line 297, in main
+    init(
+  File "/home/ideas_execution/IDEAS/src/ideas/init.py", line 48, in init
+    asts = get_asts(compile_commands, valid_paths=source_priority)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/src/ideas/init.py", line 125, in get_asts
+    asts = [extract_info_c(tu) for tu in tus]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/src/ideas/init.py", line 125, in <listcomp>
+    asts = [extract_info_c(tu) for tu in tus]
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/src/ideas/ast.py", line 125, in extract_info_c
+    raise NotImplementedError()
+NotImplementedError
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+make[1]: *** [/home/ideas_execution/IDEAS/IDEAS.mk:218: translation.intel/driver/init.log] Error 1
+make: [Makefile:102: examples//tmp/tmp3tkyfoid/drake_box3d/translate] Error 2 (ignored)
+Error executing job with overrides: ['model.name=openai/Qwen/Qwen3-Coder-30B-A3B-Instruct', 'filename=translation.intel/driver/src/main.c']
+Traceback (most recent call last):
+  File "/home/ideas_execution/IDEAS/src/ideas/translate_recurrent.py", line 318, in main
+    pred = agent(cfg.filename, crate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/.venv/lib/python3.11/site-packages/dspy/utils/callback.py", line 326, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/.venv/lib/python3.11/site-packages/dspy/primitives/module.py", line 81, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/src/ideas/translate_recurrent.py", line 60, in forward
+    tu = TranslationUnit.from_source(filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ideas_execution/IDEAS/.venv/lib/python3.11/site-packages/clang/cindex.py", line 2837, in from_source
+    raise TranslationUnitLoadError("Error parsing translation unit.")
+clang.cindex.TranslationUnitLoadError: Error parsing translation unit.
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+make[1]: [/home/ideas_execution/IDEAS/IDEAS.mk:252: translation.intel/driver/translate.log] Error 1 (ignored)
+     Removed 0 files

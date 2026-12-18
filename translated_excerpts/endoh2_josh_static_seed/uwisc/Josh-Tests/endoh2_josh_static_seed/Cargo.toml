@@ -1,0 +1,16 @@
+[package]
+name = "_endoh2_josh_static_seed"
+version = "0.1.0"
+edition = "2021"
+
+[package.metadata]
+original_target_name = "_endoh2_josh_static_seed"
+
+[dependencies]
+libc = "0.2"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[workspace]

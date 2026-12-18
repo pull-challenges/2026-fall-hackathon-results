@@ -1,0 +1,15 @@
+[package]
+name = "_cesmoak_convert_josh"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+
+[workspace]
+
+[package.metadata]
+original_target_name = "_cesmoak_convert_josh"

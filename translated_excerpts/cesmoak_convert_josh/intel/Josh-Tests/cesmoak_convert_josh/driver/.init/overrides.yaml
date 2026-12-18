@@ -1,0 +1,3 @@
+- filename=build-ninja/compile_commands.json
+- export_symbols=build-ninja/driver.symbols
+- source_priority=build-ninja/driver.sources

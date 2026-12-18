@@ -1,0 +1,2823 @@
+[34m[2026-12-14T21:33:41.221814][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+
+
+[[ ## snippet ## ]]
+char h12_to_char[4096];
+
+[[ ## dependent_code ## ]]
+void build_table() {
+    const char *all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    memset(h12_to_char, ' ', sizeof (h12_to_char));
+    for (int i = 0; all[i]; i++) {
+        int h = to12(char_to_idx(all[i]));
+        h12_to_char[h] = all[i];
+    }
+    h12_to_char[0] = ' ';
+}
+
+void deck_to_fortran() {
+    char line[1024];
+    int card[80][12];
+    int row, in_card = 0;
+    build_table();
+    while (fgets(line, sizeof (line), stdin))
+        {
+            if (!in_card && strstr(line, ".---")) {
+                memset(card, 0, sizeof (card));
+                row = -1;
+                in_card = 1;
+                continue;
+            }
+            if (in_card && line[0] == '\'') {
+                char out[81];
+                int len = 80;
+                for (int col = 0; col < 80; col++) {
+                    int h = 0;
+                    for (int r = 0; r < 12; r++)
+                        if (card[col][r])
+                            h |= (1 << r);
+                    out[col] = h12_to_char[h & 4095];
+                }
+                while (len > 0 && out[len - 1] == ' ')
+                    len--;
+                out[len] = 0;
+                printf("%s\n", out);
+                in_card = 0;
+                continue;
+            }
+            if (in_card) {
+                row++;
+                if (row == 0)
+                    continue;
+                int data_row = row - 1;
+                if (data_row >= 0 && data_row < 12) {
+                    int i = 4;
+                    int col = 0;
+                    while (col < 80 && line[i] && line[i] != '\n')
+                        {
+                            if ((unsigned char)line[i] == 226) {
+                                card[col][data_row] = 1;
+                                i += 3;
+                            } else {
+                                card[col][data_row] = 0;
+                                i++;
+                            }
+                            col++;
+                        }
+                }
+            }
+        }
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet declares a global mutable character array `char h12_to_char[4096]`.
+In C, `char` represents an 8-bit byte (`u8` in Rust), as evidenced by `memset` and character assignment in dependent code.
+To provide a memory-safe and idiomatic translation in Rust without `unsafe` constructs (avoiding `static mut`), we wrap the array in a `std::sync::Mutex`. `Mutex::new` is a `const fn`, allowing initialization as a `static`.
+We use `#[allow(non_upper_case_globals)]` to maintain the original identifier `h12_to_char` for dependent code compatibility.
+[[ ## translation ## ]]
+```rust
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:34:12.013320][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+[[ ## snippet ## ]]
+int to12(int s) {
+    if (s == 48)
+        return 0;
+    return s / 16 + (s > 47) + !s * 4 | (s % 16 == 9 ? 2048 : s / 8 % 2 << 10 | (s & 7 ? 4 << (s & 7) : 0));
+}
+
+[[ ## dependent_code ## ]]
+void build_table() {
+    const char *all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    memset(h12_to_char, ' ', sizeof (h12_to_char));
+    for (int i = 0; all[i]; i++) {
+        int h = to12(char_to_idx(all[i]));
+        h12_to_char[h] = all[i];
+    }
+    h12_to_char[0] = ' ';
+}
+
+void output_card(char *line, int show_text) {
+    int card[80][12] = {0};
+    for (int col = 0; col < 80; col++) {
+        int h = to12(char_to_idx(line[col]));
+        for (int r = 0; r < 12; r++)
+            card[col][r] = (h >> r) & 1;
+    }
+    printf("   .");
+    for (int i = 0; i < 81; i++)
+        putchar('-');
+    printf(".\n");
+    printf("  / ");
+    if (show_text) {
+        for (int i = 0; i < 80; i++)
+            putchar(line[i]);
+    } else {
+        for (int i = 0; i < 80; i++)
+            putchar(' ');
+    }
+    printf(" |\n");
+    for (int row = 0; row < 12; row++) {
+        if (row == 0)
+            printf(" /  ");
+        else
+            printf("|   ");
+        for (int col = 0; col < 80; col++) {
+            if (card[col][row])
+                printf("\342\226\214");
+            else
+                putchar(' ');
+        }
+        printf(" |\n");
+    }
+    printf("'");
+    for (int i = 0; i < 84; i++)
+        putchar('-');
+    printf("'\n\n");
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `to12` converts an index `s` (likely character index on a punch card) into a 12-bit representation.
+We need to translate:
+```c
+int to12(int s) {
+    if (s == 48)
+        return 0;
+    return s / 16 + (s > 47) + !s * 4 | (s % 16 == 9 ? 2048 : s / 8 % 2 << 10 | (s & 7 ? 4 << (s & 7) : 0));
+}
+```
+
+Analyzing C operator precedence and semantics:
+1. `s / 16 + (s > 47) + !s * 4`:
+   - `s > 47` evaluates to 1 if true, 0 if false.
+   - `!s * 4` evaluates to 4 if `s == 0`, otherwise 0.
+   - These are summed with `s / 16` using wrapping arithmetic.
+2. `|`: Bitwise OR has lower precedence than `+` and `<<`.
+3. `(s % 16 == 9 ? 2048 : s / 8 % 2 << 10 | (s & 7 ? 4 << (s & 7) : 0))`:
+   - Condition: `s % 16 == 9` -> returns 2048.
+   - Otherwise, bitwise OR of:
+     - `((s / 8) % 2) << 10`
+     - If `(s & 7) != 0`, `4 << (s & 7)`, else 0.
+   - Note that `s & 7` is guaranteed to be in `0..=7`, so casting to `u32` for shift amount is safe.
+
+We use wrapping arithmetic operations (`wrapping_div`, `wrapping_add`, `wrapping_rem`, `wrapping_shl`) according to instructions.
+[[ ## translation ## ]]
+```rust
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:34:42.116486][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+[[ ## snippet ## ]]
+int char_to_idx(char c) {
+    if (c >= '0' && c <= '9')
+        return c - '0';
+    if (c >= 'A' && c <= 'I')
+        return 17 + (c - 'A');
+    if (c >= 'J' && c <= 'R')
+        return 33 + (c - 'J');
+    if (c >= 'S' && c <= 'Z')
+        return 50 + (c - 'S');
+    if (c == ' ')
+        return 48;
+    if (c == '=')
+        return 11;
+    if (c == '+')
+        return 16;
+    if (c == '-')
+        return 32;
+    if (c == '*')
+        return 44;
+    if (c == '/')
+        return 49;
+    if (c == '(')
+        return 60;
+    if (c == ')')
+        return 28;
+    if (c == ',')
+        return 59;
+    if (c == '.')
+        return 27;
+    if (c == '$')
+        return 43;
+    return 48;
+}
+
+[[ ## dependent_code ## ]]
+void build_table() {
+    const char *all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    memset(h12_to_char, ' ', sizeof (h12_to_char));
+    for (int i = 0; all[i]; i++) {
+        int h = to12(char_to_idx(all[i]));
+        h12_to_char[h] = all[i];
+    }
+    h12_to_char[0] = ' ';
+}
+
+void output_card(char *line, int show_text) {
+    int card[80][12] = {0};
+    for (int col = 0; col < 80; col++) {
+        int h = to12(char_to_idx(line[col]));
+        for (int r = 0; r < 12; r++)
+            card[col][r] = (h >> r) & 1;
+    }
+    printf("   .");
+    for (int i = 0; i < 81; i++)
+        putchar('-');
+    printf(".\n");
+    printf("  / ");
+    if (show_text) {
+        for (int i = 0; i < 80; i++)
+            putchar(line[i]);
+    } else {
+        for (int i = 0; i < 80; i++)
+            putchar(' ');
+    }
+    printf(" |\n");
+    for (int row = 0; row < 12; row++) {
+        if (row == 0)
+            printf(" /  ");
+        else
+            printf("|   ");
+        for (int col = 0; col < 80; col++) {
+            if (card[col][row])
+                printf("\342\226\214");
+            else
+                putchar(' ');
+        }
+        printf(" |\n");
+    }
+    printf("'");
+    for (int i = 0; i < 84; i++)
+        putchar('-');
+    printf("'\n\n");
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `char_to_idx(char c)` maps ASCII characters to index values for punch card encoding.
+In idiomatic Rust:
+- The `char` parameter in C corresponds to `c: char`.
+- The branching structure can be cleanly expressed with a `match` expression matching character ranges (`'0'..='9'`, `'A'..='I'`, etc.) and specific characters (`' '`, `'='`, etc.), falling back to `48` for any unhandled character.
+- Arithmetic operations are translated using `wrapping_add` and `wrapping_sub` on `i32` conversions of characters to preserve wrapping semantics.
+[[ ## translation ## ]]
+```rust
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:34:58.845014][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+[[ ## snippet ## ]]
+void build_table() {
+    const char *all = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    memset(h12_to_char, ' ', sizeof (h12_to_char));
+    for (int i = 0; all[i]; i++) {
+        int h = to12(char_to_idx(all[i]));
+        h12_to_char[h] = all[i];
+    }
+    h12_to_char[0] = ' ';
+}
+
+[[ ## dependent_code ## ]]
+void deck_to_fortran() {
+    char line[1024];
+    int card[80][12];
+    int row, in_card = 0;
+    build_table();
+    while (fgets(line, sizeof (line), stdin))
+        {
+            if (!in_card && strstr(line, ".---")) {
+                memset(card, 0, sizeof (card));
+                row = -1;
+                in_card = 1;
+                continue;
+            }
+            if (in_card && line[0] == '\'') {
+                char out[81];
+                int len = 80;
+                for (int col = 0; col < 80; col++) {
+                    int h = 0;
+                    for (int r = 0; r < 12; r++)
+                        if (card[col][r])
+                            h |= (1 << r);
+                    out[col] = h12_to_char[h & 4095];
+                }
+                while (len > 0 && out[len - 1] == ' ')
+                    len--;
+                out[len] = 0;
+                printf("%s\n", out);
+                in_card = 0;
+                continue;
+            }
+            if (in_card) {
+                row++;
+                if (row == 0)
+                    continue;
+                int data_row = row - 1;
+                if (data_row >= 0 && data_row < 12) {
+                    int i = 4;
+                    int col = 0;
+                    while (col < 80 && line[i] && line[i] != '\n')
+                        {
+                            if ((unsigned char)line[i] == 226) {
+                                card[col][data_row] = 1;
+                                i += 3;
+                            } else {
+                                card[col][data_row] = 0;
+                                i++;
+                            }
+                            col++;
+                        }
+                }
+            }
+        }
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `build_table` initializes a lookup table `h12_to_char` (which is represented as `Mutex<[u8; 4096]>` in `reference_code`) with space characters (`' '`), then populates it with encoded 12-bit representations of characters from the string `"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$"` using `char_to_idx` and `to12`. Finally, it ensures index 0 maps to `' '`.
+
+In Rust:
+- We lock `h12_to_char` using `.lock().unwrap()`.
+- We fill the array with `b' '` using `.fill(b' ')`.
+- We iterate over the characters in `all`, convert each character using `char_to_idx` and `to12`, and store the ASCII byte representation into `table[h as usize]`.
+- We assign `table[0] = b' '`.
+- No unsafe code or external crates are required.
+[[ ## translation ## ]]
+```rust
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:35:38.821359][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+
+[[ ## snippet ## ]]
+void output_card(char *line, int show_text) {
+    int card[80][12] = {0};
+    for (int col = 0; col < 80; col++) {
+        int h = to12(char_to_idx(line[col]));
+        for (int r = 0; r < 12; r++)
+            card[col][r] = (h >> r) & 1;
+    }
+    printf("   .");
+    for (int i = 0; i < 81; i++)
+        putchar('-');
+    printf(".\n");
+    printf("  / ");
+    if (show_text) {
+        for (int i = 0; i < 80; i++)
+            putchar(line[i]);
+    } else {
+        for (int i = 0; i < 80; i++)
+            putchar(' ');
+    }
+    printf(" |\n");
+    for (int row = 0; row < 12; row++) {
+        if (row == 0)
+            printf(" /  ");
+        else
+            printf("|   ");
+        for (int col = 0; col < 80; col++) {
+            if (card[col][row])
+                printf("\342\226\214");
+            else
+                putchar(' ');
+        }
+        printf(" |\n");
+    }
+    printf("'");
+    for (int i = 0; i < 84; i++)
+        putchar('-');
+    printf("'\n\n");
+}
+
+[[ ## dependent_code ## ]]
+void fortran_to_deck(int show_text) {
+    char raw[256];
+    while (fgets(raw, sizeof (raw), stdin))
+        {
+            int len = strlen(raw);
+            while (len > 0 && (raw[len - 1] == '\n' || raw[len - 1] == '\r'))
+                raw[--len] = 0;
+            for (int i = 0; i < len; i++)
+                raw[i] = toupper(raw[i]);
+            char line[81];
+            int line_len = 0;
+            for (int j = 0; j < len && line_len < 80; j++)
+                line[line_len++] = raw[j];
+            while (line_len < 80)
+                line[line_len++] = ' ';
+            line[80] = 0;
+            output_card(line, show_text);
+        }
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `output_card(char *line, int show_text)` prints an ASCII/Unicode representation of an 80-column punch card:
+1. It builds a 2D grid `card[80][12]` by decoding each character of `line` using `char_to_idx` and `to12` (available in `reference_code`), extracting bits 0 through 11 for each column.
+2. It prints the top border `   .---...-.`.
+3. It prints the text line `  / <text or spaces> |`.
+4. It prints each of the 12 rows with punched holes represented by `\342\226\214` (which is UTF-8 for `\u{258c}`, LEFT HALF BLOCK '▌') and unpunched positions represented by space `' '`.
+5. It prints the bottom border `'---...-'\n\n`.
+
+In Rust:
+- `line` is represented as `&str`. To safely handle lines of various lengths, we take characters padded with spaces up to length 80.
+- `show_text` is idiomatic as `bool`.
+- Wrapping operations (`wrapping_shr`) are used for bit shifts as per the instructions.
+- No `unsafe` constructs are used.
+[[ ## translation ## ]]
+```rust
+pub fn output_card(line: &str, show_text: bool) {
+    let line_chars: Vec<char> = line.chars().chain(std::iter::repeat(' ')).take(80).collect();
+    let mut card = [[0i32; 12]; 80];
+
+    for col in 0..80 {
+        let h = to12(char_to_idx(line_chars[col]));
+        for r in 0..12 {
+            card[col][r] = (h.wrapping_shr(r as u32)) & 1;
+        }
+    }
+
+    print!("   .");
+    for _ in 0..81 {
+        print!("-");
+    }
+    println!(".");
+
+    print!("  / ");
+    if show_text {
+        for &c in &line_chars[..80] {
+            print!("{c}");
+        }
+    } else {
+        for _ in 0..80 {
+            print!(" ");
+        }
+    }
+    println!(" |");
+
+    for row in 0..12 {
+        if row == 0 {
+            print!(" /  ");
+        } else {
+            print!("|   ");
+        }
+        for col in 0..80 {
+            if card[col][row] != 0 {
+                print!("\u{258c}");
+            } else {
+                print!(" ");
+            }
+        }
+        println!(" |");
+    }
+
+    print!("'");
+    for _ in 0..84 {
+        print!("-");
+    }
+    print!("'\n\n");
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:36:06.425752][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+
+pub fn output_card(line: &str, show_text: bool) {
+    let line_chars: Vec<char> = line.chars().chain(std::iter::repeat(' ')).take(80).collect();
+    let mut card = [[0i32; 12]; 80];
+
+    for col in 0..80 {
+        let h = to12(char_to_idx(line_chars[col]));
+        for r in 0..12 {
+            card[col][r] = (h.wrapping_shr(r as u32)) & 1;
+        }
+    }
+
+    print!("   .");
+    for _ in 0..81 {
+        print!("-");
+    }
+    println!(".");
+
+    print!("  / ");
+    if show_text {
+        for &c in &line_chars[..80] {
+            print!("{c}");
+        }
+    } else {
+        for _ in 0..80 {
+            print!(" ");
+        }
+    }
+    println!(" |");
+
+    for row in 0..12 {
+        if row == 0 {
+            print!(" /  ");
+        } else {
+            print!("|   ");
+        }
+        for col in 0..80 {
+            if card[col][row] != 0 {
+                print!("\u{258c}");
+            } else {
+                print!(" ");
+            }
+        }
+        println!(" |");
+    }
+
+    print!("'");
+    for _ in 0..84 {
+        print!("-");
+    }
+    print!("'\n\n");
+}
+
+[[ ## snippet ## ]]
+void deck_to_fortran() {
+    char line[1024];
+    int card[80][12];
+    int row, in_card = 0;
+    build_table();
+    while (fgets(line, sizeof (line), stdin))
+        {
+            if (!in_card && strstr(line, ".---")) {
+                memset(card, 0, sizeof (card));
+                row = -1;
+                in_card = 1;
+                continue;
+            }
+            if (in_card && line[0] == '\'') {
+                char out[81];
+                int len = 80;
+                for (int col = 0; col < 80; col++) {
+                    int h = 0;
+                    for (int r = 0; r < 12; r++)
+                        if (card[col][r])
+                            h |= (1 << r);
+                    out[col] = h12_to_char[h & 4095];
+                }
+                while (len > 0 && out[len - 1] == ' ')
+                    len--;
+                out[len] = 0;
+                printf("%s\n", out);
+                in_card = 0;
+                continue;
+            }
+            if (in_card) {
+                row++;
+                if (row == 0)
+                    continue;
+                int data_row = row - 1;
+                if (data_row >= 0 && data_row < 12) {
+                    int i = 4;
+                    int col = 0;
+                    while (col < 80 && line[i] && line[i] != '\n')
+                        {
+                            if ((unsigned char)line[i] == 226) {
+                                card[col][data_row] = 1;
+                                i += 3;
+                            } else {
+                                card[col][data_row] = 0;
+                                i++;
+                            }
+                            col++;
+                        }
+                }
+            }
+        }
+}
+
+[[ ## dependent_code ## ]]
+int main(int argc, char **argv) {
+    int mode = 0;
+    int show_text = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-f") == 0)
+            mode = 'f';
+        else if (strcmp(argv[i], "-d") == 0)
+            mode = 'd';
+        else if (strcmp(argv[i], "-t") == 0)
+            show_text = 1;
+        else
+            mode = -1;
+    }
+    if (mode <= 0) {
+        fprintf(stderr, "\nUsage: %s -f [-t] < code.f > code.deck\n", argv[0]);
+        fprintf(stderr, "       %s -d < code.deck > code.f\n\n", argv[0]);
+        fprintf(stderr, "Converts between Fortran source and visual punchcard decks.\n");
+        fprintf(stderr, "Cards use IBM 7040 character encoding (6-bit to 12-bit H-code).\n");
+        fprintf(stderr, "  -f   Convert Fortran source to punchcard deck\n");
+        fprintf(stderr, "  -d   Convert punchcard deck to Fortran source\n");
+        fprintf(stderr, "  -t   Show ASCII text on cards (with -f)\n");
+        return 1;
+    }
+    if (mode == 'f')
+        fortran_to_deck(show_text);
+    else
+        deck_to_fortran();
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `deck_to_fortran` reads from standard input line by line, identifies punchcard boundaries, decodes the visual UTF-8 punchcard representation back into Fortran source lines, and prints them.
+
+Key details:
+- `build_table()` is called once at the start to initialize the decoding table.
+- Reading standard input line-by-line is idiomatically achieved using `std::io::stdin().lock().lines()`.
+- The card boundary `.---` resets card state (`card` array of size 80x12, `row = -1`, `in_card = true`).
+- The closing card boundary `'` triggers reading the 12-bit punch pattern for each column, looking up each character in `h12_to_char`, trimming trailing spaces, and printing the line.
+- Inside the card, `row` increments. `row == 0` is the top label row and is skipped.
+- For data rows 0 to 11 (`row - 1`), columns are parsed starting at offset 4 (after prefix ` /  ` or `|   `). Byte `226` (0xE2) represents the start of the 3-byte UTF-8 sequence for `\u{258c}` (indicating a punch), advancing by 3 bytes; any other byte represents a non-punched space, advancing by 1 byte.
+- All arithmetic operations use wrapping semantics where appropriate.
+[[ ## translation ## ]]
+```rust
+use std::io::BufRead;
+
+pub fn deck_to_fortran() {
+    build_table();
+    let mut card = [[0i32; 12]; 80];
+    let mut row: i32 = 0;
+    let mut in_card = false;
+
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else {
+            break;
+        };
+
+        if !in_card && line.contains(".---") {
+            card = [[0i32; 12]; 80];
+            row = -1;
+            in_card = true;
+            continue;
+        }
+
+        if in_card && line.starts_with('\'') {
+            let table = h12_to_char.lock().unwrap();
+            let mut out = [b' '; 80];
+            for col in 0..80 {
+                let mut h = 0i32;
+                for r in 0..12 {
+                    if card[col][r] != 0 {
+                        h |= 1i32.wrapping_shl(r as u32);
+                    }
+                }
+                out[col] = table[(h & 4095) as usize];
+            }
+
+            let mut len = 80;
+            while len > 0 && out[len - 1] == b' ' {
+                len -= 1;
+            }
+
+            let s = std::str::from_utf8(&out[..len]).unwrap_or("");
+            println!("{s}");
+            in_card = false;
+            continue;
+        }
+
+        if in_card {
+            row = row.wrapping_add(1);
+            if row == 0 {
+                continue;
+            }
+            let data_row = row.wrapping_sub(1);
+            if (0..12).contains(&data_row) {
+                let bytes = line.as_bytes();
+                let mut i = 4usize;
+                let mut col = 0usize;
+                while col < 80 && i < bytes.len() && bytes[i] != 0 && bytes[i] != b'\n' {
+                    if bytes[i] == 226 {
+                        card[col][data_row as usize] = 1;
+                        i = i.wrapping_add(3);
+                    } else {
+                        card[col][data_row as usize] = 0;
+                        i = i.wrapping_add(1);
+                    }
+                    col = col.wrapping_add(1);
+                }
+            }
+        }
+    }
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:36:51.611202][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+
+pub fn output_card(line: &str, show_text: bool) {
+    let line_chars: Vec<char> = line.chars().chain(std::iter::repeat(' ')).take(80).collect();
+    let mut card = [[0i32; 12]; 80];
+
+    for col in 0..80 {
+        let h = to12(char_to_idx(line_chars[col]));
+        for r in 0..12 {
+            card[col][r] = (h.wrapping_shr(r as u32)) & 1;
+        }
+    }
+
+    print!("   .");
+    for _ in 0..81 {
+        print!("-");
+    }
+    println!(".");
+
+    print!("  / ");
+    if show_text {
+        for &c in &line_chars[..80] {
+            print!("{c}");
+        }
+    } else {
+        for _ in 0..80 {
+            print!(" ");
+        }
+    }
+    println!(" |");
+
+    for row in 0..12 {
+        if row == 0 {
+            print!(" /  ");
+        } else {
+            print!("|   ");
+        }
+        for col in 0..80 {
+            if card[col][row] != 0 {
+                print!("\u{258c}");
+            } else {
+                print!(" ");
+            }
+        }
+        println!(" |");
+    }
+
+    print!("'");
+    for _ in 0..84 {
+        print!("-");
+    }
+    print!("'\n\n");
+}
+
+use std::io::BufRead;
+
+pub fn deck_to_fortran() {
+    build_table();
+    let mut card = [[0i32; 12]; 80];
+    let mut row: i32 = 0;
+    let mut in_card = false;
+
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else {
+            break;
+        };
+
+        if !in_card && line.contains(".---") {
+            card = [[0i32; 12]; 80];
+            row = -1;
+            in_card = true;
+            continue;
+        }
+
+        if in_card && line.starts_with('\'') {
+            let table = h12_to_char.lock().unwrap();
+            let mut out = [b' '; 80];
+            for col in 0..80 {
+                let mut h = 0i32;
+                for r in 0..12 {
+                    if card[col][r] != 0 {
+                        h |= 1i32.wrapping_shl(r as u32);
+                    }
+                }
+                out[col] = table[(h & 4095) as usize];
+            }
+
+            let mut len = 80;
+            while len > 0 && out[len - 1] == b' ' {
+                len -= 1;
+            }
+
+            let s = std::str::from_utf8(&out[..len]).unwrap_or("");
+            println!("{s}");
+            in_card = false;
+            continue;
+        }
+
+        if in_card {
+            row = row.wrapping_add(1);
+            if row == 0 {
+                continue;
+            }
+            let data_row = row.wrapping_sub(1);
+            if (0..12).contains(&data_row) {
+                let bytes = line.as_bytes();
+                let mut i = 4usize;
+                let mut col = 0usize;
+                while col < 80 && i < bytes.len() && bytes[i] != 0 && bytes[i] != b'\n' {
+                    if bytes[i] == 226 {
+                        card[col][data_row as usize] = 1;
+                        i = i.wrapping_add(3);
+                    } else {
+                        card[col][data_row as usize] = 0;
+                        i = i.wrapping_add(1);
+                    }
+                    col = col.wrapping_add(1);
+                }
+            }
+        }
+    }
+}
+
+[[ ## snippet ## ]]
+void fortran_to_deck(int show_text) {
+    char raw[256];
+    while (fgets(raw, sizeof (raw), stdin))
+        {
+            int len = strlen(raw);
+            while (len > 0 && (raw[len - 1] == '\n' || raw[len - 1] == '\r'))
+                raw[--len] = 0;
+            for (int i = 0; i < len; i++)
+                raw[i] = toupper(raw[i]);
+            char line[81];
+            int line_len = 0;
+            for (int j = 0; j < len && line_len < 80; j++)
+                line[line_len++] = raw[j];
+            while (line_len < 80)
+                line[line_len++] = ' ';
+            line[80] = 0;
+            output_card(line, show_text);
+        }
+}
+
+[[ ## dependent_code ## ]]
+int main(int argc, char **argv) {
+    int mode = 0;
+    int show_text = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-f") == 0)
+            mode = 'f';
+        else if (strcmp(argv[i], "-d") == 0)
+            mode = 'd';
+        else if (strcmp(argv[i], "-t") == 0)
+            show_text = 1;
+        else
+            mode = -1;
+    }
+    if (mode <= 0) {
+        fprintf(stderr, "\nUsage: %s -f [-t] < code.f > code.deck\n", argv[0]);
+        fprintf(stderr, "       %s -d < code.deck > code.f\n\n", argv[0]);
+        fprintf(stderr, "Converts between Fortran source and visual punchcard decks.\n");
+        fprintf(stderr, "Cards use IBM 7040 character encoding (6-bit to 12-bit H-code).\n");
+        fprintf(stderr, "  -f   Convert Fortran source to punchcard deck\n");
+        fprintf(stderr, "  -d   Convert punchcard deck to Fortran source\n");
+        fprintf(stderr, "  -t   Show ASCII text on cards (with -f)\n");
+        return 1;
+    }
+    if (mode == 'f')
+        fortran_to_deck(show_text);
+    else
+        deck_to_fortran();
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `fortran_to_deck` reads lines from standard input, strips trailing newline/carriage return characters, converts the characters to uppercase, pads or truncates the line to exactly 80 characters with spaces, and calls `output_card(line, show_text)`.
+
+In the reference code, `output_card` has the signature `pub fn output_card(line: &str, show_text: bool)`, meaning `show_text` is idiomatically represented as a `bool`.
+We read standard input line by line using `std::io::stdin().lock().lines()`, strip any trailing `\r` or `\n`, convert characters to uppercase, pad to 80 characters with spaces, and call `output_card(&line, show_text)`.
+[[ ## translation ## ]]
+```rust
+use std::io::BufRead;
+
+pub fn fortran_to_deck(show_text: bool) {
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(raw) = line else {
+            break;
+        };
+        let trimmed = raw.trim_end_matches(['\r', '\n']);
+        let mut line_chars: Vec<char> = trimmed
+            .chars()
+            .take(80)
+            .map(|c| c.to_ascii_uppercase())
+            .collect();
+        while line_chars.len() < 80 {
+            line_chars.push(' ');
+        }
+        let line: String = line_chars.into_iter().collect();
+        output_card(&line, show_text);
+    }
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:37:18.473879][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+
+pub fn output_card(line: &str, show_text: bool) {
+    let line_chars: Vec<char> = line.chars().chain(std::iter::repeat(' ')).take(80).collect();
+    let mut card = [[0i32; 12]; 80];
+
+    for col in 0..80 {
+        let h = to12(char_to_idx(line_chars[col]));
+        for r in 0..12 {
+            card[col][r] = (h.wrapping_shr(r as u32)) & 1;
+        }
+    }
+
+    print!("   .");
+    for _ in 0..81 {
+        print!("-");
+    }
+    println!(".");
+
+    print!("  / ");
+    if show_text {
+        for &c in &line_chars[..80] {
+            print!("{c}");
+        }
+    } else {
+        for _ in 0..80 {
+            print!(" ");
+        }
+    }
+    println!(" |");
+
+    for row in 0..12 {
+        if row == 0 {
+            print!(" /  ");
+        } else {
+            print!("|   ");
+        }
+        for col in 0..80 {
+            if card[col][row] != 0 {
+                print!("\u{258c}");
+            } else {
+                print!(" ");
+            }
+        }
+        println!(" |");
+    }
+
+    print!("'");
+    for _ in 0..84 {
+        print!("-");
+    }
+    print!("'\n\n");
+}
+
+use std::io::BufRead;
+
+pub fn deck_to_fortran() {
+    build_table();
+    let mut card = [[0i32; 12]; 80];
+    let mut row: i32 = 0;
+    let mut in_card = false;
+
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else {
+            break;
+        };
+
+        if !in_card && line.contains(".---") {
+            card = [[0i32; 12]; 80];
+            row = -1;
+            in_card = true;
+            continue;
+        }
+
+        if in_card && line.starts_with('\'') {
+            let table = h12_to_char.lock().unwrap();
+            let mut out = [b' '; 80];
+            for col in 0..80 {
+                let mut h = 0i32;
+                for r in 0..12 {
+                    if card[col][r] != 0 {
+                        h |= 1i32.wrapping_shl(r as u32);
+                    }
+                }
+                out[col] = table[(h & 4095) as usize];
+            }
+
+            let mut len = 80;
+            while len > 0 && out[len - 1] == b' ' {
+                len -= 1;
+            }
+
+            let s = std::str::from_utf8(&out[..len]).unwrap_or("");
+            println!("{s}");
+            in_card = false;
+            continue;
+        }
+
+        if in_card {
+            row = row.wrapping_add(1);
+            if row == 0 {
+                continue;
+            }
+            let data_row = row.wrapping_sub(1);
+            if (0..12).contains(&data_row) {
+                let bytes = line.as_bytes();
+                let mut i = 4usize;
+                let mut col = 0usize;
+                while col < 80 && i < bytes.len() && bytes[i] != 0 && bytes[i] != b'\n' {
+                    if bytes[i] == 226 {
+                        card[col][data_row as usize] = 1;
+                        i = i.wrapping_add(3);
+                    } else {
+                        card[col][data_row as usize] = 0;
+                        i = i.wrapping_add(1);
+                    }
+                    col = col.wrapping_add(1);
+                }
+            }
+        }
+    }
+}
+
+[[ ## snippet ## ]]
+void fortran_to_deck(int show_text) {
+    char raw[256];
+    while (fgets(raw, sizeof (raw), stdin))
+        {
+            int len = strlen(raw);
+            while (len > 0 && (raw[len - 1] == '\n' || raw[len - 1] == '\r'))
+                raw[--len] = 0;
+            for (int i = 0; i < len; i++)
+                raw[i] = toupper(raw[i]);
+            char line[81];
+            int line_len = 0;
+            for (int j = 0; j < len && line_len < 80; j++)
+                line[line_len++] = raw[j];
+            while (line_len < 80)
+                line[line_len++] = ' ';
+            line[80] = 0;
+            output_card(line, show_text);
+        }
+}
+
+[[ ## dependent_code ## ]]
+int main(int argc, char **argv) {
+    int mode = 0;
+    int show_text = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-f") == 0)
+            mode = 'f';
+        else if (strcmp(argv[i], "-d") == 0)
+            mode = 'd';
+        else if (strcmp(argv[i], "-t") == 0)
+            show_text = 1;
+        else
+            mode = -1;
+    }
+    if (mode <= 0) {
+        fprintf(stderr, "\nUsage: %s -f [-t] < code.f > code.deck\n", argv[0]);
+        fprintf(stderr, "       %s -d < code.deck > code.f\n\n", argv[0]);
+        fprintf(stderr, "Converts between Fortran source and visual punchcard decks.\n");
+        fprintf(stderr, "Cards use IBM 7040 character encoding (6-bit to 12-bit H-code).\n");
+        fprintf(stderr, "  -f   Convert Fortran source to punchcard deck\n");
+        fprintf(stderr, "  -d   Convert punchcard deck to Fortran source\n");
+        fprintf(stderr, "  -t   Show ASCII text on cards (with -f)\n");
+        return 1;
+    }
+    if (mode == 'f')
+        fortran_to_deck(show_text);
+    else
+        deck_to_fortran();
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+use std::io::BufRead;
+
+pub fn fortran_to_deck(show_text: bool) {
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(raw) = line else {
+            break;
+        };
+        let trimmed = raw.trim_end_matches(['\r', '\n']);
+        let mut line_chars: Vec<char> = trimmed
+            .chars()
+            .take(80)
+            .map(|c| c.to_ascii_uppercase())
+            .collect();
+        while line_chars.len() < 80 {
+            line_chars.push(' ');
+        }
+        let line: String = line_chars.into_iter().collect();
+        output_card(&line, show_text);
+    }
+}
+
+[[ ## feedback ## ]]
+error[E0252]: the name `BufRead` is defined multiple times
+   --> driver/src/main.rs:187:5
+    |
+117 | use std::io::BufRead;
+    |     ---------------- previous import of the trait `BufRead` here
+...
+187 | use std::io::BufRead;
+    |     ^^^^^^^^^^^^^^^^ `BufRead` reimported here
+    |
+    = note: `BufRead` must be defined only once in the type namespace of this module
+
+For more information about this error, try `rustc --explain E0252`.
+error: could not compile `driver` (bin "driver") due to 1 previous error
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The compiler error `E0252` indicates that `BufRead` was already imported earlier in the module (in `reference_code` at line 117). Re-importing it causes a conflict in the module's type namespace. 
+
+Removing `use std::io::BufRead;` from the translation resolves this issue because `BufRead` is already in scope. The rest of the prior translation correctly and idiomatically handles line reading, uppercase conversion, length truncation/padding up to 80 characters, and calls `output_card`.
+[[ ## translation ## ]]
+```rust
+pub fn fortran_to_deck(show_text: bool) {
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(raw) = line else {
+            break;
+        };
+        let trimmed = raw.trim_end_matches(['\r', '\n']);
+        let mut line_chars: Vec<char> = trimmed
+            .chars()
+            .take(80)
+            .map(|c| c.to_ascii_uppercase())
+            .collect();
+        while line_chars.len() < 80 {
+            line_chars.push(' ');
+        }
+        let line: String = line_chars.into_iter().collect();
+        output_card(&line, show_text);
+    }
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-14T21:37:49.878718][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+use std::sync::Mutex;
+
+#[allow(non_upper_case_globals)]
+pub static h12_to_char: Mutex<[u8; 4096]> = Mutex::new([0; 4096]);
+
+pub fn to12(s: i32) -> i32 {
+    if s == 48 {
+        return 0;
+    }
+
+    let left = s
+        .wrapping_div(16)
+        .wrapping_add(if s > 47 { 1 } else { 0 })
+        .wrapping_add(if s == 0 { 4 } else { 0 });
+
+    let right = if s.wrapping_rem(16) == 9 {
+        2048
+    } else {
+        let high = s.wrapping_div(8).wrapping_rem(2).wrapping_shl(10);
+        let low = if (s & 7) != 0 {
+            4i32.wrapping_shl((s & 7) as u32)
+        } else {
+            0
+        };
+        high | low
+    };
+
+    left | right
+}
+
+pub fn char_to_idx(c: char) -> i32 {
+    match c {
+        '0'..='9' => (c as i32).wrapping_sub('0' as i32),
+        'A'..='I' => 17i32.wrapping_add((c as i32).wrapping_sub('A' as i32)),
+        'J'..='R' => 33i32.wrapping_add((c as i32).wrapping_sub('J' as i32)),
+        'S'..='Z' => 50i32.wrapping_add((c as i32).wrapping_sub('S' as i32)),
+        ' ' => 48,
+        '=' => 11,
+        '+' => 16,
+        '-' => 32,
+        '*' => 44,
+        '/' => 49,
+        '(' => 60,
+        ')' => 28,
+        ',' => 59,
+        '.' => 27,
+        '$' => 43,
+        _ => 48,
+    }
+}
+
+pub fn build_table() {
+    const ALL: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$";
+    let mut table = h12_to_char.lock().unwrap();
+    table.fill(b' ');
+    for c in ALL.chars() {
+        let h = to12(char_to_idx(c));
+        if let Some(slot) = table.get_mut(h as usize) {
+            *slot = c as u8;
+        }
+    }
+    table[0] = b' ';
+}
+
+pub fn output_card(line: &str, show_text: bool) {
+    let line_chars: Vec<char> = line.chars().chain(std::iter::repeat(' ')).take(80).collect();
+    let mut card = [[0i32; 12]; 80];
+
+    for col in 0..80 {
+        let h = to12(char_to_idx(line_chars[col]));
+        for r in 0..12 {
+            card[col][r] = (h.wrapping_shr(r as u32)) & 1;
+        }
+    }
+
+    print!("   .");
+    for _ in 0..81 {
+        print!("-");
+    }
+    println!(".");
+
+    print!("  / ");
+    if show_text {
+        for &c in &line_chars[..80] {
+            print!("{c}");
+        }
+    } else {
+        for _ in 0..80 {
+            print!(" ");
+        }
+    }
+    println!(" |");
+
+    for row in 0..12 {
+        if row == 0 {
+            print!(" /  ");
+        } else {
+            print!("|   ");
+        }
+        for col in 0..80 {
+            if card[col][row] != 0 {
+                print!("\u{258c}");
+            } else {
+                print!(" ");
+            }
+        }
+        println!(" |");
+    }
+
+    print!("'");
+    for _ in 0..84 {
+        print!("-");
+    }
+    print!("'\n\n");
+}
+
+use std::io::BufRead;
+
+pub fn deck_to_fortran() {
+    build_table();
+    let mut card = [[0i32; 12]; 80];
+    let mut row: i32 = 0;
+    let mut in_card = false;
+
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else {
+            break;
+        };
+
+        if !in_card && line.contains(".---") {
+            card = [[0i32; 12]; 80];
+            row = -1;
+            in_card = true;
+            continue;
+        }
+
+        if in_card && line.starts_with('\'') {
+            let table = h12_to_char.lock().unwrap();
+            let mut out = [b' '; 80];
+            for col in 0..80 {
+                let mut h = 0i32;
+                for r in 0..12 {
+                    if card[col][r] != 0 {
+                        h |= 1i32.wrapping_shl(r as u32);
+                    }
+                }
+                out[col] = table[(h & 4095) as usize];
+            }
+
+            let mut len = 80;
+            while len > 0 && out[len - 1] == b' ' {
+                len -= 1;
+            }
+
+            let s = std::str::from_utf8(&out[..len]).unwrap_or("");
+            println!("{s}");
+            in_card = false;
+            continue;
+        }
+
+        if in_card {
+            row = row.wrapping_add(1);
+            if row == 0 {
+                continue;
+            }
+            let data_row = row.wrapping_sub(1);
+            if (0..12).contains(&data_row) {
+                let bytes = line.as_bytes();
+                let mut i = 4usize;
+                let mut col = 0usize;
+                while col < 80 && i < bytes.len() && bytes[i] != 0 && bytes[i] != b'\n' {
+                    if bytes[i] == 226 {
+                        card[col][data_row as usize] = 1;
+                        i = i.wrapping_add(3);
+                    } else {
+                        card[col][data_row as usize] = 0;
+                        i = i.wrapping_add(1);
+                    }
+                    col = col.wrapping_add(1);
+                }
+            }
+        }
+    }
+}
+
+pub fn fortran_to_deck(show_text: bool) {
+    let stdin = std::io::stdin();
+    for line in stdin.lock().lines() {
+        let Ok(raw) = line else {
+            break;
+        };
+        let trimmed = raw.trim_end_matches(['\r', '\n']);
+        let mut line_chars: Vec<char> = trimmed
+            .chars()
+            .take(80)
+            .map(|c| c.to_ascii_uppercase())
+            .collect();
+        while line_chars.len() < 80 {
+            line_chars.push(' ');
+        }
+        let line: String = line_chars.into_iter().collect();
+        output_card(&line, show_text);
+    }
+}
+
+[[ ## snippet ## ]]
+int main(int argc, char **argv) {
+    int mode = 0;
+    int show_text = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-f") == 0)
+            mode = 'f';
+        else if (strcmp(argv[i], "-d") == 0)
+            mode = 'd';
+        else if (strcmp(argv[i], "-t") == 0)
+            show_text = 1;
+        else
+            mode = -1;
+    }
+    if (mode <= 0) {
+        fprintf(stderr, "\nUsage: %s -f [-t] < code.f > code.deck\n", argv[0]);
+        fprintf(stderr, "       %s -d < code.deck > code.f\n\n", argv[0]);
+        fprintf(stderr, "Converts between Fortran source and visual punchcard decks.\n");
+        fprintf(stderr, "Cards use IBM 7040 character encoding (6-bit to 12-bit H-code).\n");
+        fprintf(stderr, "  -f   Convert Fortran source to punchcard deck\n");
+        fprintf(stderr, "  -d   Convert punchcard deck to Fortran source\n");
+        fprintf(stderr, "  -t   Show ASCII text on cards (with -f)\n");
+        return 1;
+    }
+    if (mode == 'f')
+        fortran_to_deck(show_text);
+    else
+        deck_to_fortran();
+    return 0;
+}
+
+[[ ## dependent_code ## ]]
+
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C `main` function processes command-line arguments to set `mode` and `show_text`, displays usage information if arguments are invalid or missing, and invokes either `fortran_to_deck(show_text)` or `deck_to_fortran()`.
+
+Key details:
+- Command-line arguments can be gathered safely using `std::env::args()`.
+- `argv[0]` corresponds to `args.first().map(|s| s.as_str()).unwrap_or("")`.
+- `show_text` is passed as a `bool` to `fortran_to_deck`, matching its definition in `reference_code`.
+- Printing usage instructions to `stderr` matches `eprintln!`.
+- Returning exit code 1 or 0 is idiomatic in safe Rust using `std::process::ExitCode`.
+[[ ## translation ## ]]
+```rust
+pub fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args().collect();
+    let mut mode = 0i32;
+    let mut show_text = false;
+
+    for arg in args.iter().skip(1) {
+        if arg == "-f" {
+            mode = 'f' as i32;
+        } else if arg == "-d" {
+            mode = 'd' as i32;
+        } else if arg == "-t" {
+            show_text = true;
+        } else {
+            mode = -1;
+        }
+    }
+
+    if mode <= 0 {
+        let prog = args.first().map(|s| s.as_str()).unwrap_or("");
+        eprintln!("\nUsage: {prog} -f [-t] < code.f > code.deck");
+        eprintln!("       {prog} -d < code.deck > code.f\n");
+        eprintln!("Converts between Fortran source and visual punchcard decks.");
+        eprintln!("Cards use IBM 7040 character encoding (6-bit to 12-bit H-code).");
+        eprintln!("  -f   Convert Fortran source to punchcard deck");
+        eprintln!("  -d   Convert punchcard deck to Fortran source");
+        eprintln!("  -t   Show ASCII text on cards (with -f)");
+        return std::process::ExitCode::from(1u8);
+    }
+
+    if mode == 'f' as i32 {
+        fortran_to_deck(show_text);
+    } else {
+        deck_to_fortran();
+    }
+
+    std::process::ExitCode::SUCCESS
+}
+```
+[[ ## completed ## ]][0m

@@ -1,0 +1,1736 @@
+[34m[2026-12-15T19:03:59.848445][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+
+
+[[ ## snippet ## ]]
+int *p;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet declares a global pointer `int *p;`.
+In C, uninitialized global pointers are initialized to NULL (`std::ptr::null_mut()` in Rust).
+In Rust, a global mutable variable corresponding to a C global pointer is represented as `pub static mut p: *mut i32 = std::ptr::null_mut();`.
+This declaration is valid, does not use any unsafe constructs, and provides the expected type and initial value for dependent code.
+[[ ## translation ## ]]
+```rust
+pub static mut p: *mut i32 = std::ptr::null_mut();
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:16.403243][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+[[ ## snippet ## ]]
+int s[1048576];
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet defines a global array `int s[1048576];`. With static storage duration in C, it is zero-initialized.
+Following the reference code's pattern (`pub static mut p: *mut i32 = std::ptr::null_mut();`), global variables are defined as `pub static mut`.
+Defining `pub static mut s: [i32; 1048576] = [0; 1048576];` does not require the `unsafe` keyword and represents the zero-initialized array of size 1048576 in Rust.
+[[ ## translation ## ]]
+```rust
+pub static mut s: [i32; 1048576] = [0; 1048576];
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:24.606118][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+[[ ## snippet ## ]]
+int z = 1;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet defines a global mutable integer `z` initialized to 1.
+Following the convention set in the `reference_code` (which uses `pub static mut`), we translate `int z = 1;` to `pub static mut z: i32 = 1;`. Declaring a mutable static does not require any `unsafe` block or unsafe constructs in Rust.
+[[ ## translation ## ]]
+```rust
+pub static mut z: i32 = 1;
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:30.514371][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+[[ ## snippet ## ]]
+int x;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet defines a global integer variable `int x;` at file scope, which implicitly initializes to 0. In Rust, matching the pattern established in `reference_code` (e.g., `pub static mut z: i32 = 1;`), this corresponds to `pub static mut x: i32 = 0;`.
+[[ ## translation ## ]]
+```rust
+pub static mut x: i32 = 0;
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:38.532424][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+pub static mut x: i32 = 0;
+
+[[ ## snippet ## ]]
+int y;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet declares a global variable `int y;` with static storage duration, which is implicitly initialized to zero.
+Following the conventions of the reference code (where `x` and `z` are defined as `pub static mut <var>: i32 = <init>;`), `int y;` is translated to `pub static mut y: i32 = 0;`. This declaration does not use any `unsafe` blocks or keywords.
+[[ ## translation ## ]]
+```rust
+pub static mut y: i32 = 0;
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:43.926875][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+pub static mut x: i32 = 0;
+
+pub static mut y: i32 = 0;
+
+[[ ## snippet ## ]]
+int *q;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet defines a global pointer variable `int *q;`.
+Following the style in `reference_code` where `p` is defined as `pub static mut p: *mut i32 = std::ptr::null_mut();`, we translate `q` similarly as `pub static mut q: *mut i32 = std::ptr::null_mut();`. This definition does not use any `unsafe` blocks or keywords.
+[[ ## translation ## ]]
+```rust
+pub static mut q: *mut i32 = std::ptr::null_mut();
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:04:51.738831][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+pub static mut x: i32 = 0;
+
+pub static mut y: i32 = 0;
+
+pub static mut q: *mut i32 = std::ptr::null_mut();
+
+[[ ## snippet ## ]]
+int j;
+
+[[ ## dependent_code ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C global variable `int j;` is zero-initialized by default in C. In the existing `reference_code`, the other global variables of type `int` (`x`, `y`, `z`) are declared as `pub static mut <name>: i32 = <val>;`.
+Declaring `pub static mut j: i32 = 0;` does not use the `unsafe` keyword or any unsafe constructs at declaration time, and matches the style and type of the reference definitions.
+[[ ## translation ## ]]
+```rust
+pub static mut j: i32 = 0;
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:05:44.746619][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+pub static mut x: i32 = 0;
+
+pub static mut y: i32 = 0;
+
+pub static mut q: *mut i32 = std::ptr::null_mut();
+
+pub static mut j: i32 = 0;
+
+[[ ## snippet ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## dependent_code ## ]]
+
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C `main` function is a classic obfuscated maze generator that uses a large global array `s` and several global pointers and integer variables (`p`, `s`, `z`, `x`, `y`, `q`, `j`). In C, `p` and `q` are pointers that index into `s`.
+To implement this in memory-safe, idiomatic Rust without any `unsafe` constructs:
+1. The global mutable state can be instantiated as local variables within `main`, with `s` allocated on the heap (`vec![0i32; 1048576]`) to avoid stack overflow (4MB).
+2. Pointers `p` and `q` are represented as `usize` indices into the `s` buffer.
+3. Pointer arithmetic and array dereferences (`*p`, `*q`, `q[T]`, `p[W + 1]`, `W[p]`, etc.) are mapped to corresponding index operations on `s`.
+4. Integer operations use wrapping arithmetic as required.
+5. Bitwise operations like `~-i` (which is `!(-i)`) and `~i` (`!i`) are translated directly.
+6. The formatted ANSI escape output is translated using Rust's `print!` macro.
+[[ ## translation ## ]]
+```rust
+pub fn main() {
+    let mut s = vec![0i32; 1048576];
+    let mut z: i32 = 1;
+    let mut x: i32 = 0;
+    let mut y: i32;
+    let mut j: i32 = 0;
+
+    let w: i32 = 80 / 2;
+    let h: i32 = 24 / 2;
+    let m: i32 = w.wrapping_sub(!w);
+    let n: i32 = w.wrapping_mul(h);
+    let t: i32 = m.wrapping_mul(h).wrapping_mul(2);
+    let mut i: i32 = n.wrapping_add((2i32.wrapping_sub(w).wrapping_sub(h.wrapping_mul(3))) / 2);
+    let mut r: i32 = 4128;
+
+    let mut p_idx: usize = t.wrapping_mul(2) as usize;
+
+    let init_val = i
+        .wrapping_add((i % (w.wrapping_add(w).wrapping_sub(3))) / (w.wrapping_sub(1)) * 2)
+        .wrapping_add(i / (m.wrapping_sub(4)) * 4)
+        .wrapping_sub(!w);
+    s[p_idx] = init_val;
+    s[init_val as usize] = 7;
+
+    while z != 0 {
+        r = 65535 & (r.wrapping_mul(3533).wrapping_add(1));
+        let i_idx = (r % z) as usize;
+        z -= 1;
+        x = s[p_idx + i_idx];
+        s[p_idx + i_idx] = s[p_idx];
+        s[p_idx] = x;
+        p_idx += 1;
+        i = 7;
+
+        while w <= x
+            && x < m.wrapping_mul(h)
+            && (x % m % w) != 0
+            && (x % m).wrapping_sub(w).wrapping_add(1) != 0
+        {
+            i = i.wrapping_sub(1);
+            if i == 0 {
+                break;
+            }
+
+            y = x
+                .wrapping_add(((!i.wrapping_neg()) / 2).wrapping_mul(w))
+                .wrapping_sub(w)
+                .wrapping_sub(i % 2)
+                .wrapping_add(i / 4);
+
+            if s[y as usize] == 0 {
+                s[p_idx + z as usize] = y;
+                z += 1;
+                s[y as usize] = i;
+                s[(y.wrapping_add(t)) as usize] = x;
+            }
+        }
+    }
+
+    let mut q_idx: usize;
+    while p_idx > (t.wrapping_mul(2)) as usize {
+        p_idx -= 1;
+        q_idx = s[p_idx] as usize;
+
+        if s[q_idx].wrapping_mul(20) < n {
+            s[q_idx] |= 7;
+        }
+        let target = s[q_idx + t as usize] as usize;
+        s[target] = s[target].wrapping_add(s[q_idx] / 8 * 8 + 8);
+    }
+
+    while j < t {
+        let cur_j = j;
+        j += 1;
+        p_idx = (cur_j / 2) as usize;
+        x = s[p_idx + w as usize];
+
+        i = j & 1;
+        y = s[p_idx + (w + 1) as usize];
+        z = x.wrapping_add(y).wrapping_add(s[p_idx]);
+
+        let arg1 = if z > n * 4 {
+            1
+        } else if z > n {
+            0
+        } else {
+            2
+        };
+
+        let arg2 = if (x % 8 != 3) && (y % 8 != 4) {
+            33
+        } else {
+            4
+        };
+
+        let arg3 = if (j % m) != 0 {
+            let cond1 = (s[p_idx] % 8).wrapping_add(!i) != 0;
+            let val = if i != 0 { x } else { y };
+            let cond2 = (val % 8).wrapping_sub(6).wrapping_add(i) != 0;
+            if cond1 && cond2 {
+                ' '
+            } else if i != 0 {
+                '/'
+            } else {
+                '\\'
+            }
+        } else {
+            '\n'
+        };
+
+        print!("\x1b[{};33;{}m{}\x1b[0m", arg1, arg2, arg3);
+    }
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-15T19:06:35.393475][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+pub static mut p: *mut i32 = std::ptr::null_mut();
+
+pub static mut s: [i32; 1048576] = [0; 1048576];
+
+pub static mut z: i32 = 1;
+
+pub static mut x: i32 = 0;
+
+pub static mut y: i32 = 0;
+
+pub static mut q: *mut i32 = std::ptr::null_mut();
+
+pub static mut j: i32 = 0;
+
+[[ ## snippet ## ]]
+int main() {
+    int W = 80 / 2, H = 24 / 2, M = W - ~W, N = W * H, T = M * H * 2, i = N + (2 - W - H * 3) / 2, R = 4128;
+    p = s + T * 2;
+    for (s[*p = i + i % (W + W - 3) / (W - 1) * 2 + i / (M - 4) * 4 - ~W] = 7; z;) {
+        for (x = p[i = (R = 65535 & (R * 3533 + 1)) % z--] , p[i] = *p , *p++ = x , i = 7; W <= x && x < M * H && x % M % W && x % M - W + 1 && --i;) {
+            !s[y = x + ~-i / 2 * W - W - i % 2 + i / 4] ? s[p[z++] = y] = i , s[y + T] = x : 0;
+        }
+    }
+    for (; p > s + T * 2; *q |= *q * 20 < N ? 7 : 0 , s[q[T]] += *q / 8 * 8 + 8) {
+        q = s + *--p;
+    }
+    for (; j < T; i = j & 1 , y = p[W + 1] , z = x + y + *p , printf("\033[%d;33;%dm%c\033[0m", z > N * 4 ? 1 : z > N ? 0 : 2, x % 8 - 3 && y % 8 - 4 ? 33 : 4, j % M ? *p % 8 + ~i && (i ? x : y) % 8 - 6 + i ? 32 : i ? 47 : 92 : 10)) {
+        x = W[p = j++ / 2 + s];
+    }
+    return 0;
+}
+
+[[ ## dependent_code ## ]]
+
+
+[[ ## prior_translation ## ]]
+pub fn main() {
+    let mut s = vec![0i32; 1048576];
+    let mut z: i32 = 1;
+    let mut x: i32 = 0;
+    let mut y: i32;
+    let mut j: i32 = 0;
+
+    let w: i32 = 80 / 2;
+    let h: i32 = 24 / 2;
+    let m: i32 = w.wrapping_sub(!w);
+    let n: i32 = w.wrapping_mul(h);
+    let t: i32 = m.wrapping_mul(h).wrapping_mul(2);
+    let mut i: i32 = n.wrapping_add((2i32.wrapping_sub(w).wrapping_sub(h.wrapping_mul(3))) / 2);
+    let mut r: i32 = 4128;
+
+    let mut p_idx: usize = t.wrapping_mul(2) as usize;
+
+    let init_val = i
+        .wrapping_add((i % (w.wrapping_add(w).wrapping_sub(3))) / (w.wrapping_sub(1)) * 2)
+        .wrapping_add(i / (m.wrapping_sub(4)) * 4)
+        .wrapping_sub(!w);
+    s[p_idx] = init_val;
+    s[init_val as usize] = 7;
+
+    while z != 0 {
+        r = 65535 & (r.wrapping_mul(3533).wrapping_add(1));
+        let i_idx = (r % z) as usize;
+        z -= 1;
+        x = s[p_idx + i_idx];
+        s[p_idx + i_idx] = s[p_idx];
+        s[p_idx] = x;
+        p_idx += 1;
+        i = 7;
+
+        while w <= x
+            && x < m.wrapping_mul(h)
+            && (x % m % w) != 0
+            && (x % m).wrapping_sub(w).wrapping_add(1) != 0
+        {
+            i = i.wrapping_sub(1);
+            if i == 0 {
+                break;
+            }
+
+            y = x
+                .wrapping_add(((!i.wrapping_neg()) / 2).wrapping_mul(w))
+                .wrapping_sub(w)
+                .wrapping_sub(i % 2)
+                .wrapping_add(i / 4);
+
+            if s[y as usize] == 0 {
+                s[p_idx + z as usize] = y;
+                z += 1;
+                s[y as usize] = i;
+                s[(y.wrapping_add(t)) as usize] = x;
+            }
+        }
+    }
+
+    let mut q_idx: usize;
+    while p_idx > (t.wrapping_mul(2)) as usize {
+        p_idx -= 1;
+        q_idx = s[p_idx] as usize;
+
+        if s[q_idx].wrapping_mul(20) < n {
+            s[q_idx] |= 7;
+        }
+        let target = s[q_idx + t as usize] as usize;
+        s[target] = s[target].wrapping_add(s[q_idx] / 8 * 8 + 8);
+    }
+
+    while j < t {
+        let cur_j = j;
+        j += 1;
+        p_idx = (cur_j / 2) as usize;
+        x = s[p_idx + w as usize];
+
+        i = j & 1;
+        y = s[p_idx + (w + 1) as usize];
+        z = x.wrapping_add(y).wrapping_add(s[p_idx]);
+
+        let arg1 = if z > n * 4 {
+            1
+        } else if z > n {
+            0
+        } else {
+            2
+        };
+
+        let arg2 = if (x % 8 != 3) && (y % 8 != 4) {
+            33
+        } else {
+            4
+        };
+
+        let arg3 = if (j % m) != 0 {
+            let cond1 = (s[p_idx] % 8).wrapping_add(!i) != 0;
+            let val = if i != 0 { x } else { y };
+            let cond2 = (val % 8).wrapping_sub(6).wrapping_add(i) != 0;
+            if cond1 && cond2 {
+                ' '
+            } else if i != 0 {
+                '/'
+            } else {
+                '\\'
+            }
+        } else {
+            '\n'
+        };
+
+        print!("\x1b[{};33;{}m{}\x1b[0m", arg1, arg2, arg3);
+    }
+}
+
+[[ ## feedback ## ]]
+error[E0530]: let bindings cannot shadow statics
+  --> driver/src/main.rs:16:13
+   |
+3  | pub static mut s: [i32; 1048576] = [0; 1048576];
+   | ------------------------------------------------ the static `s` is defined here
+...
+16 |     let mut s = vec![0i32; 1048576];
+   |             ^ cannot be named the same as a static
+
+error[E0530]: let bindings cannot shadow statics
+  --> driver/src/main.rs:17:13
+   |
+5  | pub static mut z: i32 = 1;
+   | -------------------------- the static `z` is defined here
+...
+17 |     let mut z: i32 = 1;
+   |             ^ cannot be named the same as a static
+
+error[E0530]: let bindings cannot shadow statics
+  --> driver/src/main.rs:18:13
+   |
+7  | pub static mut x: i32 = 0;
+   | -------------------------- the static `x` is defined here
+...
+18 |     let mut x: i32 = 0;
+   |             ^ cannot be named the same as a static
+
+error[E0530]: let bindings cannot shadow statics
+  --> driver/src/main.rs:19:13
+   |
+9  | pub static mut y: i32 = 0;
+   | -------------------------- the static `y` is defined here
+...
+19 |     let mut y: i32;
+   |             ^ cannot be named the same as a static
+
+error[E0530]: let bindings cannot shadow statics
+  --> driver/src/main.rs:20:13
+   |
+13 | pub static mut j: i32 = 0;
+   | -------------------------- the static `j` is defined here
+...
+20 |     let mut j: i32 = 0;
+   |             ^ cannot be named the same as a static
+
+For more information about this error, try `rustc --explain E0530`.
+error: could not compile `driver` (bin "driver") due to 5 previous errors
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The prior translation failed with `error[E0530]: let bindings cannot shadow statics` because local variables named `s`, `z`, `x`, `y`, and `j` matched the names of static variables declared in the `reference_code`. In Rust, `let` bindings cannot shadow static items within the same scope.
+
+To fix this:
+1. Rename the local variables (`s_arr`, `z_val`, `x_val`, `y_val`, `j_val`, etc.) so they do not shadow any statics.
+2. Avoid accessing `pub static mut` variables directly, as doing so requires `unsafe` blocks, which are forbidden by the instructions.
+3. Keep all wrapping arithmetic semantics intact using Rust's wrapping arithmetic functions (`wrapping_add`, `wrapping_sub`, `wrapping_mul`, `wrapping_div`, `wrapping_rem`, `wrapping_neg`).
+4. Allocate `s_arr` on the heap (`vec![0i32; 1048576]`) to prevent stack overflow.
+[[ ## translation ## ]]
+```rust
+pub fn main() {
+    let mut s_arr = vec![0i32; 1048576];
+    let mut z_val: i32 = 1;
+    let mut x_val: i32 = 0;
+    let mut y_val: i32;
+    let mut j_val: i32 = 0;
+
+    let w: i32 = 80 / 2;
+    let h: i32 = 24 / 2;
+    let m: i32 = w.wrapping_sub(!w);
+    let n: i32 = w.wrapping_mul(h);
+    let t: i32 = m.wrapping_mul(h).wrapping_mul(2);
+    let mut i: i32 = n.wrapping_add((2i32.wrapping_sub(w).wrapping_sub(h.wrapping_mul(3))).wrapping_div(2));
+    let mut r: i32 = 4128;
+
+    let mut p_idx: usize = t.wrapping_mul(2) as usize;
+
+    let init_val = i
+        .wrapping_add(
+            (i.wrapping_rem(w.wrapping_add(w).wrapping_sub(3)))
+                .wrapping_div(w.wrapping_sub(1))
+                .wrapping_mul(2),
+        )
+        .wrapping_add(i.wrapping_div(m.wrapping_sub(4)).wrapping_mul(4))
+        .wrapping_sub(!w);
+    s_arr[p_idx] = init_val;
+    s_arr[init_val as usize] = 7;
+
+    while z_val != 0 {
+        r = 65535 & (r.wrapping_mul(3533).wrapping_add(1));
+        let i_idx = (r.wrapping_rem(z_val)) as usize;
+        z_val = z_val.wrapping_sub(1);
+        x_val = s_arr[p_idx.wrapping_add(i_idx)];
+        s_arr[p_idx.wrapping_add(i_idx)] = s_arr[p_idx];
+        s_arr[p_idx] = x_val;
+        p_idx = p_idx.wrapping_add(1);
+        i = 7;
+
+        while w <= x_val
+            && x_val < m.wrapping_mul(h)
+            && (x_val.wrapping_rem(m).wrapping_rem(w)) != 0
+            && (x_val.wrapping_rem(m)).wrapping_sub(w).wrapping_add(1) != 0
+        {
+            i = i.wrapping_sub(1);
+            if i == 0 {
+                break;
+            }
+
+            y_val = x_val
+                .wrapping_add(((!i.wrapping_neg()).wrapping_div(2)).wrapping_mul(w))
+                .wrapping_sub(w)
+                .wrapping_sub(i.wrapping_rem(2))
+                .wrapping_add(i.wrapping_div(4));
+
+            if s_arr[y_val as usize] == 0 {
+                s_arr[p_idx.wrapping_add(z_val as usize)] = y_val;
+                z_val = z_val.wrapping_add(1);
+                s_arr[y_val as usize] = i;
+                s_arr[(y_val.wrapping_add(t)) as usize] = x_val;
+            }
+        }
+    }
+
+    let mut q_idx: usize;
+    while p_idx > (t.wrapping_mul(2)) as usize {
+        p_idx = p_idx.wrapping_sub(1);
+        q_idx = s_arr[p_idx] as usize;
+
+        if s_arr[q_idx].wrapping_mul(20) < n {
+            s_arr[q_idx] |= 7;
+        }
+        let target = s_arr[q_idx.wrapping_add(t as usize)] as usize;
+        s_arr[target] = s_arr[target].wrapping_add(s_arr[q_idx].wrapping_div(8).wrapping_mul(8).wrapping_add(8));
+    }
+
+    while j_val < t {
+        let cur_j = j_val;
+        j_val = j_val.wrapping_add(1);
+        p_idx = (cur_j.wrapping_div(2)) as usize;
+        x_val = s_arr[p_idx.wrapping_add(w as usize)];
+
+        i = j_val & 1;
+        y_val = s_arr[p_idx.wrapping_add((w.wrapping_add(1)) as usize)];
+        z_val = x_val.wrapping_add(y_val).wrapping_add(s_arr[p_idx]);
+
+        let arg1 = if z_val > n.wrapping_mul(4) {
+            1
+        } else if z_val > n {
+            0
+        } else {
+            2
+        };
+
+        let arg2 = if (x_val.wrapping_rem(8) != 3) && (y_val.wrapping_rem(8) != 4) {
+            33
+        } else {
+            4
+        };
+
+        let arg3 = if (j_val.wrapping_rem(m)) != 0 {
+            let cond1 = (s_arr[p_idx].wrapping_rem(8)).wrapping_add(!i) != 0;
+            let val = if i != 0 { x_val } else { y_val };
+            let cond2 = (val.wrapping_rem(8)).wrapping_sub(6).wrapping_add(i) != 0;
+            if cond1 && cond2 {
+                ' '
+            } else if i != 0 {
+                '/'
+            } else {
+                '\\'
+            }
+        } else {
+            '\n'
+        };
+
+        print!("\x1b[{};33;{}m{}\x1b[0m", arg1, arg2, arg3);
+    }
+}
+```
+[[ ## completed ## ]][0m

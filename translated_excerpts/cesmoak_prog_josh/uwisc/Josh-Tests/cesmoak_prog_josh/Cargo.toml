@@ -1,0 +1,17 @@
+[package]
+name = "_cesmoak_prog_josh"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+num-complex = "0.4"
+libc = "0.2"
+
+[package.metadata]
+original_target_name = "_cesmoak_prog_josh"
+
+[workspace]

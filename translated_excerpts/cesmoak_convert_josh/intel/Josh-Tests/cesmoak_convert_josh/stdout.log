@@ -1,0 +1,80 @@
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+cmake -S test_case -B build-ninja -G Ninja \
+      -DCMAKE_BUILD_TYPE=Debug \
+      -DCMAKE_C_FLAGS_DEBUG="-g -O0" \
+      -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="/home/ideas_execution/IDEAS/extract_info.cmake" \
+      -DCMAKE_C_FLAGS="-w" \
+      -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting targets ...
+--   Found EXECUTABLE driver
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh/build-ninja
+cmake --build build-ninja --target all 2> build-ninja/build.log
+[1/2] Building C object CMakeFiles/driver.dir/src/convert.c.o
+[2/2] Linking C executable driver
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+mkdir -p translation.intel
+echo -n "[workspace]\nresolver = \"3\"" > translation.intel/Cargo.toml
+cargo new --quiet --bin --vcs=none translation.intel/driver
+cargo add --quiet --manifest-path translation.intel/driver/Cargo.toml --dev assert_cmd@2.0.17 ntest@0.9.3 predicates@3.1.3
+cargo add --quiet --manifest-path translation.intel/driver/Cargo.toml openssl@0.10.75
+uv run python -m ideas.init filename=build-ninja/compile_commands.json \
+                            export_symbols=build-ninja/driver.symbols \
+                            source_priority=build-ninja/driver.sources \
+                            hydra.output_subdir=.init \
+                            hydra.run.dir=translation.intel/driver
+[2026-12-14 21:33:20,091][ideas.preprocess][INFO] - Found 8 symbols in build-ninja/compile_commands.json!
+[2026-12-14 21:33:20,125][ideas.preprocess][INFO] - Prepared translation in /home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh/translation.intel/driver
+uv run python -m ideas.translate_recurrent model.name=openai/Qwen/Qwen3-Coder-30B-A3B-Instruct \
+                                      filename=translation.intel/driver/src/main.c \
+                                      hydra.output_subdir=.translate \
+                                      hydra.job.name=translate \
+                                      hydra.run.dir=translation.intel/driver max_iters=8
+[2026-12-14 21:33:23,473][ideas.translate][INFO] - Saving results to /home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh/translation.intel/driver
+[2026-12-14 21:33:23,853][ideas.translate][INFO] - Translating `c:@h12_to_char` ...
+[2026-12-14 21:33:41,214][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:33:47,028][ideas.translate][INFO] - Translated `c:@h12_to_char` ...
+[2026-12-14 21:33:47,028][ideas.translate][INFO] - Translating `c:@F@to12` ...
+[2026-12-14 21:34:12,011][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:34:12,158][ideas.translate][INFO] - Translated `c:@F@to12` ...
+[2026-12-14 21:34:12,158][ideas.translate][INFO] - Translating `c:@F@char_to_idx` ...
+[2026-12-14 21:34:42,115][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:34:42,261][ideas.translate][INFO] - Translated `c:@F@char_to_idx` ...
+[2026-12-14 21:34:42,261][ideas.translate][INFO] - Translating `c:@F@build_table` ...
+[2026-12-14 21:34:58,843][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:34:58,981][ideas.translate][INFO] - Translated `c:@F@build_table` ...
+[2026-12-14 21:34:58,982][ideas.translate][INFO] - Translating `c:@F@output_card` ...
+[2026-12-14 21:35:38,819][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:35:38,968][ideas.translate][INFO] - Translated `c:@F@output_card` ...
+[2026-12-14 21:35:38,968][ideas.translate][INFO] - Translating `c:@F@deck_to_fortran` ...
+[2026-12-14 21:36:06,424][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:36:06,588][ideas.translate][INFO] - Translated `c:@F@deck_to_fortran` ...
+[2026-12-14 21:36:06,588][ideas.translate][INFO] - Translating `c:@F@fortran_to_deck` ...
+[2026-12-14 21:36:51,607][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:37:18,471][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:37:18,655][ideas.translate][INFO] - Translated `c:@F@fortran_to_deck` ...
+[2026-12-14 21:37:18,655][ideas.translate][INFO] - Translating `c:@F@main` ...
+[2026-12-14 21:37:49,876][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-14 21:37:50,188][ideas.translate][INFO] - Translated `c:@F@main` ...
+[2026-12-14 21:37:50,190][ideas.translate][INFO] - Saved translation to /home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh/translation.intel/driver/src/main.rs
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+make[1]: Nothing to be done for 'cmake'.
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'
+make[1]: Nothing to be done for 'wrapper'.
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmprdrpk_eo/cesmoak_convert_josh'

@@ -1,0 +1,8 @@
+(list of 10) pointer at: 0x63519e56e340
+(list of 5) pointer at: 0x63519e56f3a0
+(list of 5') pointer at: 0x63519e56f400
+Delta (5 - 10): 4192 bytes
+Delta (5' - 5): 96 bytes
+(list of new 5) pointer at: 0x63519e56f460
+Delta (new 5 - old 5): 192 bytes
+Delta (new 5 - old 5'): 96 bytes

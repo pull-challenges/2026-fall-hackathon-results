@@ -1,0 +1,80 @@
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+cmake -S test_case -B build-ninja -G Ninja \
+      -DCMAKE_BUILD_TYPE=Debug \
+      -DCMAKE_C_FLAGS_DEBUG="-g -O0" \
+      -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES="/home/ideas_execution/IDEAS/extract_info.cmake" \
+      -DCMAKE_C_FLAGS="-w" \
+      -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting targets ...
+--   Found EXECUTABLE driver
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed/build-ninja
+cmake --build build-ninja --target all 2> build-ninja/build.log
+[1/2] Building C object CMakeFiles/driver.dir/src/prog.c.o
+[2/2] Linking C executable driver
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+mkdir -p translation.intel
+echo -n "[workspace]\nresolver = \"3\"" > translation.intel/Cargo.toml
+cargo new --quiet --bin --vcs=none translation.intel/driver
+cargo add --quiet --manifest-path translation.intel/driver/Cargo.toml --dev assert_cmd@2.0.17 ntest@0.9.3 predicates@3.1.3
+cargo add --quiet --manifest-path translation.intel/driver/Cargo.toml openssl@0.10.75
+uv run python -m ideas.init filename=build-ninja/compile_commands.json \
+                            export_symbols=build-ninja/driver.symbols \
+                            source_priority=build-ninja/driver.sources \
+                            hydra.output_subdir=.init \
+                            hydra.run.dir=translation.intel/driver
+[2026-12-15 19:03:23,945][ideas.preprocess][INFO] - Found 8 symbols in build-ninja/compile_commands.json!
+[2026-12-15 19:03:23,977][ideas.preprocess][INFO] - Prepared translation in /home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed/translation.intel/driver
+uv run python -m ideas.translate_recurrent model.name=openai/Qwen/Qwen3-Coder-30B-A3B-Instruct \
+                                      filename=translation.intel/driver/src/main.c \
+                                      hydra.output_subdir=.translate \
+                                      hydra.job.name=translate \
+                                      hydra.run.dir=translation.intel/driver max_iters=8
+[2026-12-15 19:03:27,494][ideas.translate][INFO] - Saving results to /home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed/translation.intel/driver
+[2026-12-15 19:03:27,822][ideas.translate][INFO] - Translating `c:@p` ...
+[2026-12-15 19:03:59,840][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:06,263][ideas.translate][INFO] - Translated `c:@p` ...
+[2026-12-15 19:04:06,264][ideas.translate][INFO] - Translating `c:@s` ...
+[2026-12-15 19:04:16,401][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:16,550][ideas.translate][INFO] - Translated `c:@s` ...
+[2026-12-15 19:04:16,550][ideas.translate][INFO] - Translating `c:@z` ...
+[2026-12-15 19:04:24,604][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:24,749][ideas.translate][INFO] - Translated `c:@z` ...
+[2026-12-15 19:04:24,749][ideas.translate][INFO] - Translating `c:@x` ...
+[2026-12-15 19:04:30,512][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:30,676][ideas.translate][INFO] - Translated `c:@x` ...
+[2026-12-15 19:04:30,676][ideas.translate][INFO] - Translating `c:@y` ...
+[2026-12-15 19:04:38,530][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:38,680][ideas.translate][INFO] - Translated `c:@y` ...
+[2026-12-15 19:04:38,681][ideas.translate][INFO] - Translating `c:@q` ...
+[2026-12-15 19:04:43,925][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:44,069][ideas.translate][INFO] - Translated `c:@q` ...
+[2026-12-15 19:04:44,069][ideas.translate][INFO] - Translating `c:@j` ...
+[2026-12-15 19:04:51,737][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:04:51,876][ideas.translate][INFO] - Translated `c:@j` ...
+[2026-12-15 19:04:51,876][ideas.translate][INFO] - Translating `c:@F@main` ...
+[2026-12-15 19:05:44,742][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:06:35,392][httpx][INFO] - HTTP Request: POST http://litellm-proxy:4000/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-15 19:06:35,585][ideas.translate][INFO] - Translated `c:@F@main` ...
+[2026-12-15 19:06:35,586][ideas.translate][INFO] - Saved translation to /home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed/translation.intel/driver/src/main.rs
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+make[1]: Nothing to be done for 'cmake'.
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+make[1]: Entering directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'
+make[1]: Nothing to be done for 'wrapper'.
+make[1]: Leaving directory '/home/ideas_execution/IDEAS/examples/tmp/tmpszw02ydr/endoh2_josh_static_seed'

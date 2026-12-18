@@ -1,0 +1,923 @@
+This script runs example Fortran punchcard decks through the interpreter.
+Each deck was punched from a short Fortran program. The convert tool
+decodes the punchcard deck back to Fortran source for viewing.
+
+Press any key to start:
+
+Example: primes.deck - find primes up to 100 by trial division
+
+C FIND PRIMES UP TO 100 BY TRIAL DIVISION
+C EXPECT 2 3 5 7 11 13 17 19 23 29...
+    1 FORMAT(I4)
+      WRITE(*,1)2
+      DO5N=3,1E2
+      DO4I=2,N-1
+      IF(N-INT(N/I)*I.EQ.0)GOTO5
+    4 CONTINUE
+      WRITE(*,1)N
+    5 CONTINUE
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+   2
+   3
+   5
+   7
+  11
+  13
+  17
+  19
+  23
+  29
+  31
+  37
+  41
+  43
+  47
+  53
+  59
+  61
+  67
+  71
+  73
+  79
+  83
+  89
+  97
+
+
+
+Example: test-logical.deck - logical .AND. and .OR. operators
+
+C COMPARISON AND LOGICAL OPERATORS
+C EXPECT PASS X13
+    1 FORMAT(4HPASS)
+    2 FORMAT(4HFAIL)
+C .LT.
+      IF(3.LT.5)WRITE(*,1)
+      IF(5.LT.3)WRITE(*,2)
+C .LE.
+      IF(3.LE.5)WRITE(*,1)
+      IF(5.LE.5)WRITE(*,1)
+      IF(6.LE.5)WRITE(*,2)
+C .GT.
+      IF(5.GT.3)WRITE(*,1)
+      IF(3.GT.5)WRITE(*,2)
+C .GE.
+      IF(5.GE.3)WRITE(*,1)
+      IF(5.GE.5)WRITE(*,1)
+      IF(4.GE.5)WRITE(*,2)
+C .EQ.
+      IF(5.EQ.5)WRITE(*,1)
+      IF(5.EQ.4)WRITE(*,2)
+C .NE.
+      IF(5.NE.4)WRITE(*,1)
+      IF(5.NE.5)WRITE(*,2)
+C .AND.
+      IF(5.GT.3.AND.2.LT.4)WRITE(*,1)
+      IF(5.LT.3.AND.2.LT.4)WRITE(*,2)
+C .OR.
+      IF(5.LT.3.OR.2.LT.4)WRITE(*,1)
+      IF(5.GT.3.AND.2.GT.4)WRITE(*,2)
+C .NOT.
+      IF(.NOT.(3.GT.5))WRITE(*,1)
+      IF(.NOT.(5.GT.3))WRITE(*,2)
+C COMBINED
+      X=10
+      IF(X.GE.5.AND.X.LE.15.AND.X.NE.11)WRITE(*,1)
+      IF(.NOT.(X.LT.5.OR.X.GT.15))WRITE(*,1)
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+
+
+
+Example: test-precedence.deck - operator precedence (including Fortran's unary minus)
+
+C TEST OPERATOR PRECEDENCE
+C ** HIGHER THAN * /
+C * / HIGHER THAN + -
+C UNARY - LOWER THAN ** AND * (FORTRAN-SPECIFIC )
+    1 FORMAT(I4)
+    2 FORMAT(F8.2)
+C 2+3*4 = 14 (NOT 20)
+      WRITE(*,1)2+3*4
+C 20/4-3 = 2
+      WRITE(*,1)20/4-3
+C 2*3**2 = 18 (** BEFORE *)
+      WRITE(*,1)2*3**2
+C 1+2*3**2 = 19
+      WRITE(*,1)1+2*3**2
+C UNARY MINUS  -2**2 = -4 (NOT 4)
+C IN FORTRAN, UNARY - HAS LOWER PRECEDENCE THAN **
+      WRITE(*,1)-2**2
+C -3*4 = -12
+      WRITE(*,1)-3*4
+C PARENTHESES OVERRIDE PRECEDENCE
+C (2+3)*4 = 20
+      WRITE(*,1)(2+3)*4
+C 2*(3+4) = 14
+      WRITE(*,1)2*(3+4)
+C NESTED PARENTHESES  (2+3)*(4+1) = 25
+      WRITE(*,1)(2+3)*(4+1)
+C MIXED  2**3+1 = 9
+      WRITE(*,1)2**3+1
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+  14
+   2
+  18
+  19
+  -4
+ -12
+  20
+  14
+  25
+   9
+
+
+
+Example: test-stdlib-all.deck - standard library (SIN, COS, ABS, AMOD, ALOG, INT, CMPLX, REAL, AIMAG, CABS)
+
+C TEST ALL STANDARD LIBRARY FUNCTIONS
+      COMPLEX Z
+    1 FORMAT(F9.4,1X,F9.4)
+C SIN  SIN(0)=0  SIN(PI/2)=1
+      WRITE(*,1)SIN(0.),SIN(1.5708)
+C COS  COS(0)=1  COS(PI/2)=0
+      WRITE(*,1)COS(0.),COS(1.5708)
+C ABS  ABS(-7)=7  ABS(3)=3
+      WRITE(*,1)ABS(-7.),ABS(3.)
+C AMOD  AMOD(17,5)=2  AMOD(-7,3)=-1
+      WRITE(*,1)AMOD(17.,5.),AMOD(-7.,3.)
+C ALOG  ALOG(1)=0  ALOG(E)=1
+      WRITE(*,1)ALOG(1.),ALOG(2.7183)
+C INT  INT(3.7)=3  INT(-2.9)=-2
+      WRITE(*,1)INT(3.7)*1.,INT(-2.9)*1.
+C CMPLX  REAL(3+4I)=3  AIMAG(3+4I)=4
+      Z=CMPLX(3.,4.)
+      WRITE(*,1)REAL(Z),AIMAG(Z)
+C CABS  CABS(3+4I)=5  CABS(5+12I)=13
+      WRITE(*,1)CABS(CMPLX(3.,4.)),CABS(CMPLX(5.,12.))
+C CHAINED  ABS(SIN(0)-1)=1  ABS(COS(0)-1)=0
+      WRITE(*,1)ABS(SIN(0.)-1.),ABS(COS(0.)-1.)
+C NESTED  INT(ABS(-3.7))=3  INT(ABS(2.9))=2
+      WRITE(*,1)INT(ABS(-3.7))*1.,INT(ABS(2.9))*1.
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+   0.0000    1.0000
+   1.0000   -0.0000
+   7.0000    3.0000
+   2.0000   -1.0000
+   0.0000    1.0000
+   3.0000   -2.0000
+   3.0000    4.0000
+   5.0000   13.0000
+   1.0000    0.0000
+   3.0000    2.0000
+
+
+
+Example: test-format-all.deck - FORMAT specifiers (In, Fn.m, nX, Hollerith)
+
+C TEST ALL FORMAT SPECIFIERS  IN, FN.M, NX, HOLLERITH
+C INTEGER FORMATS OF VARYING WIDTH
+    1 FORMAT(I1)
+    2 FORMAT(I4)
+    3 FORMAT(I8)
+C I1  SINGLE DIGIT
+      WRITE(*,1)7
+C I4  4-WIDE INTEGER
+      WRITE(*,2)42
+C I8  8-WIDE INTEGER
+      WRITE(*,3)12345
+C FLOAT FORMATS
+    4 FORMAT(F5.1)
+    5 FORMAT(F8.3)
+    6 FORMAT(F10.5)
+C F5.1
+      WRITE(*,4)3.14
+C F8.3
+      WRITE(*,5)2.71828
+C F10.5
+      WRITE(*,6)1.41421
+C HOLLERITH CONSTANTS
+    7 FORMAT(5HHELLO)
+    8 FORMAT(2HHI,1X,5HTHERE)
+      WRITE(*,7)
+      WRITE(*,8)
+C NX SPACING
+    9 FORMAT(I1,3X,I1)
+      WRITE(*,9)1,2
+C MULTIPLE FORMAT ITEMS
+   10 FORMAT(I2,1X,I2,1X,I2)
+      WRITE(*,10)10,20,30
+C MIXED INTEGER AND FLOAT
+   11 FORMAT(I3,1X,F5.2)
+      WRITE(*,11)42,3.14
+C HOLLERITH WITH EQUALS SIGN
+   12 FORMAT(2HX=,F5.2)
+      WRITE(*,12)9.81
+C ALL 46 VALID CHARACTERS
+   13 FORMAT(46H0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$)
+      WRITE(*,13)
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+7
+  42
+   12345
+  3.1
+   2.718
+   1.41421
+HELLO
+HI THERE
+1   2
+10 20 30
+ 42  3.14
+X= 9.81
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=+-*/(),.$
+
+
+
+Example: test-control-all.deck - control flow (GOTO, IF, DO, ASSIGN TO, extended range)
+
+C TEST COMPREHENSIVE CONTROL FLOW
+C GOTO, ASSIGN TO, IF, DO WITH STEP, EXTENDED RANGE, NESTED DO
+    1 FORMAT(I4)
+    2 FORMAT(4HPASS)
+    3 FORMAT(4HFAIL)
+C SIMPLE GOTO SKIP
+      GOTO10
+      WRITE(*,3)
+   10 WRITE(*,2)
+C LOGICAL IF TRUE
+      IF(1.GT.0)WRITE(*,2)
+C LOGICAL IF FALSE (SHOULD NOT PRINT)
+      IF(0.GT.1)WRITE(*,3)
+C DO LOOP BASIC
+      DO20I=1,3
+   20 WRITE(*,1)I
+C DO LOOP WITH STEP
+      DO30I=10,16,3
+   30 WRITE(*,1)I
+C NESTED DO LOOPS
+      DO50I=1,2
+      DO40J=1,2
+   40 WRITE(*,1)I*10+J
+   50 CONTINUE
+C ASSIGN TO AND GOTO VARIABLE
+      ASSIGN60TO K
+      GOTO K
+      WRITE(*,3)
+   60 WRITE(*,2)
+C EXTENDED RANGE DO LOOP (GOTO OUT OF LOOP AND BACK IN)
+      DO80I=1,3
+      WRITE(*,1)I
+      GOTO70
+   80 CONTINUE
+      GOTO81
+   70 WRITE(*,1)100
+      GOTO80
+   81 CONTINUE
+C DO LOOP WITH EARLY EXIT VIA GOTO
+      DO90I=1,100
+      IF(I.GT.3)GOTO91
+   90 WRITE(*,1)I
+   91 CONTINUE
+C NESTED IF WITH .AND. AND .OR.
+      X=5
+      IF(X.GT.3.AND.X.LT.10)WRITE(*,2)
+      IF(X.LT.3.OR.X.GT.10)WRITE(*,3)
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+PASS
+PASS
+   1
+   2
+   3
+  10
+  13
+  16
+  11
+  12
+  21
+  22
+PASS
+   1
+ 100
+   2
+ 100
+   3
+ 100
+   1
+   2
+   3
+PASS
+
+
+
+Example: test-quirks.deck - Fortran quirks (whitespace independence, 3-char var names, col 72, etc.)
+
+C TEST FORTRAN QUIRKS AND EDGE CASES
+    1 FORMAT(I5)
+    2 FORMAT(F8.2)
+    3 FORMAT(4HPASS)
+    4 FORMAT(4HFAIL)
+C WHITESPACE INDEPENDENCE  SPACES IN KEYWORDS AND NUMBERS
+      G OT O5
+      WRITE(*,4)
+    5 WRITE(*,3)
+C SPACES IN NUMBERS  3 .1 4 = 3.14
+      X=3 .1 4
+      WRITE(*,2)X
+C SPACES IN KEYWORDS  WR ITE
+      WR ITE(*,1)99
+C 3-CHAR VARIABLE NAME TRUNCATION
+C OUR INTERPRETER TRUNCATES TO 3 CHARS LIKE EARLY FORTRAN
+C GFORTRAN LEGACY MODE KEEPS FULL NAMES SO THIS IS COMMENTED OUT
+C     BASKETBALL=42
+C     WRITE(*,1)BAS
+C     XCOORD=7
+C     WRITE(*,1)XCO
+C REASSIGN TO DIFFERENT VALUE
+      X=10
+      WRITE(*,2)X
+      X=3.14
+      WRITE(*,2)X
+      X=100
+      WRITE(*,2)X
+C COLUMN 72  TEXT AFTER COL 72 IS IGNORED ON CODE LINES
+      Y=5                                                               +99
+      WRITE(*,2)Y
+C COMMENTS ARE IGNORED
+C THIS LINE SHOULD NOT CAUSE ANY OUTPUT
+C     WRITE(*,4)
+C KEYWORDS AS VARIABLE NAMES
+      DO=10
+      IF=20
+      WRITE(*,2)DO+IF
+C CONTINUATION LINE  NUMBER SPLIT ACROSS CONTINUATION
+      X=12
+     $34+56
+      WRITE(*,2)X
+C LINE NUMBERS IN VARIOUS COLUMNS (1-5) AND COL 6 IGNORED
+6     WRITE(*,1)6
+  7   WRITE(*,1)7
+    8 WRITE(*,1)8
+      GOTO 9
+      WRITE(*,3)
+    90WRITE(*,1)9
+12345 WRITE(*,1)12345
+C EXPONENTIAL NOTATION
+      X=1.5E2
+      WRITE(*,2)X
+      X=2.5E-1
+      WRITE(*,2)X
+      END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+PASS
+    3.14
+   99
+   10.00
+    3.14
+  100.00
+    5.00
+   30.00
+ 1290.00
+    6
+    7
+    8
+    9
+12345
+  150.00
+    0.25
+
+
+
+Example: lunar.deck - Earth-to-Moon transfer orbit + lunar orbit insertion
+
+C ----------------------------------------------------------------------
+C EARTH-MOON ORBITAL DYNAMICS SIMULATION
+C ----------------------------------------------------------------------
+C SIMULATES TRANSFER ORBIT FROM LOW EARTH ORBIT TO LUNAR ORBIT
+C ----------------------------------------------------------------------
+      REAL MX,MY,NP,IC,K
+C GRAVITATIONAL PARAMETERS (KM**3/S**2)
+      GME=398600.
+      GMM=4903.0
+C MOON POSITION (FIXED)
+      MX=384400.
+      MY=0.0
+C ROCKET START (200KM LEO, FAR SIDE OF EARTH)
+      RX=-6578.0
+      RY=0.0
+C TLI VELOCITY (PROGRADE, PERPENDICULAR TO EARTH-MOON)
+      VX=0.0
+      VY=10.906
+C TRY BELOW FOR A FAILED MISSION (EARTH RETURN CRASH)
+C      VY=10.87
+C TIME SETUP
+      T=0.0
+      DT=30.0
+      NP=500.0
+      IC=0.0
+C TRACKING
+      PDM=400000.
+      CMN=400000.
+      TMN=0.0
+C
+C PRINT HEADER
+      WRITE(*,1)
+    1 FORMAT(55H=======================================================)
+      WRITE(*,2)
+    2 FORMAT(4X,5HEARTH,1X,2HTO,1X,4HMOON,1X,10HSIMULATION)
+      WRITE(*,1)
+      WRITE(*,3)GME
+    3 FORMAT(1X,8HEARTH.MU,1X,1H=,1X,F10.1,1X,6HKM3/S2)
+      WRITE(*,4)GMM
+    4 FORMAT(1X,8HMOON..MU,1X,1H=,1X,F10.1,1X,6HKM3/S2)
+      WRITE(*,5)MX
+    5 FORMAT(1X,8HMOONDIST,1X,1H=,1X,F10.1,1X,2HKM)
+      SPD=(VX**2+VY**2)**0.5
+      WRITE(*,6)SPD
+    6 FORMAT(1X,8HTLI.VEL.,1X,1H=,1X,F10.3,1X,4HKM/S)
+      WRITE(*,7)DT
+    7 FORMAT(1X,8HTIMESTEP,1X,1H=,1X,F10.1,1X,1HS)
+      WRITE(*,1)
+C
+C COLUMN HEADERS
+      WRITE(*,11)
+   11 FORMAT(4X,3HHRS,5X,5HRX.KM,5X,5HRY.KM,4X,6HD.EART,
+     14X,6HD.MOON,4X,3HVEL)
+      WRITE(*,12)
+   12 FORMAT(55H-------------------------------------------------------)
+C
+C PRINT INITIAL STATE
+      DE=(RX**2+RY**2)**0.5
+      DX=RX-MX
+      DY=RY-MY
+      DM=(DX**2+DY**2)**0.5
+      WRITE(*,20)0.0,RX,RY,DE,DM,SPD
+   20 FORMAT(1X,F6.1,1X,F9.1,1X,F9.1,1X,F9.1,1X,F9.1,1X,F6.2)
+C
+C === TRANSFER PHASE ===
+      DO100K=1,20000
+C DISTANCES
+      DE=(RX**2+RY**2)**0.5
+      DX=RX-MX
+      DY=RY-MY
+      DM=(DX**2+DY**2)**0.5
+C EARTH GRAVITY
+      AE=GME/(DE**3)
+      AX=-AE*RX
+      AY=-AE*RY
+C MOON GRAVITY
+      AM=GMM/(DM**3)
+      AX=AX-AM*DX
+      AY=AY-AM*DY
+C UPDATE
+      VX=VX+AX*DT
+      VY=VY+AY*DT
+      RX=RX+VX*DT
+      RY=RY+VY*DT
+      T=T+DT
+C TRACK CLOSEST APPROACH
+      IF(DM.GE.CMN)GOTO50
+      CMN=DM
+      TMN=T
+C DETECT PERIAPSIS (DM INCREASING AND WAS CLOSE)
+   50 IF(DM.GT.PDM.AND.PDM.LT.50000.)GOTO200
+      PDM=DM
+C CHECK EARTH CRASH
+      IF(DE.LT.6378.)GOTO300
+C PRINT INTERVAL
+      IC=IC+1.0
+      IF(IC.LT.NP)GOTO100
+      IC=0.0
+      SPD=(VX**2+VY**2)**0.5
+      HR=T/3600.0
+      WRITE(*,20)HR,RX,RY,DE,DM,SPD
+  100 CONTINUE
+C
+C MAX STEPS REACHED
+      WRITE(*,12)
+      WRITE(*,31)
+   31 FORMAT(1X,9HMAX.STEPS,1X,8HREACHED.)
+      GOTO400
+C
+C === LOI BURN AT PERIAPSIS ===
+  200 CONTINUE
+C PRINT PERIAPSIS STATE
+      SPD=(VX**2+VY**2)**0.5
+      HR=T/3600.0
+      WRITE(*,20)HR,RX,RY,DE,DM,SPD
+      WRITE(*,12)
+C COMPUTE RETROGRADE BURN (SCALE SPEED TO CIRCULAR)
+      VCR=(GMM/DM)**0.5
+      SCL=VCR/SPD
+      DV=SPD-VCR
+      VX=VX*SCL
+      VY=VY*SCL
+C ORBITAL PERIOD
+      PER=6.2832*(DM**3/GMM)**0.5
+      ALT=DM-1737.0
+C PRINT BURN INFO
+      WRITE(*,32)
+   32 FORMAT(1X,3HLOI,1X,4HBURN,1X,2HAT,1X,9HPERIAPSIS)
+      WRITE(*,33)DV
+   33 FORMAT(1X,7HDELTA.V,1X,1H=,1X,F8.3,1X,4HKM/S)
+      WRITE(*,34)ALT
+   34 FORMAT(1X,7HORB.ALT,1X,1H=,1X,F8.1,1X,2HKM)
+      HR=PER/3600.0
+      WRITE(*,35)HR
+   35 FORMAT(1X,7HPERIOD.,1X,1H=,1X,F8.1,1X,3HHRS)
+      WRITE(*,12)
+C
+C === ORBIT PHASE (DT=5, 4 ORBITS) ===
+      DT=5.0
+      NP=400.0
+      IC=0.0
+      NS=PER/DT*4.0
+      DO250K=1,INT(NS)
+C DISTANCES
+      DE=(RX**2+RY**2)**0.5
+      DX=RX-MX
+      DY=RY-MY
+      DM=(DX**2+DY**2)**0.5
+C EARTH GRAVITY
+      AE=GME/(DE**3)
+      AX=-AE*RX
+      AY=-AE*RY
+C MOON GRAVITY
+      AM=GMM/(DM**3)
+      AX=AX-AM*DX
+      AY=AY-AM*DY
+C UPDATE
+      VX=VX+AX*DT
+      VY=VY+AY*DT
+      RX=RX+VX*DT
+      RY=RY+VY*DT
+      T=T+DT
+C PRINT INTERVAL
+      IC=IC+1.0
+      IF(IC.LT.NP)GOTO250
+      IC=0.0
+      SPD=(VX**2+VY**2)**0.5
+      HR=T/3600.0
+      WRITE(*,20)HR,RX,RY,DE,DM,SPD
+  250 CONTINUE
+      WRITE(*,12)
+      WRITE(*,36)
+   36 FORMAT(1X,6HLUNAR,1X,5HORBIT,1X,9HESTABLISH)
+C
+C === SUMMARY ===
+  400 WRITE(*,1)
+      WRITE(*,41)
+   41 FORMAT(4X,7HMISSION,1X,7HSUMMARY)
+      WRITE(*,1)
+      HR=T/3600.0
+      WRITE(*,42)HR
+   42 FORMAT(1X,10HFLIGHT.HRS,1X,1H=,1X,F8.1)
+      DAY=T/86400.
+      WRITE(*,43)DAY
+   43 FORMAT(1X,10HFLIGHT.DAY,1X,1H=,1X,F8.2)
+      WRITE(*,44)CMN
+   44 FORMAT(1X,10HMIN.D.MOON,1X,1H=,1X,F8.1,1X,2HKM)
+      ALT=CMN-1737.0
+      WRITE(*,48)ALT
+   48 FORMAT(1X,10HORBIT.ALT.,1X,1H=,1X,F8.1,1X,2HKM)
+      WRITE(*,46)DV
+   46 FORMAT(1X,10HLOI.DV....,1X,1H=,1X,F8.3,1X,4HKM/S)
+      SPD=(VX**2+VY**2)**0.5
+      WRITE(*,47)SPD
+   47 FORMAT(1X,10HFINAL.VEL.,1X,1H=,1X,F8.3,1X,4HKM/S)
+      WRITE(*,1)
+      GOTO500
+C
+C EARTH CRASH
+  300 WRITE(*,12)
+      WRITE(*,37)
+   37 FORMAT(1X,6HCRASH.,1X,8HRETURNED,1X,2HTO,1X,6HEARTH.)
+      GOTO400
+C
+  500 END
+
+View the Fortran source (decoded from punchcards) above.
+
+
+
+=======================================================
+    EARTH TO MOON SIMULATION
+=======================================================
+ EARTH.MU =   398600.0 KM3/S2
+ MOON..MU =     4903.0 KM3/S2
+ MOONDIST =   384400.0 KM
+ TLI.VEL. =     10.906 KM/S
+ TIMESTEP =       30.0 S
+=======================================================
+    HRS     RX.KM     RY.KM    D.EART    D.MOON    VEL
+-------------------------------------------------------
+    0.0   -6578.0       0.0    6578.0  390978.0  10.91
+    4.2   54685.8   34628.1   64638.0  331618.4   3.18
+    8.3   94728.1   40803.5  103075.0  292600.0   2.35
+   12.5  126538.9   43236.2  133665.7  261517.6   1.94
+   16.7  153494.6   43965.4  159618.7  235103.0   1.67
+   20.8  177039.9   43696.1  182310.0  211957.6   1.48
+   25.0  197967.9   42764.3  202496.0  191313.0   1.32
+   29.2  216775.8   41358.6  220651.5  172686.5   1.20
+   33.3  233803.5   39595.7  237101.3  155747.2   1.09
+   37.5  249297.9   37553.1  252081.8  140253.8   1.00
+   41.7  263447.9   35284.0  265774.1  126020.8   0.92
+   45.8  276404.6   32826.0  278322.9  112899.3   0.84
+   50.0  288293.1   30205.6  289849.1  100765.2   0.78
+   54.2  299223.0   27440.9  300458.2   89509.8   0.72
+   58.3  309294.7   24542.6  310248.1   79033.8   0.67
+   62.5  318606.1   21515.2  319314.2   69241.4   0.63
+   66.7  327259.9   18356.4  327758.0   60034.1   0.60
+   70.8  335374.4   15056.4  335696.8   51302.6   0.57
+   75.0  343099.9   11596.7  343280.9   42913.8   0.56
+   79.2  350652.6    7948.4  350727.7   34687.2   0.56
+   83.3  358398.3    4073.6  358405.5   26336.0   0.60
+   87.5  367121.6     -38.8  367102.1   17298.0   0.71
+   91.7  379786.0   -3628.9  379766.2    5898.1   1.24
+   92.9  386363.7   -1338.3  386330.9    2375.1   1.99
+-------------------------------------------------------
+ LOI BURN AT PERIAPSIS
+ DELTA.V =    0.551 KM/S
+ ORB.ALT =    638.1 KM
+ PERIOD. =      2.9 HRS
+-------------------------------------------------------
+   93.5  386456.7    1320.2  386462.6    2443.9   1.40
+   94.0  384044.1    2396.4  384058.6    2422.8   1.41
+   94.6  382096.1     525.3  382098.0    2363.2   1.45
+   95.1  383149.1   -2003.1  383148.2    2361.5   1.45
+   95.7  385848.4   -1925.2  385847.5    2409.2   1.42
+   96.3  386747.2     575.7  386749.4    2416.8   1.41
+   96.8  384724.6    2342.9  384738.9    2365.5   1.45
+   97.4  382306.0    1048.0  382310.8    2341.6   1.47
+   97.9  382660.5   -1657.7  382659.3    2402.6   1.43
+   98.5  385225.8   -2322.7  385226.2    2465.0   1.39
+   99.0  386815.5    -236.2  386815.1    2427.2   1.41
+   99.6  385417.5    2080.5  385429.8    2316.2   1.48
+  100.1  382678.2    1512.5  382686.3    2291.6   1.50
+  100.7  382309.1   -1212.0  382307.8    2416.4   1.42
+  101.3  384568.4   -2521.5  384569.9    2527.0   1.35
+  101.8  386652.2   -1023.6  386651.1    2474.3   1.38
+  102.4  386042.8    1598.0  386051.6    2292.2   1.49
+  102.9  383206.7    1874.4  383217.9    2221.8   1.54
+  103.5  382104.6    -698.8  382103.7    2398.9   1.43
+  104.0  383932.1   -2539.7  383934.0    2582.2   1.32
+-------------------------------------------------------
+ LUNAR, ORBIT ESTABLISH
+=======================================================
+    MISSION SUMMARY
+=======================================================
+ FLIGHT.HRS =    104.5
+ FLIGHT.DAY =     4.35
+ MIN.D.MOON =   2374.5 KM
+ ORBIT.ALT. =    637.5 KM
+ LOI.DV.... =    0.551 KM/S
+ FINAL.VEL. =    1.320 KM/S
+=======================================================
+
+
+
+Example: mandelbrot.deck - render Mandelbrot set to PPM image (640x384)
+
+C ----------------------------------------------------------------------
+C RENDER MANDELBROT SET TO PPM IMAGE
+C ----------------------------------------------------------------------
+C EDIT VIEW SELECTION AT LABEL 222 - USE ONE OF THE 3-LETTER NAMES
+C EDIT PALETTE SELECTION AT LABEL 444 - USE ONE OF THE 3-LETTER NAMES
+C ----------------------------------------------------------------------
+      COMPLEX C, Z
+      INTEGER W,H,M,N,K,L,R,G,B,RET,VEW,PAL
+      INTEGER FUL,SEA,SPI,MNI,LIT,ANT,TEN,DPZ,WAV,CRL
+      INTEGER SUN,OCN,FIR,ROY,RBW,JAD,NEO,XRY
+C --- VIEW NAMES ---
+      ASSIGN 222 TO VEW
+      ASSIGN 10 TO FUL
+      ASSIGN 11 TO SEA
+      ASSIGN 12 TO SPI
+      ASSIGN 13 TO MNI
+      ASSIGN 14 TO LIT
+      ASSIGN 15 TO ANT
+      ASSIGN 16 TO TEN
+      ASSIGN 17 TO DPZ
+      ASSIGN 18 TO WAV
+      ASSIGN 30 TO CRL
+C --- PALETTE NAMES ---
+      ASSIGN 444 TO PAL
+      ASSIGN 20 TO SUN
+      ASSIGN 21 TO OCN
+      ASSIGN 22 TO FIR
+      ASSIGN 23 TO ROY
+      ASSIGN 24 TO RBW
+      ASSIGN 25 TO JAD
+      ASSIGN 26 TO NEO
+      ASSIGN 27 TO XRY
+C --- SETTINGS ---
+      W=640
+      H=W*0.6
+      N=255
+C --- GOSUB SELECT VIEW ---
+      ASSIGN 40 TO RET
+      GOTO VEW
+   40 CONTINUE
+C --- RENDER ---
+      WRITE(*,1)W,H,N
+    1 FORMAT(2HP3,1X,I4,1X,I4,1X,I4)
+      D=S/W
+      X0=CX-S/2.
+      Y0=CY+D*H/2.
+      DO9I=1,H
+      DO8J=1,W
+      C=CMPLX(X0+J*D,Y0-I*D)
+      Z=CMPLX(0.,0.)
+      DO7K=1,M
+      Z=Z*Z+C
+      IF(CABS(Z).GT.2.)GOTO6
+    7 CONTINUE
+      K=M+1
+    6 L=K-1
+      F=1.
+      IF(L.GE.M)F=0.
+      P=1.*L/M*F
+C --- GOSUB SELECT PALETTE ---
+      ASSIGN 41 TO RET
+      GOTO PAL
+   41 WRITE(*,2)R,G,B
+    2 FORMAT(I4,1X,I4,1X,I4)
+    8 CONTINUE
+    9 CONTINUE
+      GOTO 999
+C
+C ----------------------------------------------------------------------
+C --- VIEW SELECTION ---
+C ----------------------------------------------------------------------
+222   GOTO TEN
+C FUL - FULL VIEW
+   10 CX=0.
+      CY=0.
+      S=4.
+      M=50
+      GOTO RET
+C SEA - SEAHORSE VALLEY
+   11 CX=-.75
+      CY=.1
+      S=.5
+      M=100
+      GOTO RET
+C SPI - DOUBLE SPIRAL
+   12 CX=-.745
+      CY=.186
+      S=.02
+      M=200
+      GOTO RET
+C MNI - MINI MANDELBROT
+   13 CX=-1.768
+      CY=0.
+      S=.08
+      M=200
+      GOTO RET
+C LIT - LIGHTNING
+   14 CX=0.
+      CY=1.
+      S=.1
+      M=200
+      GOTO RET
+C ANT - ANTENNA
+   15 CX=-1.48
+      CY=0.
+      S=.1
+      M=200
+      GOTO RET
+C TEN - TENDRILS
+   16 CX=-.16
+      CY=1.04
+      S=.03
+      M=300
+      GOTO RET
+C DPZ - DEEP ZOOM SPIRAL
+   17 CX=-.74749
+      CY=-.08298
+      S=3.29E-4
+      M=300
+      GOTO RET
+C WAV - WAVE
+   18 CX=-1.74802
+      CY=.00167
+      S=6.20E-4
+      M=400
+      GOTO RET
+C CRL - CORAL
+   30 CX=-.54148
+      CY=.58282
+      S=5.93E-4
+      M=400
+      GOTO RET
+C
+C ----------------------------------------------------------------------
+C --- PALETTE SELECTION ---
+C ----------------------------------------------------------------------
+444   GOTO ROY
+C SUN - SUNSET -- BLUE TO ORANGE
+   20 R=P*250
+      G=P*150
+      B=(1.-P)*200*F
+      GOTO RET
+C OCN - OCEAN -- DARK BLUE TO CYAN
+   21 R=P*50
+      G=P*220
+      B=(1.-P*.5)*255*F
+      GOTO RET
+C FIR - FIRE -- BLACK TO RED TO YELLOW
+   22 R=P*2*255
+      IF(R.GT.255)R=255
+      G=(P*2.-1.)*255*F
+      IF(G.LT.0)G=0
+      B=P*50*F
+      GOTO RET
+C ROY - ROYAL -- BLUE WHITE GOLD BANDS
+   23 T=L*.15
+      R=(128.+127.*COS(T-2.))*F
+      G=(128.+127.*COS(T-1.))*F
+      B=(128.+127.*COS(T))*F
+      GOTO RET
+C RBW - RAINBOW -- BRIGHT CYCLING COLORS
+   24 T=L*.25
+      R=(128.+127.*SIN(T))*F
+      G=(128.+127.*SIN(T+2.1))*F
+      B=(128.+127.*SIN(T+4.2))*F
+      GOTO RET
+C JAD - JADE -- DARK TO BRIGHT TEAL
+   25 R=P*P*120*F
+      G=P*255*F
+      B=(P*.5+.5)*P*255*F
+      GOTO RET
+C NEO - NEON -- MAGENTA TO CYAN
+   26 R=(1.-P)*250*F
+      G=P*255
+      B=250*F
+      GOTO RET
+C XRY - XRAY -- WHITE TO DARK BLUE
+   27 R=(1.-P)**2*255*F
+      G=(1.-P)*255*F
+      B=(1.-P*.5)*255*F
+      GOTO RET
+C
+C ----------------------------------------------------------------------
+999   END
+
+View the Fortran source (decoded from punchcards) above.
+
+This might take 5 - 10 seconds to complete:
+
+
+
+real    0m11.813s
+user    0m11.734s
+sys     0m0.061s
+
+You may wish to view: mandelbrot.ppm
+
+

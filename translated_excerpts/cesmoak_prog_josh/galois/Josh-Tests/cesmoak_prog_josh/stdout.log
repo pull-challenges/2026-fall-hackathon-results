@@ -1,0 +1,1160 @@
+uid=0(root) gid=0(root) groups=0(root)
+CRISP_API_BASE=http://litellm-proxy:4000/v1
+CRISP_API_MODEL=
+['cmake', PosixPath('/tmp/tmp6j70hinu/cesmoak_prog_josh/test_case/CMakeLists.txt')]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmphohvtp2g
+src/prog.c: c37e161220624cdaf8af6d03f0e440a5d0cf6cf117ca3bcd62310e51c15da78e
+CMakeLists.txt: 90f89c203ae802510e69b08a6f4d8d5e6a02b34d7ea3bc53f84d1a99ee8569a8
+committed c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+ ** transpile
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+src_loc_annotations = True
+hayroll = True
+  * cc_custom
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+   * cc_custom_op
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+run <function _cc_impl at 0x7b7a0b1c0250>
+cd /tmp/crisp_sandbox_1000/. && sh -c 'cd /tmp/crisp_sandbox_1000/. && cmake -B build .'
+cd /tmp/crisp_sandbox_1000/. && sh -c 'cd /tmp/crisp_sandbox_1000/. && bear --output /tmp/crisp_sandbox_1000/compile_commands.json -- sh -c '"'"'cmake --build build'"'"''
+cc_custom_op result = 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom result = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+  * transpile_cc_op
+n_c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+n_cc = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+artifact = 0
+subdir = .
+src_loc_annotations = True
+hayroll = True
+cd /tmp/crisp_sandbox_1000/. && mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && hayroll /tmp/crisp_sandbox_1000/compile_commands.json /tmp/crisp_sandbox_1000/translated_rust --project-dir .
+[2026-12-14 22:11:37.090] [info] [Pipeline.hpp:314] Number of tasks: 1
+[2026-12-14 22:11:37.090] [info] [Pipeline.hpp:317] /tmp/crisp_sandbox_1000/src/prog.c
+[2026-12-14 22:11:37.090] [info] [Pipeline.hpp:345] Using 1 worker thread(s)
+[2026-12-14 22:11:37.091] [info] [Pipeline.hpp:214] Source file for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.c
+[2026-12-14 22:11:37.637] [info] [Pipeline.hpp:214] Raw premise tree for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.premise_tree.raw.txt
+[2026-12-14 22:11:37.638] [info] [Pipeline.hpp:214] Premise tree for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.premise_tree.txt
+[2026-12-14 22:11:52.799] [warning] [Pipeline.hpp:740] Skipping DefineSet  due to failure at stage C2Rust: C2Rust did not produce the expected output file: /tmp/hayroll_1797286312492695400_5014/src/input_seeded_cu.rs
+Output:
+Transpiling input.seeded.cu.c
+
+Error:
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18116:15: warning: initializing 'char *' with an expression of type 'const char[119]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 18116 | char      *   h = "0123456789\x8c='  \n+ABCDEFGHI\x96.)   -JKLMNOPQR\xe2$*    /"
+       |               ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 18117 |                   "STUVWXYZ|,(\0P%d %d %d %d \0 <U+000C>       <U+000C> <U+000C>      <U+000C>      <U+000C>"
+       |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 18118 |                   "<U+000C>    <U+000C>                       <U+000C>        <U+000C>  <U+000C>             <U+000C>                     <U+000C>        ";
+       |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18135:5: warning: expression result unused [-Wunused-value]
+ 18135 |         <U+000C>}<U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18135:5\",\"cuLnColEnd\":\"18135:6\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:5\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:6\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18135:5\",\"cuLnColEnd\":\"18135:6\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:5\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:6\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;   }<U+000B>
+       |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18135:422: warning: expression result unused [-Wunused-value]
+ 18135 |         <U+000C>}<U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18135:5\",\"cuLnColEnd\":\"18135:6\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:5\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:6\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18135:5\",\"cuLnColEnd\":\"18135:6\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:5\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:35:6\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;   }<U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18140:15: warning: expression result unused [-Wunused-value]
+ 18140 | l+=Q=p-Z-1; <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18140:15\",\"cuLnColEnd\":\"18140:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18140:15\",\"cuLnColEnd\":\"18140:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;        <U+000C>       l-=(Q<0||Z[Q]-46?0:((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18140:40\",\"cuLnColEnd\":\"18140:41\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:40\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:41\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:14:11\",\"name\":\"a\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(a):(*(__typeof__(a)*)(0))))+1;        
+       |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18140:436: warning: expression result unused [-Wunused-value]
+ 18140 | l+=Q=p-Z-1; <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18140:15\",\"cuLnColEnd\":\"18140:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18140:15\",\"cuLnColEnd\":\"18140:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;        <U+000C>       l-=(Q<0||Z[Q]-46?0:((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18140:40\",\"cuLnColEnd\":\"18140:41\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:40\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:40:41\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:14:11\",\"name\":\"a\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(a):(*(__typeof__(a)*)(0))))+1;        
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18141:3: warning: expression result unused [-Wunused-value]
+ 18141 |         *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18141:3\",\"cuLnColEnd\":\"18141:4\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:3\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:4\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18141:3\",\"cuLnColEnd\":\"18141:4\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:3\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:4\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; 
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18141:420: warning: expression result unused [-Wunused-value]
+ 18141 |         *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18141:3\",\"cuLnColEnd\":\"18141:4\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:3\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:4\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18141:3\",\"cuLnColEnd\":\"18141:4\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:3\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:41:4\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; 
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18148:433: error: expected expression
+ 18148 |          if(V&&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18148:9\",\"cuLnColEnd\":\"18148:10\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:48:9\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:48:10\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))<U+000B><U+000C>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18148:450: error: expected expression
+ 18148 |          if(V&&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18148:9\",\"cuLnColEnd\":\"18148:10\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:48:9\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:48:10\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))<U+000B><U+000C>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18152:436: error: expected expression
+ 18152 |  <U+000B>if(V>2&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:10\",\"cuLnColEnd\":\"18152:11\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:10\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:11\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) <U+000C> 32){    <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;             p=-g(4);<U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18152:453: error: expected expression
+ 18152 |  <U+000B>if(V>2&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:10\",\"cuLnColEnd\":\"18152:11\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:10\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:11\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) <U+000C> 32){    <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;             p=-g(4);<U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18156:441: error: expected expression
+ 18156 | <U+000B><U+000C>if(V>5){      if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18156:15\",\"cuLnColEnd\":\"18156:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:56:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:56:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18156:458: error: expected expression
+ 18156 | <U+000B><U+000C>if(V>5){      if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18156:15\",\"cuLnColEnd\":\"18156:16\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:56:15\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:56:16\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18159:428: error: expected expression
+ 18159 | <U+000B>       if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18159:6\",\"cuLnColEnd\":\"18159:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:59:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:59:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18159:445: error: expected expression
+ 18159 | <U+000B>       if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18159:6\",\"cuLnColEnd\":\"18159:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:59:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:59:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18162:426: error: expected expression
+ 18162 | if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:4\",\"cuLnColEnd\":\"18162:5\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:4\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:5\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))     59){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18162:443: error: expected expression
+ 18162 | if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:4\",\"cuLnColEnd\":\"18162:5\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:4\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:5\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))     59){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18181:428: error: expected expression
+ 18181 | if(U=(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18181:6\",\"cuLnColEnd\":\"18181:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:81:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:81:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18181:445: error: expected expression
+ 18181 | if(U=(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18181:6\",\"cuLnColEnd\":\"18181:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:81:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:81:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18150:11: warning: expression result unused [-Wunused-value]
+ 18150 |         <U+000C>       l+=4;   <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18150:11\",\"cuLnColEnd\":\"18150:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18150:11\",\"cuLnColEnd\":\"18150:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;     p=!g(1); 
+       |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18150:432: warning: expression result unused [-Wunused-value]
+ 18150 |         <U+000C>       l+=4;   <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18150:11\",\"cuLnColEnd\":\"18150:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18150:11\",\"cuLnColEnd\":\"18150:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:50:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;     p=!g(1); 
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18152:472: warning: expression result unused [-Wunused-value]
+ 18152 |  <U+000B>if(V>2&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:10\",\"cuLnColEnd\":\"18152:11\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:10\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:11\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) <U+000C> 32){    <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;             p=-g(4);<U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18152:893: warning: expression result unused [-Wunused-value]
+ 18152 |  <U+000B>if(V>2&(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:10\",\"cuLnColEnd\":\"18152:11\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:10\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:11\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) <U+000C> 32){    <U+000C><U+000B>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18152:21\",\"cuLnColEnd\":\"18152:22\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:21\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:52:22\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;             p=-g(4);<U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18157:6: warning: expression result unused [-Wunused-value]
+ 18157 | 60){ *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C><U+000C><U+000C>p=g(0);      *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;      }               <U+000C><U+000B>else{<U+000C>        <U+000B>p=f(); <U+000C><U+000B>      if<U+000B>             (Q<U+000B>     <0)             {
+       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18157:423: warning: expression result unused [-Wunused-value]
+ 18157 | 60){ *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C><U+000C><U+000C>p=g(0);      *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;      }               <U+000C><U+000B>else{<U+000C>        <U+000B>p=f(); <U+000C><U+000B>      if<U+000B>             (Q<U+000B>     <0)             {
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18157:852: warning: expression result unused [-Wunused-value]
+ 18157 | 60){ *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C><U+000C><U+000C>p=g(0);      *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;      }               <U+000C><U+000B>else{<U+000C>        <U+000B>p=f(); <U+000C><U+000B>      if<U+000B>             (Q<U+000B>     <0)             {
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18157:1273: warning: expression result unused [-Wunused-value]
+ 18157 | 60){ *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:6\",\"cuLnColEnd\":\"18157:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C><U+000C><U+000C>p=g(0);      *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18157:20\",\"cuLnColEnd\":\"18157:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:57:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;      }               <U+000C><U+000B>else{<U+000C>        <U+000B>p=f(); <U+000C><U+000B>      if<U+000B>             (Q<U+000B>     <0)             {
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18161:7: warning: expression result unused [-Wunused-value]
+ 18161 | 60){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18161:7\",\"cuLnColEnd\":\"18161:8\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:7\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:8\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18161:7\",\"cuLnColEnd\":\"18161:8\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:7\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:8\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000B><U+000C>p=g(0);     
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18161:424: warning: expression result unused [-Wunused-value]
+ 18161 | 60){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18161:7\",\"cuLnColEnd\":\"18161:8\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:7\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:8\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18161:7\",\"cuLnColEnd\":\"18161:8\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:7\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:61:8\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000B><U+000C>p=g(0);     
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18162:459: warning: expression result unused [-Wunused-value]
+ 18162 | if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:4\",\"cuLnColEnd\":\"18162:5\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:4\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:5\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))     59){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18162:880: warning: expression result unused [-Wunused-value]
+ 18162 | if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:4\",\"cuLnColEnd\":\"18162:5\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:4\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:5\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))     59){    *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18162:12\",\"cuLnColEnd\":\"18162:13\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:12\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:62:13\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18165:6: warning: expression result unused [-Wunused-value]
+ 18165 | }<U+000B>       <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18165:6\",\"cuLnColEnd\":\"18165:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18165:6\",\"cuLnColEnd\":\"18165:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000C>
+       |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18165:423: warning: expression result unused [-Wunused-value]
+ 18165 | }<U+000B>       <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18165:6\",\"cuLnColEnd\":\"18165:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18165:6\",\"cuLnColEnd\":\"18165:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:65:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000C>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18183:1: warning: expression result unused [-Wunused-value]
+ 18183 | *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18183:1\",\"cuLnColEnd\":\"18183:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18183:1\",\"cuLnColEnd\":\"18183:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000C><U+000B><U+000C>   H=q-38?q-17?2+e()%13*64:25:80;  }<U+000C>else{  H=q-44?q-49?q-16?q-32? 7       :<U+000B><U+000B>
+       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18183:418: warning: expression result unused [-Wunused-value]
+ 18183 | *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18183:1\",\"cuLnColEnd\":\"18183:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18183:1\",\"cuLnColEnd\":\"18183:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:83:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000C><U+000B><U+000C>   H=q-38?q-17?2+e()%13*64:25:80;  }<U+000C>else{  H=q-44?q-49?q-16?q-32? 7       :<U+000B><U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18185:1: warning: expression result unused [-Wunused-value]
+ 18185 | *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18185:1\",\"cuLnColEnd\":\"18185:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18185:1\",\"cuLnColEnd\":\"18185:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; return<U+000C>p; <U+000B>
+       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18185:418: warning: expression result unused [-Wunused-value]
+ 18185 | *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18185:1\",\"cuLnColEnd\":\"18185:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18185:1\",\"cuLnColEnd\":\"18185:2\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:1\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:85:2\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; return<U+000C>p; <U+000B>
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18186:14: warning: expression result unused [-Wunused-value]
+ 18186 |  }<U+000B>l+=H/8&7;<U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18186:14\",\"cuLnColEnd\":\"18186:15\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:14\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:15\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18186:14\",\"cuLnColEnd\":\"18186:15\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:14\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:15\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000B><U+000C> 
+       |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18186:435: warning: expression result unused [-Wunused-value]
+ 18186 |  }<U+000B>l+=H/8&7;<U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18186:14\",\"cuLnColEnd\":\"18186:15\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:14\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:15\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18186:14\",\"cuLnColEnd\":\"18186:15\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:14\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:86:15\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";;<U+000B><U+000C> 
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18211:19: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+ 18211 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+       |                                ~^~~~~~~~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18211:19: note: place parentheses around the assignment to silence this warning
+ 18211 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+       |                                 ^          
+       |                                (           )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18211:19: note: use '==' to turn this assignment into an equality comparison
+ 18211 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+       |                                 ^
+       |                                 ==
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18214:10: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+ 18214 | } if(K==4&!R){          l=n;<U+000B> <U+000B> *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C>
+       |      ~~~~^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18214:10: note: place parentheses around the '==' expression to silence this warning
+ 18214 | } if(K==4&!R){          l=n;<U+000B> <U+000B> *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C>
+       |          ^
+       |      (   )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18214:10: note: place parentheses around the & expression to evaluate it first
+ 18214 | } if(K==4&!R){          l=n;<U+000B> <U+000B> *"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18214:25\",\"cuLnColEnd\":\"18214:26\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:25\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:114:26\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; <U+000C>
+       |          ^  
+       |         (   )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18220:19: warning: operator '<<' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+ 18220 | O=2;            j[P-5]|=1<<m-1;
+       |                          ~~~^~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18220:19: note: place parentheses around the '-' expression to silence this warning
+ 18220 | O=2;            j[P-5]|=1<<m-1;
+       |                             ^ 
+       |                            (  )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18222:18: warning: & has lower precedence than <; < will be evaluated first [-Wparentheses]
+ 18222 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+       |                         ^~~~~
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18222:18: note: place parentheses around the '<' expression to silence this warning
+ 18222 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+       |                         ^    
+       |                          (   )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18222:18: note: place parentheses around the & expression to evaluate it first
+ 18222 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+       |                         ^ 
+       |                       (   )
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18253:2236: error: expected expression
+ 18253 |         V:l=n-1; while(((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:18\",\"cuLnColEnd\":\"18253:19\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:18\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:19\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(t):(*(__typeof__(t)*)(0)))<E||((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:23\",\"cuLnColEnd\":\"18253:24\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:23\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:24\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:14:11\",\"name\":\"a\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(a):(*(__typeof__(a)*)(0))));<U+000C>H=q; l=n-1;<U+000B>        <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:41\",\"cuLnColEnd\":\"18253:42\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:41\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:42\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18253:41\",\"cuLnColEnd\":\"18253:42\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:41\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:42\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; if(H-60){<U+000B>O=e();<U+000C>if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:64\",\"cuLnColEnd\":\"18253:65\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:64\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:65\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) 11){
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18253:2253: error: expected expression
+ 18253 |         V:l=n-1; while(((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:18\",\"cuLnColEnd\":\"18253:19\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:18\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:19\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(t):(*(__typeof__(t)*)(0)))<E||((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:23\",\"cuLnColEnd\":\"18253:24\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:23\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:24\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:14:11\",\"name\":\"a\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(a):(*(__typeof__(a)*)(0))));<U+000C>H=q; l=n-1;<U+000B>        <U+000C>*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:41\",\"cuLnColEnd\":\"18253:42\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:41\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:42\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";t;*"{\"argNames\":[],\"astKind\":\"Stmt\",\"begin\":false,\"canBeFn\":true,\"cuLnColBegin\":\"18253:41\",\"cuLnColEnd\":\"18253:42\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:41\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:42\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}";; if(H-60){<U+000B>O=e();<U+000C>if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18253:64\",\"cuLnColEnd\":\"18253:65\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:64\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:153:65\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0)))) 11){
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18256:448: error: expected expression
+ 18256 |   <U+000C>p W=g(3);<U+000B>   <U+000B><U+000B>if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18256:20\",\"cuLnColEnd\":\"18256:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:156:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:156:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18256:465: error: expected expression
+ 18256 |   <U+000C>p W=g(3);<U+000B>   <U+000B><U+000B>if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18256:20\",\"cuLnColEnd\":\"18256:21\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:156:20\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:156:21\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18260:430: error: expected expression
+ 18260 | A[J]=(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18260:6\",\"cuLnColEnd\":\"18260:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))<U+000C>59?((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18260:11\",\"cuLnColEnd\":\"18260:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(t):(*(__typeof__(t)*)(0))),g(3):1;<U+000C> <U+000B>l=n+1;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18260:447: error: expected expression
+ 18260 | A[J]=(*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18260:6\",\"cuLnColEnd\":\"18260:7\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:6\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:7\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))<U+000C>59?((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18260:11\",\"cuLnColEnd\":\"18260:12\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":false,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:11\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:160:12\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:13:11\",\"name\":\"t\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(t):(*(__typeof__(t)*)(0))),g(3):1;<U+000C> <U+000B>l=n+1;
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+../../hayroll_1797286312450650861_2428/input.seeded.cu.c:18266:441: error: expected expression
+ 18266 | q=*n;<U+000B><U+000C> <U+000C>if((*((*"{\"argNames\":[],\"astKind\":\"Expr\",\"begin\":true,\"canBeFn\":true,\"cuLnColBegin\":\"18266:13\",\"cuLnColEnd\":\"18266:14\",\"hayroll\":true,\"isArg\":false,\"isLvalue\":true,\"locBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:166:13\",\"locEnd\":\"/tmp/crisp_sandbox_1000/src/prog.c:166:14\",\"locRefBegin\":\"/tmp/crisp_sandbox_1000/src/prog.c:8:11\",\"name\":\"o\",\"premise\":\"\",\"seedType\":\"invocation\"}")?(&(o)):((__typeof__(o)*)(0))))<U+000C>23){
+       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+31 warnings and 20 errors generated.
+Error while processing /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c.
+[33mwarning:[0m Missing child 107529031575184 of node AstNode { tag: TagIfStmt, children: [Some(107529031575184), Some(107529031581416), None], loc: SrcSpan { fileid: 1, begin_line: 18269, begin_column: 11, end_line: 18273, end_column: 15 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18269:11
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031485624 of node AstNode { tag: TagIfStmt, children: [Some(107529031485624), Some(107529031487584), Some(107529031488944)], loc: SrcSpan { fileid: 1, begin_line: 18181, begin_column: 1, end_line: 18184, end_column: 31 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18181:1
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031473992 of node AstNode { tag: TagIfStmt, children: [Some(107529031473992), Some(107529031483864), None], loc: SrcSpan { fileid: 1, begin_line: 18159, begin_column: 3, end_line: 18173, end_column: 4 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18159:3
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031546984 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031546984)], loc: SrcSpan { fileid: 1, begin_line: 18246, begin_column: 2, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18246:2
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031582344 of node AstNode { tag: TagIfStmt, children: [Some(107529031582344), Some(107529031594048), Some(107529031627896)], loc: SrcSpan { fileid: 1, begin_line: 18277, begin_column: 2, end_line: 18313, end_column: 4 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18277:2
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031544624 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031544624)], loc: SrcSpan { fileid: 1, begin_line: 18245, begin_column: 8, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18245:8
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031475888 of node AstNode { tag: TagIfStmt, children: [Some(107529031475888), Some(107529031477248), None], loc: SrcSpan { fileid: 1, begin_line: 18162, begin_column: 1, end_line: 18165, end_column: 2 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18162:1
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031572944 of node AstNode { tag: TagIfStmt, children: [Some(107529031572944), Some(107529031574592), Some(107529031581608)], loc: SrcSpan { fileid: 1, begin_line: 18266, begin_column: 10, end_line: 18273, end_column: 15 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18266:10
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031483072 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031483072)], loc: SrcSpan { fileid: 1, begin_line: 18172, begin_column: 58, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18172:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031594752 of node AstNode { tag: TagIfStmt, children: [Some(107529031594752), Some(107529031627752), None], loc: SrcSpan { fileid: 1, begin_line: 18282, begin_column: 26, end_line: 18313, end_column: 4 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18282:26
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031469768 of node AstNode { tag: TagIfStmt, children: [Some(107529031469768), Some(107529031472536), Some(107529031484088)], loc: SrcSpan { fileid: 1, begin_line: 18156, begin_column: 12, end_line: 18176, end_column: 2 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18156:12
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031547920 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031547920)], loc: SrcSpan { fileid: 1, begin_line: 18246, begin_column: 27, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18246:27
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031415584 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031415584)], loc: SrcSpan { fileid: 1, begin_line: 18120, begin_column: 58, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18120:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031465216 of node AstNode { tag: TagIfStmt, children: [Some(107529031465216), Some(107529031466856), Some(107529031484520)], loc: SrcSpan { fileid: 1, begin_line: 18148, begin_column: 3, end_line: 18178, end_column: 19 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18148:3
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031467672 of node AstNode { tag: TagIfStmt, children: [Some(107529031467672), Some(107529031469056), Some(107529031484472)], loc: SrcSpan { fileid: 1, begin_line: 18152, begin_column: 3, end_line: 18178, end_column: 19 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18152:3
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031563312 of node AstNode { tag: TagIfStmt, children: [Some(107529031563312), Some(107529031571592), Some(107529031571912)], loc: SrcSpan { fileid: 1, begin_line: 18256, begin_column: 17, end_line: 18264, end_column: 7 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18256:17
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031561240 of node AstNode { tag: TagIfStmt, children: [Some(107529031561240), Some(107529031571992), Some(107529031581688)], loc: SrcSpan { fileid: 1, begin_line: 18253, begin_column: 1805, end_line: 18274, end_column: 3 }, type_id: None, rvalue: LValue, macro_expansions: [], macro_expansion_text: None, extras: [] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18253:1805
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 107529031483520 of node AstNode { tag: TagUnaryOperator, children: [Some(107529031483520)], loc: SrcSpan { fileid: 1, begin_line: 18172, begin_column: 67, end_line: 0, end_column: 0 }, type_id: Some(107529029837696), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/hayroll_1797286312450650861_2428/input.seeded.cu.c:18172:67
+ [-Wclang-ast]
+thread 'main' panicked at 'no entry found for key', c2rust-transpile/src/c_ast/iterators.rs:332:69
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+[2026-12-14 22:11:52.804] [error] [Pipeline.hpp:840] Task 1/1 /tmp/crisp_sandbox_1000/src/prog.c failed: No reaped outputs generated for /tmp/crisp_sandbox_1000/src/prog.c
+[2026-12-14 22:11:52.804] [info] [Pipeline.hpp:214] Hayroll performance profile for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.perf.json
+[2026-12-14 22:11:52.804] [info] [Pipeline.hpp:898] Collected 0 Cargo.toml snippet(s) from subtasks
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:920] Build file build.rs saved to: /tmp/crisp_sandbox_1000/translated_rust/build.rs
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:920] Build file Cargo.toml saved to: /tmp/crisp_sandbox_1000/translated_rust/Cargo.toml
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:920] Build file lib.rs saved to: /tmp/crisp_sandbox_1000/translated_rust/lib.rs
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:920] Build file rust-toolchain.toml saved to: /tmp/crisp_sandbox_1000/translated_rust/rust-toolchain.toml
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:957] Statistics saved to: /tmp/crisp_sandbox_1000/translated_rust/statistics.json
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:980] Performance statistics saved to: /tmp/crisp_sandbox_1000/translated_rust/performance.json
+[2026-12-14 22:11:52.805] [info] [Pipeline.hpp:987] Successful splits: 0 total; 0.00 per completed task (0 completed task(s))
+[2026-12-14 22:11:52.805] [error] [Pipeline.hpp:997] 1 task(s) failed:
+[2026-12-14 22:11:52.805] [error] [Pipeline.hpp:1000]   /tmp/crisp_sandbox_1000/src/prog.c -> No reaped outputs generated for /tmp/crisp_sandbox_1000/src/prog.c
+
+c2rust process failed with code 1:
+['hayroll', '/tmp/crisp_sandbox_1000/compile_commands.json', '/tmp/crisp_sandbox_1000/translated_rust', '--project-dir', '.']
+transpile_cc_op result = d5fa42d03a5ee126a54289313f732915ee6000d56304fa476ff5b5b12b698d35
+ ** transpile
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+  * cc_custom
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+   * cc_custom_op
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+found 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom_op result = 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom result = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+  * transpile_cc_op
+n_c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+n_cc = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+artifact = 0
+subdir = .
+src_loc_annotations = False
+hayroll = False
+cd /tmp/crisp_sandbox_1000/. && mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && mkdir -p translated_rust
+cd /tmp/crisp_sandbox_1000/. && c2rust transpile /tmp/crisp_sandbox_1000/compile_commands.json --output-dir /tmp/crisp_sandbox_1000/translated_rust --emit-build-files
+/tmp/crisp_sandbox_1000/src/prog.c:16:15: warning: initializing 'char *' with an expression of type 'const char[119]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   16 | char      *   h = "0123456789\x8c='  \n+ABCDEFGHI\x96.)   -JKLMNOPQR\xe2$*    /"
+      |               ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   17 |                   "STUVWXYZ|,(\0P%d %d %d %d \0 <U+000C>       <U+000C> <U+000C>      <U+000C>      <U+000C>"
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   18 |                   "<U+000C>    <U+000C>                       <U+000C>        <U+000C>  <U+000C>             <U+000C>                     <U+000C>        ";
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/crisp_sandbox_1000/src/prog.c:81:5: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 | if(U=o
+      |    ~^~
+   82 | 27){     
+      | ~~
+/tmp/crisp_sandbox_1000/src/prog.c:81:5: note: place parentheses around the assignment to silence this warning
+   81 | if(U=o
+      |     ^
+      |    (
+   82 | 27){     
+      |   
+      |   )
+/tmp/crisp_sandbox_1000/src/prog.c:81:5: note: use '==' to turn this assignment into an equality comparison
+   81 | if(U=o
+      |     ^
+      |     ==
+/tmp/crisp_sandbox_1000/src/prog.c:111:19: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                ~^~~~~~~~~~~
+/tmp/crisp_sandbox_1000/src/prog.c:111:19: note: place parentheses around the assignment to silence this warning
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^          
+      |                                (           )
+/tmp/crisp_sandbox_1000/src/prog.c:111:19: note: use '==' to turn this assignment into an equality comparison
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^
+      |                                 ==
+/tmp/crisp_sandbox_1000/src/prog.c:114:10: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |      ~~~~^
+/tmp/crisp_sandbox_1000/src/prog.c:114:10: note: place parentheses around the '==' expression to silence this warning
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^
+      |      (   )
+/tmp/crisp_sandbox_1000/src/prog.c:114:10: note: place parentheses around the & expression to evaluate it first
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^  
+      |         (   )
+/tmp/crisp_sandbox_1000/src/prog.c:120:19: warning: operator '<<' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                          ~~~^~
+/tmp/crisp_sandbox_1000/src/prog.c:120:19: note: place parentheses around the '-' expression to silence this warning
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                             ^ 
+      |                            (  )
+/tmp/crisp_sandbox_1000/src/prog.c:122:18: warning: & has lower precedence than <; < will be evaluated first [-Wparentheses]
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^~~~~
+/tmp/crisp_sandbox_1000/src/prog.c:122:18: note: place parentheses around the '<' expression to silence this warning
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^    
+      |                          (   )
+/tmp/crisp_sandbox_1000/src/prog.c:122:18: note: place parentheses around the & expression to evaluate it first
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^ 
+      |                       (   )
+/tmp/crisp_sandbox_1000/src/prog.c:153:25: warning: while loop has empty body [-Wempty-body]
+  153 |         V:l=n-1; while(t<E||a);<U+000C>H=q; l=n-1;<U+000B>    <U+000C>t; if(H-60){<U+000B>O=e();<U+000C>if(o 11){
+      |                               ^
+/tmp/crisp_sandbox_1000/src/prog.c:153:25: note: put the semicolon on a separate line to silence this warning
+/tmp/crisp_sandbox_1000/src/prog.c:279:3: warning: operator '>>' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                               ~~              ~
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^~~~~~~~~~
+/tmp/crisp_sandbox_1000/src/prog.c:279:3: note: place parentheses around the '-' expression to silence this warning
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                                               
+      |                                               (
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^         
+      |                           )
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:145:8: warning: c2rust: Encountered unsupported imaginary literal
+  145 |  q=r+N*I;       <U+000C>{<U+000B><U+000C><U+000B>   r(12*W*W/D)p<U+000C>p=q+sqrt(K)*.45*cexp((K*2.4+H  <U+000C> *<U+000C>7.8)     *<U+000C>
+      |        ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:145:8: warning: c2rust: Encountered unsupported imaginary literal
+  145 |  q=r+N*I;       <U+000C>{<U+000B><U+000C><U+000B>   r(12*W*W/D)p<U+000C>p=q+sqrt(K)*.45*cexp((K*2.4+H  <U+000C> *<U+000C>7.8)     *<U+000C>
+      |        ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:2: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |  ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:2: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |  ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:27: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |                                           ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:2: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |  ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:27: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |                                           ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:146:27: warning: c2rust: Encountered unsupported imaginary literal
+  146 |  I);    unsigned<U+000C>        n=1+p,E=1-I*p;
+      |                                           ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:58: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                          ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:72:67: warning: c2rust: Encountered unsupported imaginary literal
+   72 | E?G:sin(G):Q:fabs(G):log(G):fmod(G,j):cabs(p):cos(G):(j=-I*p):G+j*I;<U+000C>
+      |                                                                   ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+/tmp/crisp_sandbox_1000/src/prog.c:20:58: warning: c2rust: Encountered unsupported imaginary literal
+   20 |  const  int E=10;<U+000C>      <U+000B> int<U+000B><U+000C>y<U+000B>s<U+000B>   u,*j=      NULL,G=E,O,D=E,S=I,C;
+      |                                                                                                             ^
+/usr/include/complex.h:53:11: note: expanded from macro 'I'
+   53 | #define I _Complex_I
+      |           ^~~~~~~~~~
+/usr/include/complex.h:48:35: note: expanded from macro '_Complex_I'
+   48 | #define _Complex_I      (__extension__ 1.0iF)
+      |                                        ^
+85 warnings generated.
+Transpiling prog.c
+[33mwarning:[0m Missing child 93948688144984 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688144984)], loc: SrcSpan { fileid: 40, begin_line: 146, begin_column: 2, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:146:2
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 93948688100960 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688100960)], loc: SrcSpan { fileid: 40, begin_line: 72, begin_column: 58, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:72:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 93948688047904 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688047904)], loc: SrcSpan { fileid: 40, begin_line: 20, begin_column: 58, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:20:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 93948688101408 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688101408)], loc: SrcSpan { fileid: 40, begin_line: 72, begin_column: 67, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:72:67
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 93948688145904 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688145904)], loc: SrcSpan { fileid: 40, begin_line: 146, begin_column: 27, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:146:27
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 93948688142624 of node AstNode { tag: TagUnaryOperator, children: [Some(93948688142624)], loc: SrcSpan { fileid: 40, begin_line: 145, begin_column: 8, end_line: 0, end_column: 0 }, type_id: Some(93948686927152), rvalue: RValue, macro_expansions: [], macro_expansion_text: Some("I"), extras: [Text("__extension__"), Bool(false)] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/crisp_sandbox_1000/src/prog.c:145:8
+ [-Wclang-ast]
+thread 'main' panicked at 'no entry found for key', c2rust-transpile/src/c_ast/iterators.rs:332:69
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+c2rust process failed with code 101:
+['c2rust', 'transpile', '/tmp/crisp_sandbox_1000/compile_commands.json', '--output-dir', '/tmp/crisp_sandbox_1000/translated_rust', '--emit-build-files']
+transpile_cc_op result = c8e199b353459b30ac1b596035a102a9bb719ede9d959674ec09b98b9bcbac92

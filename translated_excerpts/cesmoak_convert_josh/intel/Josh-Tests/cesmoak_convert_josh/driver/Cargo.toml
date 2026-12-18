@@ -1,0 +1,12 @@
+[package]
+name = "driver"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+openssl = "0.10.75"
+
+[dev-dependencies]
+assert_cmd = "2.0.17"
+ntest = "0.9.3"
+predicates = "3.1.3"

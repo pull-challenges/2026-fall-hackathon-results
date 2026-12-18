@@ -1,0 +1,12 @@
+#![allow(non_camel_case_types)]
+#![allow(non_snake_case)]
+#![allow(non_upper_case_globals)]
+#![feature(c_variadic)]
+#![feature(extern_types)]
+#![feature(linkage)]
+#![feature(rustc_private)]
+#![feature(thread_local)]
+#![feature(formatting_options)]
+#![feature(as_array_of_cells)]
+pub mod c_lib;
+pub mod src;

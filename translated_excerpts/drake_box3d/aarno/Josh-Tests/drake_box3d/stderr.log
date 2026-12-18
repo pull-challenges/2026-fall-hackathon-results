@@ -1,0 +1,76 @@
++ mkdir build
++ pushd build
++ TENJIN=/local_wrapper/tenjin/cli/10j
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ /local_wrapper/tenjin/cli/10j exec cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmp7wddlsud/drake_box3d/test_case
+++ python3 /usr/c2rust_execution/get_target.py . name
++ target_name=driver
+++ python3 /usr/c2rust_execution/get_target.py . type
++ target_type=EXECUTABLE
++ RESULTSDIR=/tmp/xj-res
++ mkdir /tmp/xj-res
++ mv compile_commands.json /tmp/tmp7wddlsud/drake_box3d/test_case
++ ulimit -Hs
++ ulimit -s
++ ulimit -s 31000
++ ulimit -s
++ '[' -f /tmp/tmp7wddlsud/drake_box3d/test_case/CMakePresets.json ']'
++ '[' -f /tmp/tmp7wddlsud/drake_box3d/test_case/test_case/configuration.json ']'
++ '[' -f /tmp/tmp7wddlsud/drake_box3d/test_case/configuration.json ']'
++ /local_wrapper/tenjin/cli/10j translate --resultsdir /tmp/xj-res --codebase /tmp/tmp7wddlsud/drake_box3d/test_case --guidance '' --cratename driver
+   Compiling c2rust-ast-exporter v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-ast-exporter)
+   Compiling c2rust-transpile v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-transpile)
+   Compiling c2rust v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.66s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+    Finished `release` profile [optimized] target(s) in 2.00s
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/tmp/xj-res/c_10_uniquify_statics/arena_allocator.nolines.i"
+No compilation database found in /tmp/xj-res/c_10_uniquify_statics or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/tmp/xj-res/c_10_uniquify_statics/core.nolines.i"
+No compilation database found in /tmp/xj-res/c_10_uniquify_statics or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/tmp/xj-res/c_10_uniquify_statics/math_functions.nolines.i"
+No compilation database found in /tmp/xj-res/c_10_uniquify_statics or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/tmp/xj-res/c_10_uniquify_statics/types.nolines.i"
+No compilation database found in /tmp/xj-res/c_10_uniquify_statics or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+TENJIN: The command we ran was:
+TENJIN:     but note that it was invoked in a modified environment.
+TENJIN: The compilation database was:
+TENJIN: Here was stdout:
+TENJIN: and stderr:
+TENJIN: 
+TENJIN: Upstream c2rust failed with error code 101. See details above.
+TENJIN: Usually this means that Tenjin will encounter the same problem.
+TENJIN: But we'll try, at least. Fingers crossed!
+TENJIN: Tenjin's initial production of Rust via c2rust failed with error code 101.
+TENJIN: The command we ran was:
+TENJIN:     but note that it was invoked in a modified environment.
+TENJIN: The compilation database was:
+TENJIN: Here was stdout:
+TENJIN: and stderr:
++ python3 /usr/c2rust_execution/change_bin_name.py /tmp/xj-res/final driver
+Traceback (most recent call last):
+  File "/usr/c2rust_execution/change_bin_name.py", line 22, in <module>
+    for child in sorted(root.iterdir()):
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 932, in iterdir
+    for name in os.listdir(self):
+                ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/xj-res/final'

@@ -1,0 +1,5 @@
++ mkdir build
++ pushd build
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmp9hi__kvq/cesmoak_prog_josh/test_case/CMakeLists.txt

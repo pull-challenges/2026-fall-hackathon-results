@@ -1,0 +1,147 @@
+/tmp/tmp0aukos52/cesmoak_prog_josh/test_case/build /tmp/tmp0aukos52/cesmoak_prog_josh/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp0aukos52/cesmoak_prog_josh/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 21 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/src/prog.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 1233 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-lm', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 142 ms
+Preparation pass 3 (uniquify_built) took 13 ms
+xj-locate-joined-decls completed in 0.1 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_04_split_joined_decls/src/prog.c
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:81:5: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 | if(U=o
+      |    ~^~
+   82 | 27){     
+      | ~~
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:81:5: note: place parentheses around the assignment to silence this warning
+   81 | if(U=o
+      |     ^
+      |    (
+   82 | 27){     
+      |   
+      |   )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:81:5: note: use '==' to turn this assignment into an equality comparison
+   81 | if(U=o
+      |     ^
+      |     ==
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:111:19: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                ~^~~~~~~~~~~
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:111:19: note: place parentheses around the assignment to silence this warning
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^          
+      |                                (           )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:111:19: note: use '==' to turn this assignment into an equality comparison
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^
+      |                                 ==
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:114:10: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |      ~~~~^
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:114:10: note: place parentheses around the '==' expression to silence this warning
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^
+      |      (   )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:114:10: note: place parentheses around the & expression to evaluate it first
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^  
+      |         (   )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:120:19: warning: operator '<<' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                          ~~~^~
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:120:19: note: place parentheses around the '-' expression to silence this warning
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                             ^ 
+      |                            (  )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:122:18: warning: & has lower precedence than <; < will be evaluated first [-Wparentheses]
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^~~~~
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:122:18: note: place parentheses around the '<' expression to silence this warning
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^    
+      |                          (   )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:122:18: note: place parentheses around the & expression to evaluate it first
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^ 
+      |                       (   )
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:153:25: warning: while loop has empty body [-Wempty-body]
+  153 |         V:l=n-1; while(t<E||a);<U+000C>H=q; l=n-1;<U+000B>    <U+000C>t; if(H-60){<U+000B>O=e();<U+000C>if(o 11){
+      |                               ^
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:153:25: note: put the semicolon on a separate line to silence this warning
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:279:3: warning: operator '>>' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                               ~~              ~
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^~~~~~~~~~
+/tmp/xj-res/c_04_split_joined_decls/src/prog.c:279:3: note: place parentheses around the '-' expression to silence this warning
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                                               
+      |                                               (
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^         
+      |                           )
+7 warnings generated.
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 728
+Number of multi-declarator decl locs at user scope: 11
+Number of multi-declarator decl locations with global storage: 4
+Number of decl locations not yet handled: 0
+  Failed decl splits for reason 'macro_multi_stmt': 15
+  Curious decl splits for reason 'comma_count_mismatch': 1
+
+==========================
+Failed to parse xj-locate-joined-decls output as JSON:
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 728
+Number of multi-declarator decl locs at user scope: 11
+Number of multi-declarator decl locations with global storage: 4
+Number of decl locations not yet handled: 0
+  Failed decl splits for reason 'macro_multi_stmt': 15
+  Curious decl splits for reason 'comma_count_mismatch': 1
+

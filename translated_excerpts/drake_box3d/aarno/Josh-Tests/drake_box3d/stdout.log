@@ -1,0 +1,1466 @@
+/tmp/tmp7wddlsud/drake_box3d/test_case/build /tmp/tmp7wddlsud/drake_box3d/test_case
+-- The C compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp7wddlsud/drake_box3d/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 13 ms
+-- The C compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/core.c.o
+[ 50%] Building C object CMakeFiles/driver.dir/types.c.o
+[ 50%] Building C object CMakeFiles/driver.dir/main.c.o
+[ 66%] Building C object CMakeFiles/driver.dir/arena_allocator.c.o
+[ 83%] Building C object CMakeFiles/driver.dir/math_functions.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 899 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-lm', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 402 ms
+Preparation pass 3 (uniquify_built) took 16 ms
+xj-locate-joined-decls completed in 0.2 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/5] Processing file /tmp/xj-res/c_04_split_joined_decls/core.c
+[2/5] Processing file /tmp/xj-res/c_04_split_joined_decls/math_functions.c
+[3/5] Processing file /tmp/xj-res/c_04_split_joined_decls/types.c
+[4/5] Processing file /tmp/xj-res/c_04_split_joined_decls/arena_allocator.c
+[5/5] Processing file /tmp/xj-res/c_04_split_joined_decls/main.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 5442
+Number of multi-declarator decl locs at user scope: 12
+Number of multi-declarator decl locations with global storage: 0
+Number of decl locations not yet handled: 0
+  Failed decl splits for reason 'macro_multi_stmt': 4
+
+==========================
+Preparation pass 4 (split_joined_decls) took 189 ms
+Codehawk parsed project in 1.0 seconds
+Codehawk stderr:
+14:56.17.193:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/arena_allocator.i [CHC/cchcil/cCHXParseFile.ml:269]
+14:56.17.197:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.200:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/arena_allocator' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.202:chk:INFO: Found 12 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.202:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/arena_allocator.c
+14:56.17.204:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.207:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3ArenaSync' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.207:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3ArenaSync/arena_allocator_b3ArenaSync_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.209:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3ArenaOverflowAlloc' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.210:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3ArenaOverflowAlloc/arena_allocator_b3ArenaOverflowAlloc_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.212:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3DestroyArena' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.212:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3DestroyArena/arena_allocator_b3DestroyArena_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.214:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3CreateArena' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.214:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3CreateArena/arena_allocator_b3CreateArena_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.217:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetMaxStackAllocation' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.217:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetMaxStackAllocation/arena_allocator_b3GetMaxStackAllocation_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.219:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetStackAllocation' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.219:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetStackAllocation/arena_allocator_b3GetStackAllocation_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.221:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetStackCapacity' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.221:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GetStackCapacity/arena_allocator_b3GetStackCapacity_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.223:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GrowStack' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.224:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3GrowStack/arena_allocator_b3GrowStack_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.226:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3StackFree' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.226:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3StackFree/arena_allocator_b3StackFree_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.228:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3StackAlloc' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.228:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3StackAlloc/arena_allocator_b3StackAlloc_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.231:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3DestroyStack' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.231:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3DestroyStack/arena_allocator_b3DestroyStack_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.233:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3CreateStack' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.234:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/functions/b3CreateStack/arena_allocator_b3CreateStack_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.234:chk:INFO: Saved 12 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+14:56.17.234:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/arena_allocator_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+14:56.17.234:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/arena_allocator/arena_allocator_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:214: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:251: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:268: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:285: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+14:56.17.349:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/core.i [CHC/cchcil/cCHXParseFile.ml:269]
+14:56.17.352:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.354:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/core' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.357:chk:INFO: Found 29 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/core.c
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/platform.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/platform.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.357:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/rapidhash.h
+14:56.17.359:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.361:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Hash64NonZero' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.361:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Hash64NonZero/core_b3Hash64NonZero_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.363:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3StrCpy' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.364:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3StrCpy/core_b3StrCpy_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.366:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AllocZero' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.366:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AllocZero/core_b3AllocZero_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.368:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetByteCount' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.368:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetByteCount/core_b3GetByteCount_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.370:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GrowAllocZeroed' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.371:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GrowAllocZeroed/core_b3GrowAllocZeroed_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.373:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GrowAlloc' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.373:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GrowAlloc/core_b3GrowAlloc_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.376:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Free' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.376:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Free/core_b3Free_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.378:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Alloc' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.379:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Alloc/core_b3Alloc_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.381:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetAllocator' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.381:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetAllocator/core_b3SetAllocator_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.384:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetMaxManifoldPoints' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.384:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetMaxManifoldPoints/core_b3GetMaxManifoldPoints_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.387:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3IsDoublePrecision' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.387:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3IsDoublePrecision/core_b3IsDoublePrecision_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.390:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetVersion' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.390:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetVersion/core_b3GetVersion_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.393:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Log' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.393:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3Log/core_b3Log_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.395:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetLogFcn' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.396:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetLogFcn/core_b3SetLogFcn_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.398:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3DefaultLogFcn' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.398:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3DefaultLogFcn/core_b3DefaultLogFcn_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.400:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3InternalAssert' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.401:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3InternalAssert/core_b3InternalAssert_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.403:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetAssertFcn' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.403:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetAssertFcn/core_b3SetAssertFcn_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.406:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3DefaultAssertFcn' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.406:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3DefaultAssertFcn/core_b3DefaultAssertFcn_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.408:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetLengthUnitsPerMeter' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.408:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3GetLengthUnitsPerMeter/core_b3GetLengthUnitsPerMeter_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.410:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetLengthUnitsPerMeter' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.411:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3SetLengthUnitsPerMeter/core_b3SetLengthUnitsPerMeter_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.414:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AtomicLoadI64' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.414:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AtomicLoadI64/core_b3AtomicLoadI64_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.416:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AtomicFetchAddI64' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.416:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/b3AtomicFetchAddI64/core_b3AtomicFetchAddI64_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.418:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.419:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash/core_rapidhash_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.421:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash_withSeed' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.421:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash_withSeed/core_rapidhash_withSeed_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.423:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash_internal' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.424:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapidhash_internal/core_rapidhash_internal_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.427:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_read32' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.427:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_read32/core_rapid_read32_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.429:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_read64' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.429:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_read64/core_rapid_read64_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.431:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_mix' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.432:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_mix/core_rapid_mix_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.434:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_mum' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.434:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/functions/rapid_mum/core_rapid_mum_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.434:chk:INFO: Saved 29 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+14:56.17.435:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/core_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+14:56.17.435:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/core/core_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:214: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:251: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:268: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:285: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+14:56.17.535:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/types.i [CHC/cchcil/cCHXParseFile.ml:269]
+14:56.17.537:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.540:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/types' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.542:chk:INFO: Found 17 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.542:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.543:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/types.c
+14:56.17.545:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.548:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultDebugDraw' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.548:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultDebugDraw/types_b3DefaultDebugDraw_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.551:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawString' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.551:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawString/types_b3EmptyDrawString_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.553:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawBox' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.553:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawBox/types_b3EmptyDrawBox_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.555:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawBounds' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.556:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawBounds/types_b3EmptyDrawBounds_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.558:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawCapsule' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.558:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawCapsule/types_b3EmptyDrawCapsule_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.560:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawSphere' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.561:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawSphere/types_b3EmptyDrawSphere_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.563:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawPoint' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.563:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawPoint/types_b3EmptyDrawPoint_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.565:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawTransform' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.565:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawTransform/types_b3EmptyDrawTransform_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.568:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawSegment' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.568:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawSegment/types_b3EmptyDrawSegment_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.570:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawShape' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.570:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3EmptyDrawShape/types_b3EmptyDrawShape_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.572:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultShapeDef' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.572:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultShapeDef/types_b3DefaultShapeDef_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.575:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultSurfaceMaterial' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.575:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultSurfaceMaterial/types_b3DefaultSurfaceMaterial_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.577:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultQueryFilter' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.577:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultQueryFilter/types_b3DefaultQueryFilter_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.579:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultFilter' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.580:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultFilter/types_b3DefaultFilter_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.582:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultBodyDef' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.582:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultBodyDef/types_b3DefaultBodyDef_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.584:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultWorldDef' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.585:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3DefaultWorldDef/types_b3DefaultWorldDef_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.587:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3GetTaskTypeName' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.587:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/functions/b3GetTaskTypeName/types_b3GetTaskTypeName_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.587:chk:INFO: Saved 17 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+14:56.17.588:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/types_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+14:56.17.589:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/types/types_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+14:56.17.647:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/main.i [CHC/cchcil/cCHXParseFile.ml:269]
+14:56.17.651:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.653:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/main' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.655:chk:INFO: Found 1 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+14:56.17.655:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/main.c
+14:56.17.659:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.662:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/functions/main' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.662:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/functions/main/main_main_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.662:chk:INFO: Saved 1 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+14:56.17.662:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/main_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+14:56.17.662:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/main/main_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:214: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:251: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:268: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:285: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+14:56.17.822:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/math_functions.i [CHC/cchcil/cCHXParseFile.ml:269]
+14:56.17.824:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.827:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/math_functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+14:56.17.830:chk:INFO: Found 37 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.c
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_internal.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.830:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/math_functions.h
+14:56.17.833:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.835:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidRay' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.835:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidRay/math_functions_b3IsValidRay_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.838:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Steiner' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.838:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Steiner/math_functions_b3Steiner_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.841:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3BoxInertia' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.841:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3BoxInertia/math_functions_b3BoxInertia_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.843:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3CylinderInertia' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.844:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3CylinderInertia/math_functions_b3CylinderInertia_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.846:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3SphereInertia' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.846:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3SphereInertia/math_functions_b3SphereInertia_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.848:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ClosestPointOnTriangle' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.850:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ClosestPointOnTriangle/math_functions_b3ClosestPointOnTriangle_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.852:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3PointToSegmentDistance' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.852:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3PointToSegmentDistance/math_functions_b3PointToSegmentDistance_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.855:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3SegmentDistance' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.856:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3SegmentDistance/math_functions_b3SegmentDistance_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.858:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3LineDistance' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.859:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3LineDistance/math_functions_b3LineDistance_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.861:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ComputeQuatBetweenUnitVectors' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.862:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ComputeQuatBetweenUnitVectors/math_functions_b3ComputeQuatBetweenUnitVectors_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.864:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MakeQuatFromMatrix' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.864:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MakeQuatFromMatrix/math_functions_b3MakeQuatFromMatrix_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.867:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ComputeCosSin' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.868:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ComputeCosSin/math_functions_b3ComputeCosSin_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.871:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidWorldTransform' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.871:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidWorldTransform/math_functions_b3IsValidWorldTransform_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.874:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidPosition' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.874:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidPosition/math_functions_b3IsValidPosition_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.876:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidPlane' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.877:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidPlane/math_functions_b3IsValidPlane_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.879:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsSaneAABB' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.880:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsSaneAABB/math_functions_b3IsSaneAABB_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.882:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsBoundedAABB' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.882:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsBoundedAABB/math_functions_b3IsBoundedAABB_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.884:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidAABB' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.885:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidAABB/math_functions_b3IsValidAABB_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.887:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidMatrix3' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.887:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidMatrix3/math_functions_b3IsValidMatrix3_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.889:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidTransform' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.890:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidTransform/math_functions_b3IsValidTransform_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.892:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidQuat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.892:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidQuat/math_functions_b3IsValidQuat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.895:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidVec3' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.895:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidVec3/math_functions_b3IsValidVec3_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.898:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidFloat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.898:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsValidFloat/math_functions_b3IsValidFloat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.900:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MakeDiagonalMatrix' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.900:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MakeDiagonalMatrix/math_functions_b3MakeDiagonalMatrix_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.902:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3NormalizeQuat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.902:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3NormalizeQuat/math_functions_b3NormalizeQuat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.904:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3DotQuat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.905:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3DotQuat/math_functions_b3DotQuat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.907:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsNormalizedQuat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.907:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsNormalizedQuat/math_functions_b3IsNormalizedQuat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.909:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Lerp' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.909:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Lerp/math_functions_b3Lerp_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.911:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Cross' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.912:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Cross/math_functions_b3Cross_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.914:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MulAdd' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.914:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3MulAdd/math_functions_b3MulAdd_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.916:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsNormalized' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.916:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3IsNormalized/math_functions_b3IsNormalized_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.918:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3LengthSquared' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.919:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3LengthSquared/math_functions_b3LengthSquared_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.921:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Dot' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.921:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Dot/math_functions_b3Dot_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.923:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Sub' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.924:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3Sub/math_functions_b3Sub_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.926:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3UnwindAngle' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.926:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3UnwindAngle/math_functions_b3UnwindAngle_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.928:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ClampFloat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.928:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3ClampFloat/math_functions_b3ClampFloat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.930:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3AbsFloat' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+14:56.17.931:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/functions/b3AbsFloat/math_functions_b3AbsFloat_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+14:56.17.931:chk:INFO: Saved 37 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+14:56.17.931:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/math_functions_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+14:56.17.933:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/math_functions/math_functions_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+[chkc] exitcode: 0
+
+Codehawk analyzed project in 3.3 seconds
+Codehawk stderr:
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+[chkc] exitcode: 0
+
+Preparation pass 5 (analyze_errno) took 4356 ms
+Collected declarations after preprocessing: 5 TUs
+Preparation pass 6 (expand_preprocessor) took 2008 ms
+xj-localize-errno will run as errno analysis proved safety
+xj-localize-errno completed in 0.2 seconds
+xj-localize-errno stderr:
+[1/5] Processing file /tmp/xj-res/c_07_localize_errno/arena_allocator.nolines.i.
+[2/5] Processing file /tmp/xj-res/c_07_localize_errno/core.nolines.i.
+[3/5] Processing file /tmp/xj-res/c_07_localize_errno/types.nolines.i.
+[4/5] Processing file /tmp/xj-res/c_07_localize_errno/main.nolines.i.
+[5/5] Processing file /tmp/xj-res/c_07_localize_errno/math_functions.nolines.i.
+[1/5] Processing file /tmp/xj-res/c_07_localize_errno/arena_allocator.nolines.i.
+[2/5] Processing file /tmp/xj-res/c_07_localize_errno/core.nolines.i.
+[3/5] Processing file /tmp/xj-res/c_07_localize_errno/types.nolines.i.
+[4/5] Processing file /tmp/xj-res/c_07_localize_errno/main.nolines.i.
+[5/5] Processing file /tmp/xj-res/c_07_localize_errno/math_functions.nolines.i.
+
+Preparation pass 7 (localize_errno) took 372 ms
+xj-prepare-unionbitcasts completed in 0.1 seconds
+xj-prepare-unionbitcasts stderr:
+[1/5] Processing file /tmp/xj-res/c_08_convert_union_bitcasts/arena_allocator.nolines.i.
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/arena_allocator.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[2/5] Processing file /tmp/xj-res/c_08_convert_union_bitcasts/core.nolines.i.
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/core.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[3/5] Processing file /tmp/xj-res/c_08_convert_union_bitcasts/types.nolines.i.
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/types.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[4/5] Processing file /tmp/xj-res/c_08_convert_union_bitcasts/main.nolines.i.
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/main.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[5/5] Processing file /tmp/xj-res/c_08_convert_union_bitcasts/math_functions.nolines.i.
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/math_functions.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+
+Preparation pass 8 (convert_union_bitcasts) took 305 ms
+xj-prepare-pointertransform completed in 0.2 seconds
+xj-prepare-pointertransform stderr:
+[1/5] Processing file /tmp/xj-res/c_09_pointertransform/arena_allocator.nolines.i.
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/arena_allocator.nolines.i: # pointers found: 1, # pointers replaced: 1
+pointer FOUND and REPLACED
+[REPLACED] arena_allocator.nolines.i line 418:16 pointer var 'entry' in b3StackFree
+[2/5] Processing file /tmp/xj-res/c_09_pointertransform/core.nolines.i.
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/core.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[3/5] Processing file /tmp/xj-res/c_09_pointertransform/types.nolines.i.
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/types.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[4/5] Processing file /tmp/xj-res/c_09_pointertransform/main.nolines.i.
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/main.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[5/5] Processing file /tmp/xj-res/c_09_pointertransform/math_functions.nolines.i.
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/math_functions.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+
+Preparation pass 9 (pointertransform) took 329 ms
+Preparation pass 10 (uniquify_statics) took 2540 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/main.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/main.nolines.i'], output='CMakeFiles/driver.dir/main.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/types.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/types.nolines.i'], output='CMakeFiles/driver.dir/types.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/core.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/core.nolines.i'], output='CMakeFiles/driver.dir/core.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/arena_allocator.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/arena_allocator.nolines.i'], output='CMakeFiles/driver.dir/arena_allocator.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/math_functions.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/math_functions.nolines.i'], output='CMakeFiles/driver.dir/math_functions.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/arena_allocator.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/arena_allocator.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/arena_allocator.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/arena_allocator.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/arena_allocator.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/core.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/core.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/core.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/core.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/core.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/core.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/types.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/types.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/types.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/types.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/types.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/types.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/main.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/main.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/main.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/main.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/main.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/main.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/math_functions.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/math_functions.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/math_functions.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/math_functions.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/math_functions.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/math_functions.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-o',
+                                         'driver',
+                                         '-lm'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/main.c.o',
+                                 'CMakeFiles/driver.dir/types.c.o',
+                                 'CMakeFiles/driver.dir/core.c.o',
+                                 'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                 'CMakeFiles/driver.dir/math_functions.c.o'],
+                    libs=['m'],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+cached  signature: ['c824e6c9c6c1a0c99513694a53f0add08866ff7c64ee5bca73ee24554a81c926', 'rev-5a807b90f', '--datalog-analysis=unification', '--debug-datalog=false', '--context-sensitivity=insensitive', '--entrypoints=library', '--internalize-globals']
+current signature: ['ae7c4278e9ec4d5143f35a7da05016ff8ecd75cf95df3adf361eb6b565c89eb8', 'rev-5a807b90f', '--datalog-analysis=unification', '--debug-datalog=false', '--context-sensitivity=insensitive', '--entrypoints=library', '--internalize-globals']
+Bitcode differs from cached cclyzer++ results; recomputing analysis...
+Running cclyzer++ analysis, this can take a while for larger programs...
+..................................... (11.11 s)
+Preparation pass 11 (run_cclzyerpp_analysis) took 11597 ms
+calling localize_mutable_globals_phase1()...
+xj-find-fn-ptr-decls completed in 0.1 seconds
+xj-find-fn-ptr-decls stderr:
+==========================
+[1/5] Processing file /tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i
+[2/5] Processing file /tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i
+[3/5] Processing file /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i
+[4/5] Processing file /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i
+[5/5] Processing file /tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i
+
+==========================
+xj-find-fn-ptr-decls stdout:
+==========================
+{
+"modified_fn_ptr_type_locs": {
+}
+,
+"modified_fn_ptr_typedef_uses": {
+}
+,
+"fn_ptr_typedef_decls": {
+"/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i":
+[{ "name": "__compar_fn_t", "def_start_offset": 17392, "decl_post_offset": 17450, "name_offset": 17406, "lparen_offset": 17421, "rparen_offset": 17448 }]}
+,
+"unmod_fn_occ_wrappers": {
+}
+,
+"higher_order_potentially_modified_fn_ptr_type_locs": {
+}
+,
+"var_decl_fn_ptr_arg_lparen_locs": {
+"/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i":
+{"logFcn": 3513, "function": 13178, "freeFcn": 3376, "allocFcn": 3318, "assertFcn": 3427},
+"/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i":
+{"logFcn": 3513, "function": 5285, "freeFcn": 3376, "allocFcn": 3318, "assertFcn": 3427},
+"/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i":
+{"b3AssertHandler": 22555, "b3_allocFcn_xjtr_0": 22446, "logFcn": 22641, "function": 24413, "b3_freeFcn_xjtr_0": 22504, "b3LogHandler": 22641, "freeFcn": 22504, "allocFcn": 22446, "assertFcn": 22555},
+"/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i":
+{"logFcn": 3513, "function": 96239, "task": 65659, "freeFcn": 3376, "allocFcn": 3318, "assertFcn": 3427},
+"/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i":
+{"fcn": 109078, "logFcn": 3513, "callback": 81656, "function": 63792, "task": 66862, "freeFcn": 3376, "allocFcn": 3318, "assertFcn": 3427}}
+,
+"globals_without_initializers": ["stdout", "sys_nerr", "signgam", "stdin", "stderr", "b3_byteCount_xjtr_0", "sys_errlist"]}
+==========================
+ineligible_lifting: ['b3DefaultLogFcn_xjtr_0', 'b3DefaultAssertFcn_xjtr_0']
+mutated_globals: ['b3_byteCount_xjtr_0', 'b3AssertHandler', 'b3LogHandler', 'b3_allocFcn_xjtr_0', 'b3_freeFcn_xjtr_0', 'b3SetLengthUnitsPerMeter', 'b3_lengthUnitsPerMeter_xjtr_0']
+escaped_globals: []
+  collect_cursors_by_loc took 0.193 seconds
+phase1, cloning typedef-backed function pointer types
+phase1, renaming typedef-backed function pointer use sites
+phase1, adding rewrites for modified_fn_ptr_type_locs
+phase1, adding rewrites for unmod_fn_occ_wrappers
+phase1, adding rewrites for  nonmain_tissue_function_cursors
+phase1, adding rewrites for placeholder-for-xjg
+phase1, finding main()
+phase1, replicating type modifications across TUs
+phase1, appplying rewrites
+... localize_mutable_globals_phase1() done, elapsed: 0.9
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 727, column 180>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 851, column 171>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 879, column 204>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 887, column 191>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 1151, column 138>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i', line 2561, column 18>: format argument not a string type [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i', line 144, column 18>: format argument not a string type [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 764, column 171>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 792, column 204>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 800, column 191>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 811, column 41>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 1064, column 138>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i', line 1181, column 18>: format argument not a string type [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 600, column 18>: format argument not a string type [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 1455, column 180>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 1579, column 171>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 1607, column 204>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 1615, column 191>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i', line 1879, column 138>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i', line 257, column 18>: format argument not a string type [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i', line 284, column 48>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i', line 291, column 235>: too few arguments to function call, expected 4, have 3 [3]
+Diagnostic <SourceLocation file '/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i', line 360, column 44>: too few arguments to function call, expected 3, have 2 [3]
+Detected errors that are not possibly fixable; aborting localization of mutable globals.
+
+================================================================================
+STEP 2b: Finding struct/union dependencies
+================================================================================
+
+================================================================================
+SUMMARY
+================================================================================
+
+Found 6 mutated global definitions:
+  - b3_lengthUnitsPerMeter_xjtr_0: float at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2225
+  - b3AssertHandler: b3AssertFcn * at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2240
+  - b3LogHandler: b3LogFcn * at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2259
+  - b3_allocFcn_xjtr_0: b3AllocFcn * at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2286
+  - b3_freeFcn_xjtr_0: b3FreeFcn * at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2287
+  - b3_byteCount_xjtr_0: b3AtomicI64 at /tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i:2288
+================================================================================
+
+================================================================================
+STEPS 5 & 6: Modifying function signatures and call sites
+================================================================================
+
+Tissue functions to modify: {'b3StackFree', 'b3CreateStack', 'b3DefaultDebugDraw', 'b3IsValidRay', 'b3DefaultWorldDef', 'b3SetLogFcn', 'b3ComputeQuatBetweenUnitVectors', 'b3DestroyArena', 'b3GrowAlloc', 'b3DefaultShapeDef', 'b3ArenaSync', 'b3IsBoundedAABB', 'b3AllocZero', 'b3SetAllocator', 'b3StrCpy', 'b3GetLengthUnitsPerMeter', 'b3IsSaneAABB', 'b3ArenaOverflowAlloc', 'b3GetByteCount', 'b3Free', 'b3DestroyStack', 'b3DefaultBodyDef', 'b3SetAssertFcn', 'b3StackAlloc', 'b3InternalAssert', 'b3CreateArena', 'b3GrowStack', 'b3Alloc', 'b3Log', 'b3SetLengthUnitsPerMeter', 'b3Lerp_xjtr_1', 'b3GrowAllocZeroed'}
+
+  --- Step 8: Replacing global variable accesses ---
+
+  --- Step 3: Creating xj_globals.h ---
+  Creating full definition header at /tmp/xj-res/c_12_localize_mutable_globals/xj_globals.h
+
+  --- Step 4: Initializing xjgv in main() ---
+
+  Analyzing global dependencies for initializers...
+    b3AssertHandler references b3DefaultAssertFcn_xjtr_0
+    b3LogHandler references b3DefaultLogFcn_xjtr_0
+
+  Globals to copy into main before xjgv: {'b3DefaultLogFcn_xjtr_0', 'b3DefaultAssertFcn_xjtr_0'}
+  Found main() at /tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:363
+  Added xjgv initialization in main()
+
+  --- Step 9: Adding includes and type definitions ---
+phase1results.all_function_names={'b3RayCastCompound', '__log10l', 'b3SimplifyHull2D', 'b3Cos_xjtr_0', 'b3MulTransforms_xjtr_0', '__sinf', 'b3IsValidTransform', 'bcmp', '__fmod', 'b3CeilingPow2_xjtr_0', 'b3CreateMesh', 'b3MulSV2_xjtr_0', 'b3DynamicTree_Rebuild', 'index', '__ceil', 'b3DefaultBodyDef', 'b3Conjugate_xjtr_2', 'b3MulMV2_xjtr_0', '__atan2l', 'b3PlaneSeparation_xjtr_0', 'b3LoadWorldId_xjtr_1', 'b3AABB_Contains_xjtr_0', 'b3DefaultLogFcn_xjtr_0', 'b3ToRelativeTransform_xjtr_1', 'b3DynamicTree_CreateProxy', 'b3AtomicLoadU32_xjtr_0', '__hypot', 'strncasecmp', 'popen', 'b3Conjugate_xjtr_1', 'b3MakeDebugColor_xjtr_1', 'b3InvMulWorldTransforms_xjtr_0', 'atexit', 'b3DefaultPogoJointDef', 'b3Blend2_xjtr_2', 'b3Invert2_xjtr_0', 'b3ComputeCapsuleMass', 'yn', 'b3RemoveHelper_xjtr_0', 'b3DefaultFilter', 'b3GetHullEdges_xjtr_0', 'lrand48', 'aligned_alloc', 'abort', 'b3OffsetAABB_xjtr_0', 'b3MaxElement_xjtr_0', 'b3EmptyDrawBox_xjtr_0', 'mkstemp', 'b3DotQuat_xjtr_1', 'wcstombs', '__modfl', 'b3ClampInt_xjtr_1', 'rand', 'calloc', 'log', 'fread', 'rpmatch', 'asinl', 'lcong48_r', 'b3DestroySemaphore', 'b3OverlapCapsule', 'b3GetHullEdgeCosines_xjtr_0', '__log1pl', 'b3MakeWorldTransform_xjtr_0', 'b3MulMV_xjtr_0', '__remainderf', '__frexp', 'strlen', 'strcat', 'b3SpringDamper_xjtr_2', '__nexttowardf', 'b3TransformPoint_xjtr_0', 'isnanl', 'b3LoadJointId_xjtr_0', 'cbrt', 'b3GetHullVertices_xjtr_0', 'b3GetStackAllocation', 'b3GetMeshVertexFlags_xjtr_0', 'b3CloneHull', 'b3RayCastCapsule', 'strtouq', '__exp2', 'b3IsValidPosition', 'nexttowardf', 'b3IntegrateRotation_xjtr_0', 'b3Atan2_xjtr_0', 'b3IsValidQuat', '__isnan', '__signbitl', 'b3Length2_xjtr_0', 'lcong48', '__tanh', 'b3DynamicTree_Load', 'significandf', 'b3SegmentDistance', 'b3Perp_xjtr_0', 'jnf', 'lgammaf', 'b3InternalAssert', '__tgammaf', 'b3RotateVector_xjtr_2', 'b3LoadShapeId_xjtr_0', 'snprintf', '__ceilf', 'atanl', 'feof', 'b3MakeQuatFromAxisAngle_xjtr_2', 'b3NegateQuat_xjtr_1', 'sscanf', 'b3MakeDebugColor_xjtr_0', '__isnanl', 'exp2f', 'log2', 'mbtowc', 'log1p', 'b3AtomicStoreU32_xjtr_0', 'b3RoundUpFloat_xjtr_0', 'fscanf', 'feof_unlocked', '__scalblnf', 'strtof', 'b3DynamicTree_GetUserData_xjtr_0', 'strsep', 'llrintf', 'getchar', '__cbrt', 'b3ShapeCastCapsule', 'powl', 'ilogb', '__fabs', 'clearerr', 'scalblnf', 'lgammal_r', 'strcasecmp_l', 'b3EmplaceHelper_xjtr_0', 'b3AbsMatrix3_xjtr_0', 'nanl', 'b3LerpPosition_xjtr_0', 'b3TransformInertia_xjtr_0', '__acosf', '__ilogbl', 'roundl', 'b3GetByIndex_xjtr_0', 'cbrtf', 'ferror_unlocked', '__expm1f', '__asinl', '__erfl', 'b3MakeAABB_xjtr_0', 'log1pl', '__remainder', '__atanhf', 'b3MakeWorldTransform_xjtr_2', 'b3AddMM_xjtr_0', 'b3DynamicTree_GetRootBounds', 'b3MinFloat_xjtr_1', 'lrintl', 'b3NormalizePlane_xjtr_0', 'b3Clamp_xjtr_2', '__j0l', '__erff', '__exp2l', 'b3AddMM_xjtr_2', 'logb', 'strcspn', 'b3ModifiedCross_xjtr_0', 'b3MulAdd_xjtr_1', 'y0f', 'b3DynamicTree_Create', 'copysignf', '__ldexpf', 'jrand48_r', '__ceill', 'b3ToPos_xjtr_1', 'b3MaxFloat_xjtr_2', 'cosh', 'asinhl', 'b3AABB_Extents_xjtr_2', 'logl', 'b3UnwindAngle_xjtr_2', '__j0f', 'mblen', 'strxfrm', 'b3NegateQuat_xjtr_2', 'b3CreateSemaphore', 'b3DefaultSphericalJointDef', 'b3AABB_Area_xjtr_1', 'atan2f', 'nextafterf', 'b3MulMV_xjtr_1', '__modff', 'b3InvTransformPoint_xjtr_2', 'b3Dot_xjtr_0', '__log2f', 'srand48_r', '__isnanf', 'b3SubPos_xjtr_2', '__truncf', 'strxfrm_l', 'b3StoreBodyId_xjtr_0', '__gamma', 'b3DefaultMotionLockJointDef', 'select', 'b3GetHullFaces_xjtr_0', 'erfcf', 'b3MakeWorldTransform_xjtr_1', 'rapidhashNano_withSeed_xjtr_0', 'b3CreateMutex', 'b3DynamicTree_GetByteCount', '__j1', '__fabsf', 'b3ClampLength_xjtr_0', 'ilogbf', 'free', 'b3CollideTriangleAndSphere', 'b3NegateQuat_xjtr_0', 'b3MakeCubeHull', 'lround', 'b3MulMM_xjtr_1', 'b3ToPos_xjtr_0', '__asinhf', '__uint16_identity_xjtr_0', 'b3GetHullSoaVertices_xjtr_0', 'ungetc', 'b3DistanceSquared_xjtr_0', 'memcpy', '__dreml', 'b3Hull2D', 'drem', '__lgamma', 'b3MulMV_xjtr_2', '__j1l', 'b3IsNormalized_xjtr_1', 'b3MinFloat_xjtr_2', 'b3AtomicFetchOrU32_xjtr_0', '__fmal', '__lrintf', 'b3CreateBoxMesh', 'b3AddMM_xjtr_1', 'b3MulWorldTransforms_xjtr_2', 'b3MakeDiagonalMatrix_xjtr_0', 'exit', '__erfc', 'b3AABB_Overlaps_xjtr_1', '__tanf', 'strtoll', 'b3EmptyDrawSegment_xjtr_0', 'setbuffer', 'b3CollideMeshAndHull', 'nanf', 'getdelim', 'b3OffsetPos_xjtr_2', 'b3LoadBodyId_xjtr_0', 'expl', '__fminf', 'b3AllocZero', 'b3LoadWorldId_xjtr_0', 'log10l', 'erff', 'b3InvertT_xjtr_0', 'jrand48', '__nearbyintf', 'b3ClampInt_xjtr_2', 'b3CreateWave', 'b3GetHullSoaNormals_xjtr_0', 'nextafterl', '__remquo', 'b3CreateGrid', 'b3ArbitraryPerp_xjtr_0', 'b3InvMulWorldTransforms_xjtr_1', 'b3Sign_xjtr_2', 'exp2', 'b3TransformWorldPoint_xjtr_0', '__frexpl', '__y1', '__fmodl', 'b3Abs_xjtr_1', 'b3SetAllocator', 'remove', 'b3GetMeshEdgeAngles_xjtr_0', 'y1f', 'b3WaitSemaphore', 'malloc', 'tempnam', 'b3Cos_xjtr_1', '__log1p', 'b3CreateHollowBoxMesh', '__bswap_64_xjtr_0', 'b3InvTransformWorldPoint_xjtr_1', '__nextafter', '__tanhl', 'b3GrowStack', 'strcoll', '__llroundl', 'b3Distance_xjtr_0', 'tgamma', 'b3RotateInertia_xjtr_0', 'b3DynamicTree_GetAABB_xjtr_0', 'atanhf', 'b3DistanceSquared_xjtr_2', 'b3MulSub2_xjtr_0', 'b3Dot2_xjtr_0', 'b3LengthSquared_xjtr_2', 'b3AABB_Center_xjtr_2', 'erfl', 'b3AtomicLoadI64_xjtr_0', 'b3GetPointSupport', 'b3IsNormalizedQuat_xjtr_2', 'lroundl', 'rapid_read64_xjtr_0', 'ceilf', 'b3MulAdd_xjtr_0', '__tanhf', '__sqrt', 'b3Solve2_xjtr_0', 'b3OverlapSphere', 'strstr', '__y1l', 'erfcl', 'b3GetHullPoints_xjtr_0', 'b3MinInt_xjtr_2', 'b3Free', '__llroundf', 'b3GetAxisAngle_xjtr_1', 'b3Log', '__isinff', 'sqrtl', 'lrintf', 'b3InvMulTransforms_xjtr_1', 'tgammaf', 'b3NLerp_xjtr_2', 'tmpnam_r', 'b3CreateHeightField', 'flockfile', 'b3TransformPlane_xjtr_0', 'b3DefaultDistanceJointDef', 'fputc_unlocked', 'b3InvTransformPoint_xjtr_0', '__tanl', 'b3ComputeQuatBetweenUnitVectors', 'lgamma', 'labs', 'b3LoadContactId_xjtr_0', 'b3AlignUp8_xjtr_0', '__j0', 'fdopen', 'b3MakeNormalFromPoints_xjtr_0', '__acos', 'b3IsBoundedAABB', 'llroundl', 'printf', '__exp2f', 'b3InvMulWorldTransforms_xjtr_2', 'setstate_r', 'b3IsValidMatrix3', 'b3Hash64NonZero', '__copysignf', 'b3AABB_Contains_xjtr_1', 'acosf', 'b3StoreShapeId_xjtr_0', 'strerror', 'b3IsValidVec3', 'ftell', 'strndup', 'b3NegateMat3_xjtr_2', 'b3MulSM_xjtr_1', 'b3Cross2_xjtr_0', '__logf', 'strncasecmp_l', 'lroundf', 'b3MakeTransformedBoxHull', '__issignalingf', 'b3InvRotateVector_xjtr_1', 'j0', 'b3MulSM_xjtr_2', 'srand48', 'b3GetMilliseconds', 'qecvt_r', 'b3RoundDownFloat_xjtr_2', 'rapidhash_withSeed_xjtr_0', 'b3Sign_xjtr_1', 'on_exit', 'b3LoadJointId_xjtr_1', 'b3GetCompoundHull', 'b3InvRotateVector_xjtr_0', 'b3Lerp_xjtr_1', 'ilogbl', 'b3QueryHeightField', 'b3IsValidRay', 'b3CreateComplexHull', '__logbf', '__fmaf', 'putc', 'qfcvt_r', '__lgammaf_r', 'b3TransformPoint_xjtr_1', 'b3MulQuat_xjtr_0', 'isnan', 'nan', 'sqrt', 'fcvt_r', 'qgcvt', 'rindex', 'b3DumpHeightData', 'b3MakeQuatFromAxisAngle_xjtr_1', 'rapidhashMicro_withSeed_xjtr_0', '__bswap_16_xjtr_0', 'fread_unlocked', 'b3IntersectSegmentTriangle', 'vdprintf', 'b3EmptyDrawCapsule_xjtr_0', 'fclose', 'b3GetLengthAndNormalize_xjtr_1', '__frexpf', 'modf', 'b3LerpFloat_xjtr_0', '__fma', '__lrintl', '__fmodf', 'acosh', 'b3OffsetAABB_xjtr_1', 'strchr', 'b3MakeBoxHull', 'b3MinInt_xjtr_0', '__significandl', 'b3MinElement_xjtr_0', 'memchr', 'b3SignalSemaphore', 'logbl', 'b3GetTwistAngle_xjtr_0', 'fmodf', 'b3DefaultWheelJointDef', 'acoshl', '__ynl', 'vprintf', 'b3GetLengthUnitsPerMeter', 'b3Sin_xjtr_2', 'b3Distance_xjtr_1', '__sinhf', '__log10', 'scalbl', 'b3Clamp_xjtr_0', 'copysignl', 'strtoull', 'fflush_unlocked', 'b3CreateWaveMesh', 'log2f', 'b3Cos_xjtr_2', 'b3SafeScale_xjtr_0', '__cos', '__lgammaf', '__copysignl', 'significand', 'b3MulQuat_xjtr_1', '__nearbyint', 'b3DefaultShapeDef', 'getline', 'memccpy', 'posix_memalign', 'b3AABB_Inflate_xjtr_1', 'b3ClosestPointToAABB_xjtr_1', 'renameat', 'frexp', 'b3MulSM_xjtr_0', 'rintf', 'clearenv', 'b3IsSweepNormalized', '__issignalingl', '_Exit', 'b3GetCompoundChild', 'b3SubPos_xjtr_1', 'strerror_r', 'b3MulTransforms_xjtr_2', 'b3GetMaxManifoldPoints', 'b3Blend2_xjtr_0', 'b3CreateRock', 'b3Normalize_xjtr_0', 'b3GrowAllocZeroed', 'b3Cross_xjtr_0', 'b3DynamicTree_DestroyProxy', 'b3Yield', 'b3InvRotateVector_xjtr_2', 'j0l', 'b3GrowAlloc', 'b3Hash', 'b3MulSub_xjtr_0', 'b3QueryCompound', '__modf', 'strcmp', 'b3CreateThread', 'b3StrCpy', 'b3RayCastMesh', 'fgetc_unlocked', 'rint', 'pclose', 'b3InvMulQuat_xjtr_1', 'b3Conjugate_xjtr_0', 'b3DynamicTree_MoveProxy', 'b3DynamicTree_GetCategoryBits', 'b3AABB_AddPoint_xjtr_0', 'strtok', '__lroundl', 'b3Add2_xjtr_0', 'ynf', '__lround', '__isinfl', 'remquol', 'b3Bump_xjtr_0', '__floor', '__log2', '__sinh', 'b3DefaultMotorJointDef', 'log10', 'b3LoadHeightField', 'b3DynamicTree_Validate', 'ffsll', 'puts', 'b3DestroyArena', 'main', 'ceil', 'b3ArenaSync', '__remainderl', 'b3IsValidWorldTransform', 'strncpy', '__scalbnl', 'b3DynamicTree_Query', '__y0f', 'b3ClampInt_xjtr_0', 'b3StackAlloc', 'fwrite_unlocked', 'b3CollideCapsules', 'tgammal', 'b3SphereInertia', 'b3DynamicTree_EnlargeProxy', 'b3MakeAABB_xjtr_1', 'nexttoward', 'l64a', 'expm1l', 'scalbnf', 'b3MaxFloat_xjtr_0', 'copysign', 'b3ComputeMassProperties', '__atanf', 'rapidhash_internal_xjtr_0', 'llabs', 'b3InvMulTransforms_xjtr_0', 'rand_r', 'b3DynamicTree_Destroy', 'b3DistanceSquared_xjtr_1', 'b3AABB_Contains_xjtr_2', 'b3InvTransformPoint_xjtr_1', 'b3ShapeCastHull', 'tmpnam', 'b3CollideHulls', 'b3Abs_xjtr_2', 'b3Add_xjtr_2', '__ldexpl', '__sqrtf', 'b3Det_xjtr_1', 'fflush', 'b3AABB_Union_xjtr_2', '__scalbf', 'b3SubMM_xjtr_2', 'b3CreateCylinder', 'b3DefaultRevoluteJointDef', 'b3IsAVX2Available', 'setstate', 'b3StoreWorldId_xjtr_0', '__fdimf', 'b3GetAxisAngle_xjtr_2', 'b3MinFloat_xjtr_0', 'b3MajorAxis_xjtr_0', 'ftrylockfile', 'b3MakePlaneFromNormalAndPoint_xjtr_0', 'b3Cross_xjtr_1', '__cosl', 'strtold', 'isinfl', 'b3CylinderInertia', '__tgammal', '__remquol', 'b3ClosestPointOnTriangle', 'b3MakeQuatFromAxisAngle_xjtr_0', '__log10f', '__bswap_32_xjtr_0', '__copysign', 'b3ClipVector', 'putw', 'truncl', 'hypotl', 'b3AtomicStoreInt_xjtr_0', '__significandf', 'j0f', '__powf', 'fileno', '__lgammal_r', 'b3InvertT_xjtr_1', 'b3Blend3_xjtr_0', 'b3GetMillisecondsAndReset', '__coshf', 'drand48_r', '__finitef', 'atan2', 'scalbn', 'b3ToVec3_xjtr_0', 'acoshf', 'b3Mul_xjtr_1', 'cosf', 'roundf', '__gammaf', 'lgammal', '__fmaxf', 'b3InvertMatrix_xjtr_0', 'perror', 'getw', 'b3AABB_Extents_xjtr_0', 'b3Atan2_xjtr_1', '__ynf', '__signbit', '__cosh', 'memset', '__hypotf', 'b3NLerp_xjtr_0', 'b3MakeMatrixFromQuat_xjtr_1', '__overflow', 'lgamma_r', '__ilogb', 'b3DefaultWorldDef', 'b3DynamicTree_RayCast', 'b3TransformWorldPoint_xjtr_2', 'putenv', 'b3IsNormalized_xjtr_0', 'b3ToRelativeTransform_xjtr_0', 'hypot', 'fwrite', 'b3AtomicCompareExchangeInt_xjtr_0', 'mrand48', 'a64l', '__isinf', 'atol', 'b3ClampFloat_xjtr_0', 'freopen', 'fdiml', 'b3SolvePlanes', 'b3SpringDamper_xjtr_0', 'ecvt_r', 'b3StoreContactId_xjtr_0', 'b3GetQuatAngle_xjtr_2', 'b3CreateHull', 'jnl', 'llrintl', 'b3Cross_xjtr_2', 'fmax', 'ldexp', 'b3TransformPoint_xjtr_2', 'b3RoundUpFloat_xjtr_1', 'fdim', 'b3Perp_xjtr_2', 'gammaf', 'b3NormalizeQuat_xjtr_1', 'fseek', 'b3DefaultMoverJointDef', 'b3MaxElementIndex_xjtr_0', '__logl', 'y1', 'b3CollideHullAndCapsule', 'b3DynamicTree_BoxCast', '__cbrtl', 'b3EmptyDrawTransform_xjtr_0', 'b3Clamp_xjtr_1', 'b3OffsetPos_xjtr_1', '__erfcl', 'b3IsDoublePrecision', '__atan2', 'jn', 'b3Add_xjtr_1', 'b3DynamicTree_QueryClosest', 'vfprintf', 'b3ShapeCastSphere', 'srandom', 'j1', 'b3Solve3_xjtr_1', 'b3Neg_xjtr_2', 'clearerr_unlocked', 'b3MinVec2_xjtr_0', 'b3GetTwistAngle_xjtr_2', 'b3Sin_xjtr_0', 'b3InvertMatrix_xjtr_2', 'b3InvTransformWorldPoint_xjtr_2', 'b3MulMM_xjtr_0', 'b3MaxInt_xjtr_2', 'getenv', 'b3GetSwingAngle_xjtr_2', 'b3LoadContactId_xjtr_1', 'fileno_unlocked', 'expm1', 'b3EmptyDrawShape_xjtr_0', 'b3GetCompoundCapsule', '__hypotl', 'b3ShapeDistance', '__log', 'b3Length_xjtr_0', 'b3IsNormalizedQuat_xjtr_0', 'b3GetLengthAndNormalize_xjtr_2', 'exp2l', 'valloc', 'sinl', 'ynl', 'b3MakeAABB_xjtr_2', 'fmodl', '__j1f', 'b3IsWithinSegments_xjtr_0', 'ldexpf', 'ferror', 'nexttowardl', '__llrint', 'b3MakeMatrixFromQuat_xjtr_0', 'b3SubMM_xjtr_1', 'rapidhashMicro_internal_xjtr_0', '__atanh', 'mktemp', 'b3GetMaxStackAllocation', 'tanhl', 'b3ComputeHeightFieldAABB', '__stpncpy', 'fcvt', 'b3Perp_xjtr_1', '__powl', 'qfcvt', 'b3RayCastHull', 'pow', 'b3DefaultPrismaticJointDef', 'seed48', '__uint64_identity_xjtr_0', 'b3LoadBodyId_xjtr_1', 'b3CeilingInt_xjtr_0', 'logbf', '__drem', 'nearbyintl', 'lrint', 'nextafter', 'b3CreateTorusMesh', 'b3MulSub_xjtr_1', 'b3ClosestPointToAABB_xjtr_0', 'b3GetMeshMaterialIndices_xjtr_0', 'b3SubMM_xjtr_0', '__iseqsigl', 'gcvt', '__acoshf', '__stpcpy', 'asin', 'vsprintf', 'putchar', '__scalbln', 'b3DotQuat_xjtr_2', 'b3Steiner', 'b3CollideMeshAndSphere', 'vsscanf', 'b3GetLengthAndNormalize_xjtr_0', 'fmaxl', 'b3Det2_xjtr_0', '__expl', 'b3MulSub_xjtr_2', 'b3Transpose_xjtr_1', 'b3MulWorldTransforms_xjtr_1', 'b3InvTransformWorldPoint_xjtr_0', 'div', 'b3SafeScale_xjtr_1', 'b3DynamicTree_GetAreaRatio', 'coshf', 'b3DefaultWeldJointDef', 'b3GetCompoundMesh', 'b3Dot_xjtr_1', '__rint', 'b3GetMeshFlags_xjtr_0', 'b3Length_xjtr_1', 'truncf', 'b3CollideCapsuleAndSphere', 'alloca', 'fmal', '__nanf', 'b3SubPos_xjtr_0', 'b3StackFree', '__fmin', 'b3AtomicStoreU32Raw_xjtr_0', 'b3TransformWorldPoint_xjtr_1', 'b3NLerp_xjtr_1', 'modfl', '__nextafterl', '__coshl', 'scanf', 'b3Det_xjtr_0', 'b3Max_xjtr_2', 'b3Solve3_xjtr_0', 'b3GetHeight', 'b3ComputeSphereMass', 'rapidhashNano_xjtr_0', 'b3OverlapCompound', '__ldexp', '__finite', 'b3ScaleBox', 'b3Store_xjtr_0', 'b3OverlapMesh', 'finitef', '__asinhl', 'b3DotQuat_xjtr_0', 'b3OffsetAABB_xjtr_2', 'llroundf', 'b3SpringDamper_xjtr_1', '__atanhl', 'tanf', 'b3RotateVector_xjtr_0', '__fdiml', 'initstate', 'b3ArenaOverflowAlloc', 'b3DynamicTree_GetHeight', '__remquof', 'b3MakeQuatFromMatrix', 'b3ShapeCastHeightField', 'b3ShapeCastMesh', '__sinhl', '__expm1l', 'expf', 'b3ClampFloat_xjtr_2', 'mkstemps', 'memmove', 'atoll', 'b3GetTwistAngle_xjtr_1', 'b3LoadShapeId_xjtr_1', 'b3CreateGridMesh', 'b3ComputeCompoundAABB', 'y1l', 'b3AtomicFetchAddInt_xjtr_0', 'b3StoreBodyId_xjtr_1', 'fminl', '__fpclassifyf', 'y0', 'remquof', 'b3GetCompoundMaterials', '__expf', 'memcmp', '__exp', 'b3Min_xjtr_0', 'b3QuatFromExponentialMap_xjtr_0', 'scalbln', 'dremf', 'cosl', 'b3ComputeHullMass', 'b3GetHullPlanes_xjtr_0', '__fminl', 'b3DestroyHull', 'b3RayCastSphere', 'mbstowcs', '__logbl', 'wctomb', 'fmod', '__uint32_identity_xjtr_0', 'b3Neg_xjtr_0', 'cbrtl', 'b3DefaultParallelJointDef', 'isinff', '__nanl', 'fmaxf', 'bsearch', 'b3ComputeMeshAABB', 'stpcpy', 'rapidhashNano_internal_xjtr_0', '__scalbnf', 'b3GetHeightFieldFlags_xjtr_0', 'b3MulQuat_xjtr_2', 'b3DestroyMutex', 'b3Min_xjtr_1', 'getc_unlocked', 'log10f', 'b3LengthSquared_xjtr_0', 'b3MinInt_xjtr_1', 'strtod', 'b3GetCompoundSphere', 'strncmp', 'reallocarray', '__llround', 'b3InvertTransform_xjtr_2', '__significand', 'b3UnlockMutex', '__fpclassifyl', 'b3Normalize_xjtr_1', 'b3AtomicFetchAddI64_xjtr_0', 'atoi', 'llrint', 'b3IsSaneAABB', 'b3GetAxisAngle_xjtr_0', '__nan', 'b3DistanceSquared2_xjtr_0', '__strtok_r', 'b3DynamicTree_ValidateNoMoved', 'b3LerpFloat_xjtr_1', '__fabsl', 'b3ComputeCapsuleAABB', 'b3Solve3_xjtr_2', 'b3AABB_Inflate_xjtr_2', 'b3MulSV_xjtr_0', 'lgammaf_r', 'b3DynamicTree_Save', 'b3IsValidMassData', 'tanh', 'seed48_r', 'b3IsValidAABB', 'b3DynamicTree_SetCategoryBits', 'rintl', 'rapidhashMicro_xjtr_0', 'b3ClampFloat_xjtr_1', 'gamma', 'strrchr', 'b3AABB_Inflate_xjtr_0', 'b3InvertMatrix_xjtr_1', 'b3MulWorldTransforms_xjtr_0', 'b3GetByteCount', 'b3MakeScaledBoxHull', 'b3Blend2_xjtr_1', 'tmpfile', 'b3BoxInertia', 'atanh', 'fma', 'mrand48_r', 'nearbyintf', 'b3DefaultAssertFcn_xjtr_0', 'b3AbsFloat_xjtr_2', '__getdelim', 'fmin', 'fabs', 'getsubopt', 'strspn', 'b3Transpose_xjtr_0', '__asin', 'stpncpy', 'b3AABB_Overlaps_xjtr_2', 'b3InvMulTransforms_xjtr_2', '__gammal', '__jnl', 'getchar_unlocked', 'b3SetAssertFcn', '__lgammal', 'b3GetTicks', 'b3UnwindAngle_xjtr_0', 'sinhf', 'b3StoreJointId_xjtr_1', '__ctype_get_mb_cur_max', '__acoshl', '__scalb', 'b3DefaultDebugDraw', 'open_memstream', 'b3Sub2_xjtr_0', 'b3LengthSquared_xjtr_1', 'bzero', 'b3DefaultExplosionDef', 'b3Length_xjtr_2', 'setenv', 'nrand48', 'b3Sleep', 'b3LerpPosition_xjtr_1', 'b3DefaultFilterJointDef', 'b3TimeOfImpact', 'ldiv', 'realloc', 'b3ComputeHullAABB', '__y0', 'b3ComputeCosSin', 'strtoq', 'rapidhash_xjtr_0', 'b3CreateCone', '__dremf', 'b3AABB_Center_xjtr_0', 'b3MakePlaneFromPoints_xjtr_0', 'b3Det_xjtr_2', '__issignaling', 'b3OverlapHeightField', 'sinh', '__nearbyintl', 'b3GetTaskTypeName', '__expm1', '__jnf', 'b3CollideSpheres', 'isnanf', 'atanhl', 'fputc', 'b3Sub_xjtr_2', 'b3Min_xjtr_2', 'b3NormalizeQuat_xjtr_2', 'b3EmptyDrawString_xjtr_0', 'cos', 'b3MaxVec2_xjtr_0', 'b3OffsetPos_xjtr_0', 'b3AABB_Extents_xjtr_1', 'j1l', 'ldexpl', 'expm1f', '__sqrtl', 'b3RayCastHeightField', '__y1f', 'b3AABB_Area_xjtr_0', 'b3SignedVolume_xjtr_0', 'b3ToVec3_xjtr_2', 'trunc', 'b3GetStackCapacity', 'fmaf', 'b3MakeMatrixFromQuat_xjtr_2', 'fgetc', 'b3Dot_xjtr_2', 'log1pf', 'b3AbsFloat_xjtr_1', 'b3AABB_Overlaps_xjtr_0', 'strcoll_l', 'b3AtomicLoadInt_xjtr_0', 'pselect', 'significandl', 'acos', 'b3CollideTriangleAndHull', 'b3GetHeightFieldMaterialIndices_xjtr_0', 'b3AABB_Union_xjtr_1', 'strnlen', 'strtoul', 'rewind', 'b3IsValidFloat', '__ilogbf', 'setbuf', 'b3MulSV_xjtr_2', 'b3InvertTransform_xjtr_1', 'b3MakeOffsetBoxHull', 'fabsf', 'b3InvMulQuat_xjtr_2', 'remainderl', 'remainder', '__llrintf', 'fmemopen', 'qecvt', 'tanl', 'atanf', 'asinhf', 'sprintf', 'system', '__nexttowardl', 'ffs', 'drand48', '__erfcf', 'strcpy', 'setlinebuf', '__floorf', 'b3StoreWorldId_xjtr_1', 'b3LockMutex', 'acosl', 'floorf', 'fdimf', 'y0l', 'floorl', 'fgetpos', 'b3DefaultQueryFilter', 'srandom_r', 'realpath', 'b3Normalize_xjtr_2', 'strpbrk', 'fsetpos', 'b3IsNormalized_xjtr_2', 'b3CreateCompound', 'vscanf', 'b3CloneAndTransformHull', '__nextafterf', 'b3EmptyDrawPoint_xjtr_0', 'rapid_mix_xjtr_0', 'b3AABB_Area_xjtr_2', '__iseqsig', 'b3SetLogFcn', 'b3StoreShapeId_xjtr_1', 'b3ShapeCast', 'unsetenv', '__tan', 'putchar_unlocked', 'getloadavg', '__signbitf', 'b3Atan2_xjtr_2', 'strsignal', '__y0l', 'frexpl', 'b3DestroyMesh', 'b3DestroyStack', 'b3DestroyCompound', 'fputs', 'b3InvertTransform_xjtr_0', '__atanl', 'strtok_r', 'mkdtemp', 'sinhl', 'quick_exit', 'b3GetSwingAngle_xjtr_1', '__floorl', '__scalbl', 'b3ToRelativeTransform_xjtr_2', 'b3GetSwingAngle_xjtr_0', 'scalbf', 'hypotf', 'atan', 'nrand48_r', 'tan', 'b3Lerp_xjtr_2', 'dreml', '__trunc', 'b3OverlapHull', 'asinh', 'rapid_read32_xjtr_0', 'b3RotateVector_xjtr_1', '__atan', 'b3Sin_xjtr_1', 'b3ValidateCompound', 'b3MulMM_xjtr_2', 'b3LerpFloat_xjtr_2', 'b3SafeScale_xjtr_2', 'at_quick_exit', 'b3AbsMatrix3_xjtr_2', 'frexpf', 'fseeko', '__cbrtf', 'b3CollideHullAndSphere', '__fdim', 'b3Mul_xjtr_2', 'b3Neg_xjtr_1', 'initstate_r', 'b3GetSweepTransform', '__asinf', 'fminf', 'b3RayCastHollowSphere', '__erf', 'vsnprintf', 'b3PointToSegmentDistance', 'getc', 'b3MaxInt_xjtr_1', '__lroundf', 'b3DynamicTree_GetProxyCount', 'b3IntersectSegmentSphere', 'b3GetQuatAngle_xjtr_0', 'b3Sign_xjtr_0', '__asinh', '__finitel', 'putc_unlocked', 'erf', '__sin', 'asinf', 'b3MulMM2_xjtr_0', 'b3Add_xjtr_0', 'b3StoreContactId_xjtr_1', 'scalb', '__nexttoward', 'ftello', 'b3AtomicLoadU32Raw_xjtr_0', 'b3RoundDownFloat_xjtr_1', 'b3LerpPosition_xjtr_2', 'b3AABB_Transform_xjtr_2', 'b3Abs_xjtr_0', 'b3NegateMat3_xjtr_1', 'b3AABB_Union_xjtr_0', '__lgamma_r', 'b3DeltaQuatToRotation_xjtr_0', 'b3ComputeSphereAABB', 'lldiv', 'erand48', 'finite', 'erand48_r', 'b3GetMeshTriangles_xjtr_0', '__lrint', '__fmax', 'b3Alloc', 'b3MulAdd_xjtr_2', '__jn', 'ceill', 'b3ScalarTripleProduct_xjtr_0', 'bcopy', 'b3LineDistance', 'log2l', '__truncl', 'srand', 'b3AABB_Center_xjtr_1', 'b3DefaultSurfaceMaterial', 'b3QueryMesh', 'b3IsValidPlane', '__rintf', 'round', 'random', 'b3Max_xjtr_1', 'strerror_l', '__acosl', 'b3Sub_xjtr_1', 'remquo', 'b3Transpose_xjtr_2', 'b3MulAdd2_xjtr_0', 'fabsl', 'fopen', 'b3ToPos_xjtr_2', 'strtol', 'b3GetMeshNodes_xjtr_0', 'sin', 'b3Neg2_xjtr_0', '__cosf', 'j1f', 'modff', 'b3EmptyDrawSphere_xjtr_0', 'b3GetGraphColor', '__scalblnl', 'llround', '__round', 'b3AbsFloat_xjtr_0', '__tgamma', 'explicit_bzero', '__scalbn', 'vfscanf', 'b3Distance_xjtr_2', 'b3MulTransforms_xjtr_1', 'b3MulSV_xjtr_1', 'tanhf', 'gammal', 'b3Max_xjtr_0', 'isinf', 'b3InvMulQuat_xjtr_0', 'b3Sub_xjtr_0', 'coshl', '__sinl', 'sinf', 'rename', 'b3LengthSquared2_xjtr_0', 'b3Mul_xjtr_0', 'b3GetVersion', 'logf', 'ffsl', 'dprintf', 'ctermid', 'b3MaxFloat_xjtr_1', 'abs', '__atan2f', 'random_r', 'b3CollideTriangleAndCapsule', 'b3CreateArena', 'scalblnl', 'b3RoundUpFloat_xjtr_2', '__roundl', 'floor', 'powf', 'remainderf', 'b3CreatePlatformMesh', 'b3NegateMat3_xjtr_0', 'b3GetHeightFieldCompressedHeights_xjtr_0', 'sqrtf', 'qsort', 'b3AbsMatrix3_xjtr_1', 'exp', 'scalbnl', '__pow', '__fmaxl', 'b3JoinThread', 'b3GetProxySupport', 'strncat', 'lrand48_r', 'fgets', '__iseqsigf', 'b3NormalizeQuat_xjtr_0', '__llrintl', 'b3ToVec3_xjtr_1', 'setvbuf', 'strcasecmp', 'b3Lerp_xjtr_0', 'finitel', '__fpclassify', 'b3UnwindAngle_xjtr_1', 'atof', 'b3MaxInt_xjtr_0', 'erfc', '__log1pf', 'funlockfile', '__logb', 'b3SetLengthUnitsPerMeter', 'b3GetQuatAngle_xjtr_1', 'b3GetMeshVertices_xjtr_0', 'b3IsNormalizedQuat_xjtr_1', 'b3CreateStack', 'b3InvertT_xjtr_2', 'b3ClosestPointToAABB_xjtr_2', 'strdup', 'b3ShapeCastCompound', '__rintl', 'ecvt', '__yn', 'nearbyint', 'b3EmptyDrawBounds_xjtr_0', 'b3StoreJointId_xjtr_0', 'fprintf', '__log2l', 'b3RoundDownFloat_xjtr_0', '__roundf', '__acosh', 'atan2l', 'rapid_mum_xjtr_0', 'b3AABB_Transform_xjtr_1', 'b3DestroyHeightField', 'b3AABB_Transform_xjtr_0', '__uflow'}
+================================================================================
+Preparation pass 12 (localize_mutable_globals) took 2108 ms
+Found build target: BuildTarget(key='driver', type=<TargetType.EXECUTABLE: 'executable'>, stem_not_unique='driver')
+@@@@@@@@@@@@@@@@@@@@ targets.py Link info for driver : {'inputs': ['CMakeFiles/driver.dir/main.c.o', 'CMakeFiles/driver.dir/types.c.o', 'CMakeFiles/driver.dir/core.c.o', 'CMakeFiles/driver.dir/arena_allocator.c.o', 'CMakeFiles/driver.dir/math_functions.c.o'], 'c_files': [], 'libs': ['m'], 'lib_dirs': [], 'type': 'exe'}
+Running upstream c2rust translation...
+/local_wrapper/tenjin/_local/upstream-c2rust/target/debug/c2rust transpile /tmp/xj-res/c_12_localize_mutable_globals/compile_commands.json -o /tmp/xj-res/driver --translate-const-macros conservative --reduce-type-annotations --disable-refactoring --binary main_nolines
+[
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot"
+    ],
+    "output": "CMakeFiles/driver.dir/arena_allocator.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot"
+    ],
+    "output": "CMakeFiles/driver.dir/core.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot"
+    ],
+    "output": "CMakeFiles/driver.dir/types.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot"
+    ],
+    "output": "CMakeFiles/driver.dir/main.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot"
+    ],
+    "output": "CMakeFiles/driver.dir/math_functions.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/c2rust/link/d7:c_filesle6:inputsl30:CMakeFiles/driver.dir/main.c.o31:CMakeFiles/driver.dir/types.c.o30:CMakeFiles/driver.dir/core.c.o41:CMakeFiles/driver.dir/arena_allocator.c.o40:CMakeFiles/driver.dir/math_functions.c.oe8:lib_dirsle4:libsl1:me4:type3:exee",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-Xlinker",
+      "--dependency-file=CMakeFiles/driver.dir/link.d",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-o",
+      "/tmp/xj-res/_build_1/driver",
+      "-lm"
+    ],
+    "output": "driver"
+  }
+]
+Transpiling main.nolines.i
+Transpiling types.nolines.i
+
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:144:18: error: format argument not a string type
+  144 | __attribute__( ( format( printf, 1, 2 ) ) )
+      |                  ^               ~
+  145 | void b3Log(struct XjGlobals *xjg,  const char* format, ... );
+      |            ~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:372:24: error: use of undeclared identifier 'b3DefaultAssertFcn_xjtr_0'
+  372 |     .b3AssertHandler = b3DefaultAssertFcn_xjtr_0,
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:373:21: error: use of undeclared identifier 'b3DefaultLogFcn_xjtr_0'
+  373 |     .b3LogHandler = b3DefaultLogFcn_xjtr_0,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+Error while processing /tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i.
+error: 'rustfmt' is not installed for the toolchain 'nightly-2023-04-15-x86_64-unknown-linux-gnu'.
+To install, run `rustup component add --toolchain nightly-2023-04-15-x86_64-unknown-linux-gnu rustfmt`
+
+Stack backtrace:
+   0: anyhow::kind::Adhoc::new
+   1: anyhow::__private::format_err.3753
+   2: rustup::toolchain::distributable::DistributableToolchain::recursion_error
+   3: rustup::toolchain::Toolchain::create_command
+   4: rustup::toolchain::Toolchain::command
+   5: rustup::cli::proxy_mode::main::{{closure}}::{{closure}}
+   6: rustup_init::run_rustup_inner::{{closure}}::{{closure}}
+   7: rustup_init::run_rustup::{{closure}}::{{closure}}
+   8: rustup_init::main::{{closure}}
+   9: rustup_init::main
+  10: std::sys::backtrace::__rust_begin_short_backtrace
+  11: main
+  12: <unknown>
+  13: __libc_start_main
+  14: <unknown>
+[33mwarning:[0m rustfmt failed with exit status: 1; code may not be well-formatted: "rustfmt" "+nightly-2023-04-15" "--edition" "2021" "/tmp/xj-res/driver/driver/src/main_nolines.rs"
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:727:180: error: too few arguments to function call, expected 4, have 3
+  727 |  ( (void)( ( !!( 0.0f <= alpha && alpha <= 1.0f ) ) || ( b3InternalAssert( "0.0f <= alpha && alpha <= 1.0f", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 405 ) ), 0 ) ) );
+      |                                                          ~~~~~~~~~~~~~~~~                                                                                                          ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:851:171: error: too few arguments to function call, expected 4, have 3
+  851 |  ( (void)( ( !!( b3IsNormalized_xjtr_2( axis ) ) ) || ( b3InternalAssert( "b3IsNormalized( axis )", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 571 ) ), 0 ) ) );
+      |                                                         ~~~~~~~~~~~~~~~~                                                                                                  ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:879:204: error: too few arguments to function call, expected 4, have 3
+  879 |  ( (void)( ( !!( -3.14159265359f <= twist && twist <= 3.14159265359f ) ) || ( b3InternalAssert( "-B3_PI <= twist && twist <= B3_PI", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 612 ) ), 0 ) ) );
+      |                                                                               ~~~~~~~~~~~~~~~~                                                                                                             ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:887:191: error: too few arguments to function call, expected 4, have 3
+  887 |  ( (void)( ( !!( 0.0f <= swing && swing <= 3.14159265359f ) ) || ( b3InternalAssert( "0.0f <= swing && swing <= B3_PI", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 623 ) ), 0 ) ) );
+      |                                                                    ~~~~~~~~~~~~~~~~                                                                                                           ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:1151:138: error: too few arguments to function call, expected 4, have 3
+ 1151 |  ( (void)( ( !!( count > 0 ) ) || ( b3InternalAssert( "count > 0", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 999 ) ), 0 ) ) );
+      |                                     ~~~~~~~~~~~~~~~~                                                                                     ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2561:18: error: format argument not a string type
+ 2561 | __attribute__( ( format( printf, 1, 2 ) ) )
+      |                  ^               ~
+ 2562 | void b3Log(struct XjGlobals *xjg,  const char* format, ... );
+      |            ~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2605:47: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2605 |  float lengthUnits = b3GetLengthUnitsPerMeter(xjg);
+      |                                               ^~~
+      |                                               xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2603:48: note: 'xjgd' declared here
+ 2603 | b3WorldDef b3DefaultWorldDef(struct XjGlobals *xjgd )
+      |                                                ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2628:56: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2628 |  def.sleepThreshold = 0.05f * b3GetLengthUnitsPerMeter(xjg);
+      |                                                        ^~~
+      |                                                        xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2623:46: note: 'xjgd' declared here
+ 2623 | b3BodyDef b3DefaultBodyDef(struct XjGlobals *xjgd )
+      |                                              ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2656:47: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2656 |  float lengthUnits = b3GetLengthUnitsPerMeter(xjg);
+      |                                               ^~~
+      |                                               xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2654:48: note: 'xjgd' declared here
+ 2654 | b3ShapeDef b3DefaultShapeDef(struct XjGlobals *xjgd )
+      |                                                ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2716:46: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2716 |  float h = 100.0f * b3GetLengthUnitsPerMeter(xjg);
+      |                                              ^~~
+      |                                              xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2704:50: note: 'xjgd' declared here
+ 2704 | b3DebugDraw b3DefaultDebugDraw(struct XjGlobals *xjgd )
+      |                                                  ^
+10 errors generated.
+Error while processing /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i.
+[33mwarning:[0m Missing child 110723634340112 of node AstNode { tag: TagBinaryOperator, children: [Some(110723634340112), Some(110723634340176)], loc: SrcSpan { fileid: 1, begin_line: 851, begin_column: 57, end_line: 851, end_column: 175 }, type_id: Some(110723633565024), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:851:57
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 110723634352688 of node AstNode { tag: TagBinaryOperator, children: [Some(110723634352688), Some(110723634352752)], loc: SrcSpan { fileid: 1, begin_line: 879, begin_column: 79, end_line: 879, end_column: 208 }, type_id: Some(110723633565024), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:879:79
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 110723634453080 of node AstNode { tag: TagBinaryOperator, children: [Some(110723634453080), Some(110723634453144)], loc: SrcSpan { fileid: 1, begin_line: 1151, begin_column: 37, end_line: 1151, end_column: 142 }, type_id: Some(110723633565024), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:1151:37
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 110723634291320 of node AstNode { tag: TagBinaryOperator, children: [Some(110723634291320), Some(110723634291384)], loc: SrcSpan { fileid: 1, begin_line: 727, begin_column: 58, end_line: 727, end_column: 184 }, type_id: Some(110723633565024), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:727:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 110723634356792 of node AstNode { tag: TagBinaryOperator, children: [Some(110723634356792), Some(110723634356856)], loc: SrcSpan { fileid: 1, begin_line: 887, begin_column: 68, end_line: 887, end_column: 195 }, type_id: Some(110723633565024), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:887:68
+ [-Wclang-ast]
+
+thread 'main' panicked at c2rust-transpile/src/c_ast/iterators.rs:332:84:
+no entry found for key
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/std/src/panicking.rs:697:5
+   1: core::panicking::panic_fmt
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/panicking.rs:75:14
+   2: core::panicking::panic_display
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/panicking.rs:269:5
+   3: core::option::expect_failed
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/option.rs:2049:5
+   4: core::option::Option<T>::expect
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/option.rs:958:21
+   5: <std::collections::hash::map::HashMap<K,V,S> as core::ops::index::Index<&Q>>::index
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/std/src/collections/hash/map.rs:1378:23
+   6: c2rust_transpile::c_ast::iterators::immediate_children_all_types
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/c_ast/iterators.rs:332:84
+   7: <c2rust_transpile::translator::comments::CommentLocator as c2rust_transpile::c_ast::iterators::NodeVisitor>::children
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/translator/comments.rs:73:9
+   8: c2rust_transpile::c_ast::iterators::NodeVisitor::visit_tree
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/c_ast/iterators.rs:447:34
+   9: c2rust_transpile::translator::comments::<impl c2rust_transpile::translator::Translation>::locate_comments
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/translator/comments.rs:177:13
+  10: c2rust_transpile::translator::translate
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/translator/mod.rs:701:9
+  11: c2rust_transpile::transpile_single
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/lib.rs:725:9
+  12: c2rust_transpile::transpile::{{closure}}
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/lib.rs:399:17
+  13: core::iter::adapters::map::map_fold::{{closure}}
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/adapters/map.rs:88:28
+  14: <core::slice::iter::Iter<T> as core::iter::traits::iterator::Iterator>::fold
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/slice/iter/macros.rs:255:27
+  15: <core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/adapters/map.rs:128:9
+  16: core::iter::traits::iterator::Iterator::for_each
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/traits/iterator.rs:801:9
+  17: alloc::vec::Vec<T,A>::extend_trusted
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/mod.rs:3579:17
+  18: <alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<T,I>>::spec_extend
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_extend.rs:29:9
+  19: <alloc::vec::Vec<T> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_from_iter_nested.rs:62:9
+  20: <alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_from_iter.rs:34:9
+  21: <alloc::vec::Vec<T> as core::iter::traits::collect::FromIterator<T>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/mod.rs:3438:9
+  22: core::iter::traits::iterator::Iterator::collect
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/traits/iterator.rs:2001:9
+  23: c2rust_transpile::transpile
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust-transpile/src/lib.rs:396:23
+  24: c2rust_transpile::main
+             at /local_wrapper/tenjin/_local/upstream-c2rust/c2rust/src/bin/c2rust-transpile.rs:375:5
+  25: core::ops::function::FnOnce::call_once
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+Running Tenjin's c2rust translation...
+/local_wrapper/tenjin/c2rust/target/debug/c2rust transpile /tmp/xj-res/c_12_localize_mutable_globals/compile_commands.json -o /tmp/xj-res/driver --translate-const-macros conservative --reduce-type-annotations --disable-refactoring --binary main_nolines --log-level INFO --guidance {"vars_of_type": {"&mut XjGlobals": ["b3StackFree:xjg", "b3CreateStack:xjg", "b3DefaultDebugDraw:xjg", "b3IsValidRay:xjg", "b3DefaultWorldDef:xjg", "b3SetLogFcn:xjg", "b3DestroyArena:xjg", "b3DefaultShapeDef:xjg", "b3ArenaSync:xjg", "b3IsBoundedAABB:xjg", "b3AllocZero:xjg", "b3SetAllocator:xjg", "b3StrCpy:xjg", "b3GetLengthUnitsPerMeter:xjg", "b3IsSaneAABB:xjg", "b3SetLengthUnitsPerMeter:xjg", "b3GetByteCount:xjg", "b3Free:xjg", "b3DestroyStack:xjg", "b3DefaultBodyDef:xjg", "b3SetAssertFcn:xjg", "b3StackAlloc:xjg", "b3CreateArena:xjg", "b3GrowStack:xjg", "b3Alloc:xjg", "b3Log:xjg", "b3ComputeQuatBetweenUnitVectors:xjg", "b3GrowAllocZeroed:xjg"]}}
+[
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/arena_allocator.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot",
+      "-include",
+      "/local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h",
+      "--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt"
+    ],
+    "output": "CMakeFiles/driver.dir/arena_allocator.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/core.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot",
+      "-include",
+      "/local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h",
+      "--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt"
+    ],
+    "output": "CMakeFiles/driver.dir/core.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot",
+      "-include",
+      "/local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h",
+      "--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt"
+    ],
+    "output": "CMakeFiles/driver.dir/types.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot",
+      "-include",
+      "/local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h",
+      "--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt"
+    ],
+    "output": "CMakeFiles/driver.dir/main.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-std=gnu17",
+      "-MD",
+      "-MT",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-MF",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o.d",
+      "-o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-c",
+      "/tmp/xj-res/c_12_localize_mutable_globals/math_functions.nolines.i",
+      "--sysroot",
+      "/local_wrapper/tenjin/_local/xj-llvm/sysroot",
+      "-include",
+      "/local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h",
+      "--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt"
+    ],
+    "output": "CMakeFiles/driver.dir/math_functions.c.o"
+  },
+  {
+    "directory": "/tmp/xj-res/_build_1",
+    "file": "/c2rust/link/d7:c_filesle6:inputsl30:CMakeFiles/driver.dir/main.c.o31:CMakeFiles/driver.dir/types.c.o30:CMakeFiles/driver.dir/core.c.o41:CMakeFiles/driver.dir/arena_allocator.c.o40:CMakeFiles/driver.dir/math_functions.c.oe8:lib_dirsle4:libsl1:me4:type3:exee",
+    "arguments": [
+      "/local_wrapper/tenjin/_local/xj-llvm/bin/cc",
+      "-Xlinker",
+      "--dependency-file=CMakeFiles/driver.dir/link.d",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o",
+      "/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o",
+      "-o",
+      "/tmp/xj-res/_build_1/driver",
+      "-lm"
+    ],
+    "output": "driver"
+  }
+]
+Transpiling main.nolines.i
+Transpiling types.nolines.i
+
+warning: argument unused during compilation: '-include /local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h' [-Wunused-command-line-argument]
+warning: argument unused during compilation: '--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt' [-Wunused-command-line-argument]
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:144:18: error: format argument not a string type
+  144 | __attribute__( ( format( printf, 1, 2 ) ) )
+      |                  ^               ~
+  145 | void b3Log(struct XjGlobals *xjg,  const char* format, ... );
+      |            ~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:372:24: error: use of undeclared identifier 'b3DefaultAssertFcn_xjtr_0'
+  372 |     .b3AssertHandler = b3DefaultAssertFcn_xjtr_0,
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i:373:21: error: use of undeclared identifier 'b3DefaultLogFcn_xjtr_0'
+  373 |     .b3LogHandler = b3DefaultLogFcn_xjtr_0,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+Error while processing /tmp/xj-res/c_12_localize_mutable_globals/main.nolines.i.
+warning: argument unused during compilation: '-include /local_wrapper/tenjin/cli/autoincluded_tenjin_decls.h' [-Wunused-command-line-argument]
+warning: argument unused during compilation: '--block-macros-file=/local_wrapper/tenjin/cli/autoblocked_macro_names_in_translation.txt' [-Wunused-command-line-argument]
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:727:180: error: too few arguments to function call, expected 4, have 3
+  727 |  ( (void)( ( !!( 0.0f <= alpha && alpha <= 1.0f ) ) || ( b3InternalAssert( "0.0f <= alpha && alpha <= 1.0f", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 405 ) ), 0 ) ) );
+      |                                                          ~~~~~~~~~~~~~~~~                                                                                                          ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:851:171: error: too few arguments to function call, expected 4, have 3
+  851 |  ( (void)( ( !!( b3IsNormalized_xjtr_2( axis ) ) ) || ( b3InternalAssert( "b3IsNormalized( axis )", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 571 ) ), 0 ) ) );
+      |                                                         ~~~~~~~~~~~~~~~~                                                                                                  ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:879:204: error: too few arguments to function call, expected 4, have 3
+  879 |  ( (void)( ( !!( -3.14159265359f <= twist && twist <= 3.14159265359f ) ) || ( b3InternalAssert( "-B3_PI <= twist && twist <= B3_PI", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 612 ) ), 0 ) ) );
+      |                                                                               ~~~~~~~~~~~~~~~~                                                                                                             ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:887:191: error: too few arguments to function call, expected 4, have 3
+  887 |  ( (void)( ( !!( 0.0f <= swing && swing <= 3.14159265359f ) ) || ( b3InternalAssert( "0.0f <= swing && swing <= B3_PI", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 623 ) ), 0 ) ) );
+      |                                                                    ~~~~~~~~~~~~~~~~                                                                                                           ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:1151:138: error: too few arguments to function call, expected 4, have 3
+ 1151 |  ( (void)( ( !!( count > 0 ) ) || ( b3InternalAssert( "count > 0", "/tmp/xj-res/c_06_expand_preprocessor/math_functions.h", (int)( 999 ) ), 0 ) ) );
+      |                                     ~~~~~~~~~~~~~~~~                                                                                     ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:108:12: note: 'b3InternalAssert' declared here
+  108 |        int b3InternalAssert(struct XjGlobals *xjg,  const char* condition, const char* fileName, int lineNumber );
+      |            ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2561:18: error: format argument not a string type
+ 2561 | __attribute__( ( format( printf, 1, 2 ) ) )
+      |                  ^               ~
+ 2562 | void b3Log(struct XjGlobals *xjg,  const char* format, ... );
+      |            ~~~~~~~~~~~~~~~~~~~~~
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2605:47: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2605 |  float lengthUnits = b3GetLengthUnitsPerMeter(xjg);
+      |                                               ^~~
+      |                                               xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2603:48: note: 'xjgd' declared here
+ 2603 | b3WorldDef b3DefaultWorldDef(struct XjGlobals *xjgd )
+      |                                                ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2628:56: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2628 |  def.sleepThreshold = 0.05f * b3GetLengthUnitsPerMeter(xjg);
+      |                                                        ^~~
+      |                                                        xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2623:46: note: 'xjgd' declared here
+ 2623 | b3BodyDef b3DefaultBodyDef(struct XjGlobals *xjgd )
+      |                                              ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2656:47: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2656 |  float lengthUnits = b3GetLengthUnitsPerMeter(xjg);
+      |                                               ^~~
+      |                                               xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2654:48: note: 'xjgd' declared here
+ 2654 | b3ShapeDef b3DefaultShapeDef(struct XjGlobals *xjgd )
+      |                                                ^
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2716:46: error: use of undeclared identifier 'xjg'; did you mean 'xjgd'?
+ 2716 |  float h = 100.0f * b3GetLengthUnitsPerMeter(xjg);
+      |                                              ^~~
+      |                                              xjgd
+/tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:2704:50: note: 'xjgd' declared here
+ 2704 | b3DebugDraw b3DefaultDebugDraw(struct XjGlobals *xjgd )
+      |                                                  ^
+10 errors generated.
+Error while processing /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i.
+[33mwarning:[0m Missing child 102366357373224 of node AstNode { tag: TagBinaryOperator, children: [Some(102366357373224), Some(102366357373288)], loc: SrcSpan { fileid: 1, begin_line: 727, begin_column: 58, end_line: 727, end_column: 184 }, type_id: Some(102366356893648), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:727:58
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 102366359000664 of node AstNode { tag: TagBinaryOperator, children: [Some(102366359000664), Some(102366359000728)], loc: SrcSpan { fileid: 1, begin_line: 1151, begin_column: 37, end_line: 1151, end_column: 142 }, type_id: Some(102366356893648), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:1151:37
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 102366358900272 of node AstNode { tag: TagBinaryOperator, children: [Some(102366358900272), Some(102366358900336)], loc: SrcSpan { fileid: 1, begin_line: 879, begin_column: 79, end_line: 879, end_column: 208 }, type_id: Some(102366356893648), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:879:79
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 102366358904376 of node AstNode { tag: TagBinaryOperator, children: [Some(102366358904376), Some(102366358904440)], loc: SrcSpan { fileid: 1, begin_line: 887, begin_column: 68, end_line: 887, end_column: 195 }, type_id: Some(102366356893648), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:887:68
+ [-Wclang-ast]
+[33mwarning:[0m Missing child 102366358887696 of node AstNode { tag: TagBinaryOperator, children: [Some(102366358887696), Some(102366358887760)], loc: SrcSpan { fileid: 1, begin_line: 851, begin_column: 57, end_line: 851, end_column: 175 }, type_id: Some(102366356893648), rvalue: RValue, macro_expansions: [], macro_expansion_text: None, extras: [Text(","), Null, Null] }
+Exported Clang AST was invalid. Check warnings above for unimplemented features.
+--> /tmp/xj-res/c_12_localize_mutable_globals/types.nolines.i:851:57
+ [-Wclang-ast]
+
+thread 'main' panicked at c2rust-transpile/src/c_ast/iterators.rs:323:74:
+no entry found for key
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/std/src/panicking.rs:697:5
+   1: core::panicking::panic_fmt
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/panicking.rs:75:14
+   2: core::panicking::panic_display
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/panicking.rs:269:5
+   3: core::option::expect_failed
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/option.rs:2049:5
+   4: core::option::Option<T>::expect
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/option.rs:958:21
+   5: <std::collections::hash::map::HashMap<K,V,S> as core::ops::index::Index<&Q>>::index
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/std/src/collections/hash/map.rs:1378:23
+   6: c2rust_transpile::c_ast::iterators::immediate_children
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/c_ast/iterators.rs:323:74
+   7: <c2rust_transpile::c_ast::iterators::DFExpr as core::iter::traits::iterator::Iterator>::next
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/c_ast/iterators.rs:363:28
+   8: c2rust_transpile::translator::parent_fn::ParentFnCollector::visit_function_body
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/translator/parent_fn.rs:25:21
+   9: c2rust_transpile::translator::parent_fn::compute_parent_fn_map
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/translator/parent_fn.rs:52:13
+  10: c2rust_transpile::transpile_single
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/lib.rs:765:25
+  11: c2rust_transpile::transpile::{{closure}}
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/lib.rs:440:17
+  12: core::iter::adapters::map::map_fold::{{closure}}
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/adapters/map.rs:88:28
+  13: <core::slice::iter::Iter<T> as core::iter::traits::iterator::Iterator>::fold
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/slice/iter/macros.rs:255:27
+  14: <core::iter::adapters::map::Map<I,F> as core::iter::traits::iterator::Iterator>::fold
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/adapters/map.rs:128:9
+  15: core::iter::traits::iterator::Iterator::for_each
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/traits/iterator.rs:801:9
+  16: alloc::vec::Vec<T,A>::extend_trusted
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/mod.rs:3579:17
+  17: <alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<T,I>>::spec_extend
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_extend.rs:29:9
+  18: <alloc::vec::Vec<T> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_from_iter_nested.rs:62:9
+  19: <alloc::vec::Vec<T> as alloc::vec::spec_from_iter::SpecFromIter<T,I>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/spec_from_iter.rs:34:9
+  20: <alloc::vec::Vec<T> as core::iter::traits::collect::FromIterator<T>>::from_iter
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/alloc/src/vec/mod.rs:3438:9
+  21: core::iter::traits::iterator::Iterator::collect
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/iter/traits/iterator.rs:2001:9
+  22: c2rust_transpile::transpile
+             at /local_wrapper/tenjin/c2rust/c2rust-transpile/src/lib.rs:437:23
+  23: c2rust_transpile::main
+             at /local_wrapper/tenjin/c2rust/c2rust/src/bin/c2rust-transpile.rs:401:5
+  24: core::ops::function::FnOnce::call_once
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+

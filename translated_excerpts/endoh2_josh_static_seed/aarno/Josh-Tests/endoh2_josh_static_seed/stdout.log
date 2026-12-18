@@ -1,0 +1,76 @@
+/tmp/tmpgjooo2wv/endoh2_josh_static_seed/test_case/build /tmp/tmpgjooo2wv/endoh2_josh_static_seed/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpgjooo2wv/endoh2_josh_static_seed/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 17 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/src/prog.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 1460 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 119 ms
+Preparation pass 3 (uniquify_built) took 13 ms
+xj-locate-joined-decls completed in 0.0 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_04_split_joined_decls/src/prog.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 347
+Number of multi-declarator decl locs at user scope: 2
+Number of multi-declarator decl locations with global storage: 1
+Number of decl locations not yet handled: 0
+  Curious decl splits for reason 'prefix_ends_with_nonspace': 1
+
+==========================
+Preparation pass 4 (split_joined_decls) took 66 ms
+Codehawk parsed project in 0.4 seconds
+Codehawk stderr:
+/tmp/xj-res/c_05_analyze_errno/src/prog.c[5:0-0] : syntax error
+Parsing error[chkc] exitcode: 1
+
+Codehawk analyzed project in 0.3 seconds
+Codehawk stderr:
+
+Preparation pass 5 (analyze_errno) took 658 ms
+Collected declarations after preprocessing: 1 TUs
+Preparation pass 6 (expand_preprocessor) took 203 ms
+xj-localize-errno will not run as errno analysis results are missing
+xj-localize-errno will not run, analysis results are missing or analysis failed to prove safety
+Preparation pass 7 (localize_errno) took 16 ms

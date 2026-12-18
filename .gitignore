@@ -1,0 +1,10 @@
+.idea/
+**/*.zip
+**/*.tar.gz
+**/*:Zone.Identifier
+**/target/
+
+# Should these be ignored?
+**/xj-res-all/
+**/crisp-storage/
+

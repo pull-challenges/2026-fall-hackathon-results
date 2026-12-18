@@ -1,0 +1,3787 @@
+Build directory: /tmp/tmpwlfbi2om
+Generating compile commands...
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpwlfbi2om
+/tmp/tmp659fx9jm/drake_box3d/test_case/build /tmp/tmp659fx9jm/drake_box3d/test_case
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp659fx9jm/drake_box3d/test_case/build
+driver
+
+PROMPT:
+`main.c`:
+```
+#include "core.h"
+#include <stdio.h>
+
+int main(void) {
+    int* list_of_ten_integers = b3Alloc(sizeof(int) * 10);
+    printf("(list of 10) pointer at: %p\n", list_of_ten_integers);
+    int* list_of_5_integers = b3Alloc(sizeof(int) * 5);
+    int* list_of_5_integers_prime = b3Alloc(sizeof(int) * 5);
+    printf("(list of 5) pointer at: %p\n", list_of_5_integers);
+    printf("(list of 5') pointer at: %p\n", list_of_5_integers_prime);
+    printf("Delta (5 - 10): %td bytes\n",(char*)list_of_5_integers - (char*)list_of_ten_integers);
+    printf("Delta (5' - 5): %td bytes\n",(char*)list_of_5_integers_prime - (char*)list_of_5_integers);
+    b3Free(list_of_ten_integers, sizeof(int) * 10);
+    int* list_of_5_integers_first = b3Alloc(sizeof(int) * 5);
+    printf("(list of new 5) pointer at: %p\n", list_of_5_integers_first);
+    printf("Delta (new 5 - old 5): %td bytes\n",(char*)list_of_5_integers_first - (char*)list_of_5_integers);
+    printf("Delta (new 5 - old 5'): %td bytes\n",(char*)list_of_5_integers_first - (char*)list_of_5_integers_prime);
+    b3Free(list_of_5_integers, sizeof(int) * 5);
+    b3Free(list_of_5_integers_prime, sizeof(int) * 5);
+    b3Free(list_of_5_integers_first, sizeof(int) * 5);
+
+    return 0;
+}
+```
+
+`types.c`:
+```
+// SPDX-FileCopyrightText: 2025 Erin Catto
+// SPDX-License-Identifier: MIT
+
+#include "types.h"
+
+#include "core.h"
+
+#include "constants.h"
+
+const char* b3GetTaskTypeName( b3TaskType type )
+{
+	switch ( type )
+	{
+		case b3_taskPairs:
+			return "pairs";
+
+		case b3_taskCollide:
+			return "collide";
+
+		case b3_taskTreeRebuild:
+			return "tree";
+
+		case b3_taskIslandSplit:
+			return "split";
+
+		case b3_taskSolver:
+			return "solve";
+
+		case b3_taskFinalize:
+			return "finalize";
+
+		case b3_taskContinuous:
+			return "continuous";
+
+		case b3_taskSensors:
+			return "sensors";
+
+		default:
+			return "";
+	}
+}
+
+b3WorldDef b3DefaultWorldDef( void )
+{
+	float lengthUnits = b3GetLengthUnitsPerMeter();
+
+	b3WorldDef def = { 0 };
+	def.gravity.x = 0.0f;
+	def.gravity.y = -10.0f;
+	def.hitEventThreshold = 1.0f * lengthUnits;
+	def.restitutionThreshold = 1.0f * lengthUnits;
+	def.restitutionIterations = 2;
+	def.enableRestitutionPropagation = false;
+	def.contactSpeed = 3.0f * lengthUnits;
+	def.contactHertz = 30.0f;
+	def.contactDampingRatio = 10.0f;
+
+	// 400 meters per second, faster than the speed of sound
+	def.maximumLinearSpeed = 400.0f * lengthUnits;
+
+	def.isotropicInertiaTolerance = 0.2f;
+
+	def.enableSleep = true;
+	def.enableContinuous = true;
+	def.internalValue = B3_SECRET_COOKIE;
+	return def;
+}
+
+b3BodyDef b3DefaultBodyDef( void )
+{
+	b3BodyDef def = { 0 };
+	def.type = b3_staticBody;
+	def.rotation = b3Quat_identity;
+	def.sleepThreshold = 0.05f * b3GetLengthUnitsPerMeter();
+	def.safetyFactor = 0.5f;
+	def.gravityScale = 1.0f;
+	def.enableSleep = true;
+	def.isAwake = true;
+	def.isEnabled = true;
+	def.enableContactRecycling = true;
+	def.internalValue = B3_SECRET_COOKIE;
+	return def;
+}
+
+b3Filter b3DefaultFilter( void )
+{
+	b3Filter filter = { B3_DEFAULT_CATEGORY_BITS, B3_DEFAULT_MASK_BITS, 0 };
+	return filter;
+}
+
+b3QueryFilter b3DefaultQueryFilter( void )
+{
+	b3QueryFilter filter = { B3_DEFAULT_CATEGORY_BITS, B3_DEFAULT_MASK_BITS, 0, NULL };
+	return filter;
+}
+
+b3SurfaceMaterial b3DefaultSurfaceMaterial( void )
+{
+	b3SurfaceMaterial surfaceMaterial = { 0 };
+	surfaceMaterial.friction = 0.6f;
+	return surfaceMaterial;
+}
+
+b3ShapeDef b3DefaultShapeDef( void )
+{
+	float lengthUnits = b3GetLengthUnitsPerMeter();
+
+	b3ShapeDef def = { 0 };
+	def.baseMaterial = b3DefaultSurfaceMaterial();
+	// density of water
+	def.density = 1000.0f / ( lengthUnits * lengthUnits * lengthUnits );
+	def.explosionScale = 1.0f;
+	def.filter = b3DefaultFilter();
+	def.updateBodyMass = true;
+	def.invokeContactCreation = true;
+	def.enableSpeculativeContact = true;
+	def.internalValue = B3_SECRET_COOKIE;
+	return def;
+}
+
+static void b3EmptyDrawShape( void* userShape, b3WorldTransform transform, b3HexColor color, void* context )
+{
+	B3_UNUSED( userShape, transform, color, context );
+}
+
+static void b3EmptyDrawSegment( b3Pos p1, b3Pos p2, b3HexColor color, void* context )
+{
+	B3_UNUSED( p1, p2, color, context );
+}
+
+static void b3EmptyDrawTransform( b3WorldTransform transform, void* context )
+{
+	B3_UNUSED( transform, context );
+}
+
+static void b3EmptyDrawPoint( b3Pos p, float size, b3HexColor color, void* context )
+{
+	B3_UNUSED( p, size, color, context );
+}
+
+static void b3EmptyDrawSphere( b3Pos p, float radius, b3HexColor color, float alpha, void* context )
+{
+	B3_UNUSED( p, radius, color, alpha, context );
+}
+
+static void b3EmptyDrawCapsule( b3Pos p1, b3Pos p2, float radius, b3HexColor color, float alpha, void* context )
+{
+	B3_UNUSED( p1, p2, radius, color, alpha, context );
+}
+
+static void b3EmptyDrawBounds( b3AABB aabb, b3HexColor color, void* context )
+{
+	B3_UNUSED( aabb, color, context );
+}
+
+static void b3EmptyDrawBox( b3Vec3 extents, b3WorldTransform transform, b3HexColor color, void* context )
+{
+	B3_UNUSED( extents, transform, color, context );
+}
+
+static void b3EmptyDrawString( b3Pos p, const char* s, b3HexColor color, void* context )
+{
+	B3_UNUSED( p, s, color, context );
+}
+
+b3DebugDraw b3DefaultDebugDraw( void )
+{
+	b3DebugDraw draw = { 0 };
+
+	// These allow the user to skip some implementations and not hit null exceptions.
+	draw.DrawShapeFcn = b3EmptyDrawShape;
+	draw.DrawSegmentFcn = b3EmptyDrawSegment;
+	draw.DrawTransformFcn = b3EmptyDrawTransform;
+	draw.DrawPointFcn = b3EmptyDrawPoint;
+	draw.DrawSphereFcn = b3EmptyDrawSphere;
+	draw.DrawCapsuleFcn = b3EmptyDrawCapsule;
+	draw.DrawBoundsFcn = b3EmptyDrawBounds;
+	draw.DrawBoxFcn = b3EmptyDrawBox;
+	draw.DrawStringFcn = b3EmptyDrawString;
+
+	// Not too small, not too big.
+	float h = 100.0f * b3GetLengthUnitsPerMeter();
+	draw.drawingBounds = (b3AABB){
+		.lowerBound = { -h, -h, -h },
+		.upperBound = { h, h, h },
+	};
+
+	draw.jointScale = 1.0f;
+	draw.forceScale = 0.001f;
+
+	return draw;
+}
+```
+
+`core.c`:
+```
+// SPDX-FileCopyrightText: 2025 Erin Catto
+// SPDX-License-Identifier: MIT
+
+#if defined( B3_COMPILER_MSVC )
+// CRTDBG requires these to be included first
+#define _CRTDBG_MAP_ALLOC
+#include <crtdbg.h>
+#include <stdlib.h>
+#else
+#include <stdlib.h>
+#endif
+
+#include "core.h"
+#include "rapidhash.h"
+
+#include "constants.h"
+#include "math_functions.h"
+
+#include <stdarg.h>
+#include <string.h>
+
+#ifdef BOX3D_PROFILE
+
+#include <tracy/TracyC.h>
+#define b3TracyCAlloc( ptr, size ) TracyCAlloc( ptr, size )
+#define b3TracyCFree( ptr ) TracyCFree( ptr )
+
+#else
+
+#define b3TracyCAlloc( ptr, size )
+#define b3TracyCFree( ptr )
+
+#endif
+
+#include "platform.h"
+
+#include <stdio.h>
+
+_Static_assert( B3_MAX_MANIFOLD_POINTS >= 4, "B3_MAX_MANIFOLD_POINTS must be at least 4" );
+
+// This allows the user to change the length units at runtime
+static float b3_lengthUnitsPerMeter = 1.0f;
+
+void b3SetLengthUnitsPerMeter( float lengthUnits )
+{
+	B3_CHECK_INPUT( b3IsValidFloat( lengthUnits ) && lengthUnits > 0.0f );
+	b3_lengthUnitsPerMeter = lengthUnits;
+}
+
+float b3GetLengthUnitsPerMeter( void )
+{
+	return b3_lengthUnitsPerMeter;
+}
+
+static int b3DefaultAssertFcn( const char* condition, const char* fileName, int lineNumber )
+{
+	printf( "BOX3D ASSERTION: %s, %s, line %d\n", condition, fileName, lineNumber );
+
+	// return non-zero to break to debugger
+	return 1;
+}
+
+b3AssertFcn* b3AssertHandler = b3DefaultAssertFcn;
+
+void b3SetAssertFcn( b3AssertFcn* assertFcn )
+{
+	B3_ASSERT( assertFcn != NULL );
+	b3AssertHandler = assertFcn;
+}
+
+#if !defined( NDEBUG ) || defined( B3_ENABLE_ASSERT )
+int b3InternalAssert( const char* condition, const char* fileName, int lineNumber )
+{
+	int result = b3AssertHandler( condition, fileName, lineNumber );
+	if ( result )
+	{
+		B3_BREAKPOINT;
+	}
+	return result;
+}
+#endif
+
+static void b3DefaultLogFcn( const char* message )
+{
+	printf( "Box3D: %s\n", message );
+}
+
+b3LogFcn* b3LogHandler = b3DefaultLogFcn;
+
+void b3SetLogFcn( b3LogFcn* logFcn )
+{
+	B3_ASSERT( logFcn != NULL );
+	b3LogHandler = logFcn;
+}
+
+void b3Log( const char* format, ... )
+{
+	va_list args;
+	va_start( args, format );
+	char buffer[512];
+	vsnprintf( buffer, sizeof( buffer ), format, args );
+	b3LogHandler( buffer );
+	va_end( args );
+}
+
+b3Version b3GetVersion( void )
+{
+	return (b3Version){ 0, 2, 0 };
+}
+
+bool b3IsDoublePrecision( void )
+{
+#if defined( BOX3D_DOUBLE_PRECISION )
+	return true;
+#else
+	return false;
+#endif
+}
+
+int b3GetMaxManifoldPoints( void )
+{
+	return B3_MAX_MANIFOLD_POINTS;
+}
+
+static b3AllocFcn* b3_allocFcn = NULL;
+static b3FreeFcn* b3_freeFcn = NULL;
+
+static b3AtomicI64 b3_byteCount;
+
+void b3SetAllocator( b3AllocFcn* allocFcn, b3FreeFcn* freeFcn )
+{
+	b3_allocFcn = allocFcn;
+	b3_freeFcn = freeFcn;
+}
+
+void* b3Alloc( size_t size )
+{
+	if ( size == 0 )
+	{
+		return NULL;
+	}
+
+	b3AtomicFetchAddI64( &b3_byteCount, (int)size );
+
+	// Allocation must be a multiple of B3_ALIGNMENT (required by spec).
+	// https://en.cppreference.com/w/c/memory/aligned_alloc
+	size_t alignedSize = ( ( size - 1 ) | ( B3_ALIGNMENT - 1 ) ) + 1;
+
+	if ( b3_allocFcn != NULL )
+	{
+		void* ptr = b3_allocFcn( alignedSize, B3_ALIGNMENT );
+		b3TracyCAlloc( ptr, size );
+
+		B3_ASSERT( ptr != NULL );
+		B3_ASSERT( ( (uintptr_t)ptr & ( B3_ALIGNMENT - 1 ) ) == 0 );
+
+		return ptr;
+	}
+
+#ifdef B3_PLATFORM_WINDOWS
+	void* ptr = _aligned_malloc( alignedSize, B3_ALIGNMENT );
+#elif defined( B3_PLATFORM_ANDROID )
+	void* ptr = NULL;
+	if ( posix_memalign( &ptr, B3_ALIGNMENT, alignedSize ) != 0 )
+	{
+		// allocation failed, exit the application
+		exit( EXIT_FAILURE );
+	}
+#else
+	void* ptr = aligned_alloc( B3_ALIGNMENT, alignedSize );
+#endif
+
+	b3TracyCAlloc( ptr, size );
+
+	B3_ASSERT( ptr != NULL );
+	B3_ASSERT( ( (uintptr_t)ptr & ( B3_ALIGNMENT - 1 ) ) == 0 );
+
+	return ptr;
+}
+
+void b3Free( void* mem, size_t size )
+{
+	if ( mem == NULL )
+	{
+		return;
+	}
+
+	b3TracyCFree( mem );
+
+	if ( b3_freeFcn != NULL )
+	{
+		size_t alignedSize = size > 0 ? ( ( size - 1 ) | ( B3_ALIGNMENT - 1 ) ) + 1 : 0;
+		b3_freeFcn( mem, alignedSize );
+	}
+	else
+	{
+#ifdef B3_PLATFORM_WINDOWS
+		_aligned_free( mem );
+#else
+		free( mem );
+#endif
+	}
+
+	b3AtomicFetchAddI64( &b3_byteCount, -(int64_t)size );
+}
+
+void* b3GrowAlloc( void* oldMem, int oldSize, int newSize )
+{
+	B3_ASSERT( newSize > oldSize );
+	void* newMem = b3Alloc( newSize );
+	if ( oldSize > 0 )
+	{
+		memcpy( newMem, oldMem, oldSize );
+		b3Free( oldMem, oldSize );
+	}
+	return newMem;
+}
+
+void* b3GrowAllocZeroed( void* oldMem, int oldSize, int newSize )
+{
+	void* newMem = b3GrowAlloc( oldMem, oldSize, newSize );
+	memset( (char*)newMem + oldSize, 0, (size_t)( newSize - oldSize ) );
+	return newMem;
+}
+
+int64_t b3GetByteCount( void )
+{
+	return b3AtomicLoadI64( &b3_byteCount );
+}
+
+void* b3AllocZero( size_t size )
+{
+	void* mem = b3Alloc( size );
+	if ( mem != NULL )
+	{
+		memset( mem, 0, size );
+	}
+	return mem;
+}
+
+// Not used. Keeping around in case I need this.
+void b3StrCpy( char* dst, int size, const char* src )
+{
+	B3_ASSERT( size > 0 );
+
+	if ( src != NULL )
+	{
+#if defined( _MSC_VER )
+		strncpy_s( dst, size, src, size - 1 );
+#else
+		strncpy( dst, src, size - 1 );
+		dst[size - 1] = 0;
+#endif
+	}
+	else
+	{
+		memset( dst, 0, size );
+	}
+}
+
+uint64_t b3Hash64NonZero( const uint8_t* bytes, int n )
+{
+	if ( n <= 0 )
+	{
+		return 1;
+	}
+
+	uint64_t h = rapidhash( bytes, n );
+	return h == 0 ? 1 : h;
+}
+```
+
+`arena_allocator.c`:
+```
+// SPDX-FileCopyrightText: 2025 Erin Catto
+// SPDX-License-Identifier: MIT
+
+#include "arena_allocator.h"
+
+#include "core.h"
+
+#include <stdbool.h>
+#include <stddef.h>
+
+b3Stack b3CreateStack( int capacity )
+{
+	B3_ASSERT( capacity >= 0 );
+	b3Stack stack = { 0 };
+	stack.capacity = capacity;
+	stack.memory = (char*)b3Alloc( capacity );
+	return stack;
+}
+
+void b3DestroyStack( b3Stack* stack )
+{
+	b3Free( stack->memory, stack->capacity );
+}
+
+void* b3StackAlloc( b3Stack* stack, int size, const char* name )
+{
+	if ( stack->entryCount == B3_MAX_STACK_ENTRIES )
+	{
+		B3_ASSERT( false );
+		return NULL;
+	}
+
+	int alignedSize = ( ( size - 1 ) | ( B3_ALIGNMENT - 1 ) ) + 1;
+
+	b3StackEntry entry;
+	entry.size = alignedSize;
+	entry.name = name;
+	if ( stack->index + alignedSize > stack->capacity )
+	{
+		// fall back to the heap (undesirable)
+		entry.data = (char*)b3Alloc( alignedSize );
+		entry.usedMalloc = true;
+
+		B3_ASSERT( ( (uintptr_t)entry.data & ( B3_ALIGNMENT - 1 ) ) == 0 );
+	}
+	else
+	{
+		entry.data = stack->memory + stack->index;
+		entry.usedMalloc = false;
+		stack->index += alignedSize;
+
+		B3_ASSERT( ( (uintptr_t)entry.data & ( B3_ALIGNMENT - 1 ) ) == 0 );
+	}
+
+	stack->allocation += alignedSize;
+	if ( stack->allocation > stack->maxAllocation )
+	{
+		stack->maxAllocation = stack->allocation;
+	}
+
+	stack->entries[stack->entryCount] = entry;
+	stack->entryCount += 1;
+	return entry.data;
+}
+
+void b3StackFree( b3Stack* stack, void* mem )
+{
+	int entryCount = stack->entryCount;
+	B3_ASSERT( entryCount > 0 );
+	b3StackEntry* entry = stack->entries + ( entryCount - 1 );
+	B3_ASSERT( mem == entry->data );
+	if ( entry->usedMalloc )
+	{
+		b3Free( mem, entry->size );
+	}
+	else
+	{
+		stack->index -= entry->size;
+	}
+	stack->allocation -= entry->size;
+	stack->entryCount -= 1;
+}
+
+void b3GrowStack( b3Stack* stack )
+{
+	// Stack must not be in use
+	B3_ASSERT( stack->allocation == 0 );
+
+	if ( stack->maxAllocation > stack->capacity )
+	{
+		b3Free( stack->memory, stack->capacity );
+		stack->capacity = stack->maxAllocation + stack->maxAllocation / 2;
+		stack->memory = (char*)b3Alloc( stack->capacity );
+	}
+}
+
+int b3GetStackCapacity( b3Stack* stack )
+{
+	return stack->capacity;
+}
+
+int b3GetStackAllocation( b3Stack* stack )
+{
+	return stack->allocation;
+}
+
+int b3GetMaxStackAllocation( b3Stack* stack )
+{
+	return stack->maxAllocation;
+}
+
+b3Arena b3CreateArena( int capacity )
+{
+	int c = capacity > 8 ? capacity : 8;
+	b3ArenaSharedState* shared = (b3ArenaSharedState*)b3Alloc( sizeof( b3ArenaSharedState ) );
+	*shared = (b3ArenaSharedState){ 0 };
+
+	return (b3Arena){
+		.memory = (char*)b3Alloc( c ),
+		.capacity = c,
+		.index = 0,
+		.shared = shared,
+	};
+}
+
+void b3DestroyArena( b3Arena* arena )
+{
+	b3ArenaSharedState* shared = arena->shared;
+	if ( shared != NULL )
+	{
+		for ( int i = 0; i < shared->overflows.count; ++i )
+		{
+			b3Free( shared->overflows.data[i].data, shared->overflows.data[i].size );
+		}
+		b3Array_Destroy( shared->overflows );
+		b3Free( shared, sizeof( b3ArenaSharedState ) );
+	}
+	b3Free( arena->memory, arena->capacity );
+	*arena = (b3Arena){ 0 };
+}
+
+void* b3ArenaOverflowAlloc( b3Arena* arena, int size )
+{
+	b3ArenaSharedState* shared = arena->shared;
+	char* data = (char*)b3Alloc( size );
+	b3OverflowBlock block = { data, size };
+	b3Array_Push( shared->overflows, block );
+	shared->overflowBytes += size;
+	return data;
+}
+
+void b3ArenaSync( b3Arena* arena )
+{
+	b3ArenaSharedState* shared = arena->shared;
+
+	for ( int i = 0; i < shared->overflows.count; ++i )
+	{
+		b3Free( shared->overflows.data[i].data, shared->overflows.data[i].size );
+	}
+	b3Array_Clear( shared->overflows );
+
+	int demand = shared->maxIndex + shared->overflowBytes;
+	if ( demand > shared->peakDemand )
+	{
+		shared->peakDemand = demand;
+	}
+	if ( demand > arena->capacity )
+	{
+		b3Free( arena->memory, arena->capacity );
+		int newCapacity = demand + demand / 2;
+		arena->memory = (char*)b3Alloc( newCapacity );
+		arena->capacity = newCapacity;
+	}
+
+	arena->index = 0;
+	shared->maxIndex = 0;
+	shared->overflowBytes = 0;
+}
+```
+
+`math_functions.c`:
+```
+// SPDX-FileCopyrightText: 2025 Erin Catto
+// SPDX-License-Identifier: MIT
+
+#include "math_functions.h"
+
+#include "math_internal.h"
+
+#include "collision.h"
+#include "constants.h"
+
+#include <math.h>
+#include <string.h>
+
+bool b3IsValidFloat( float a )
+{
+	if ( isnan( a ) )
+	{
+		return false;
+	}
+
+	if ( isinf( a ) )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsValidVec3( b3Vec3 a )
+{
+	if ( isnan( a.x ) || isnan( a.y ) || isnan( a.z ) )
+	{
+		return false;
+	}
+
+	if ( isinf( a.x ) || isinf( a.y ) || isinf( a.z ) )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsValidQuat( b3Quat a )
+{
+	if ( isnan( a.v.x ) || isnan( a.v.y ) || isnan( a.v.z ) || isnan( a.s ) )
+	{
+		return false;
+	}
+
+	if ( isinf( a.v.x ) || isinf( a.v.y ) || isinf( a.v.z ) || isinf( a.s ) )
+	{
+		return false;
+	}
+
+	return b3IsNormalizedQuat( a );
+}
+
+bool b3IsValidTransform( b3Transform a )
+{
+	return b3IsValidVec3( a.p ) && b3IsValidQuat( a.q );
+}
+
+bool b3IsValidMatrix3( b3Matrix3 a )
+{
+	return b3IsValidVec3( a.cx ) && b3IsValidVec3( a.cy ) && b3IsValidVec3( a.cz );
+}
+
+bool b3IsValidAABB( b3AABB a )
+{
+	if ( b3IsValidVec3( a.lowerBound ) == false )
+	{
+		return false;
+	}
+
+	if ( b3IsValidVec3( a.upperBound ) == false )
+	{
+		return false;
+	}
+
+	if ( a.lowerBound.x > a.upperBound.x )
+	{
+		return false;
+	}
+
+	if ( a.lowerBound.y > a.upperBound.y )
+	{
+		return false;
+	}
+
+	if ( a.lowerBound.z > a.upperBound.z )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsBoundedAABB( b3AABB a )
+{
+	if ( a.lowerBound.x < -B3_HUGE || a.lowerBound.y < -B3_HUGE || a.lowerBound.z < -B3_HUGE )
+	{
+		return false;
+	}
+
+	if ( a.upperBound.x > B3_HUGE || a.upperBound.y > B3_HUGE || a.upperBound.z > B3_HUGE )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsSaneAABB( b3AABB a )
+{
+	if ( b3IsValidAABB( a ) == false )
+	{
+		return false;
+	}
+
+	if ( a.lowerBound.x < -B3_HUGE || a.lowerBound.y < -B3_HUGE || a.lowerBound.z < -B3_HUGE )
+	{
+		return false;
+	}
+
+	if ( a.upperBound.x > B3_HUGE || a.upperBound.y > B3_HUGE || a.upperBound.z > B3_HUGE )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsValidPlane( b3Plane a )
+{
+	if ( b3IsValidVec3( a.normal ) == false )
+	{
+		return false;
+	}
+
+	if ( b3IsNormalized( a.normal ) == false )
+	{
+		return false;
+	}
+
+	return b3IsValidFloat( a.offset );
+}
+
+bool b3IsValidPosition( b3Pos p )
+{
+	if ( isnan( p.x ) || isnan( p.y ) || isnan( p.z ) )
+	{
+		return false;
+	}
+
+	if ( isinf( p.x ) || isinf( p.y ) || isinf( p.z ) )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool b3IsValidWorldTransform( b3WorldTransform t )
+{
+	return b3IsValidPosition( t.p ) && b3IsValidQuat( t.q );
+}
+
+// Approximate cosine and sine for determinism. In my testing cosf and sinf produced
+// the same results on x64 and ARM using MSVC, GCC, and Clang. However, I don't trust
+// this result.
+// https://en.wikipedia.org/wiki/Bh%C4%81skara_I%27s_sine_approximation_formula
+b3CosSin b3ComputeCosSin( float radians )
+{
+#if 0
+	return {
+		cosf( radians ),
+		sinf( radians ),
+	};
+#else
+	float x = b3UnwindAngle( radians );
+	float pi2 = B3_PI * B3_PI;
+
+	// cosine needs angle in [-pi/2, pi/2]
+	float c;
+	if ( x < -0.5f * B3_PI )
+	{
+		float y = x + B3_PI;
+		float y2 = y * y;
+		c = -( pi2 - 4.0f * y2 ) / ( pi2 + y2 );
+	}
+	else if ( x > 0.5f * B3_PI )
+	{
+		float y = x - B3_PI;
+		float y2 = y * y;
+		c = -( pi2 - 4.0f * y2 ) / ( pi2 + y2 );
+	}
+	else
+	{
+		float y2 = x * x;
+		c = ( pi2 - 4.0f * y2 ) / ( pi2 + y2 );
+	}
+
+	// sine needs angle in [0, pi]
+	float s;
+	if ( x < 0.0f )
+	{
+		float y = x + B3_PI;
+		s = -16.0f * y * ( B3_PI - y ) / ( 5.0f * pi2 - 4.0f * y * ( B3_PI - y ) );
+	}
+	else
+	{
+		s = 16.0f * x * ( B3_PI - x ) / ( 5.0f * pi2 - 4.0f * x * ( B3_PI - x ) );
+	}
+
+	float mag = sqrtf( s * s + c * c );
+	float invMag = mag > 0.0f ? 1.0f / mag : 0.0f;
+	b3CosSin cs = { c * invMag, s * invMag };
+	return cs;
+#endif
+}
+
+b3Quat b3MakeQuatFromMatrix( const b3Matrix3* m )
+{
+	b3Vec3 c1 = m->cx;
+	b3Vec3 c2 = m->cy;
+	b3Vec3 c3 = m->cz;
+
+	b3Quat q;
+
+	float trace = m->cx.x + m->cy.y + m->cz.z;
+	if ( trace >= 0.0f )
+	{
+		q.v.x = c2.z - c3.y;
+		q.v.y = c3.x - c1.z;
+		q.v.z = c1.y - c2.x;
+		q.s = trace + 1.0f;
+	}
+	else
+	{
+		if ( c1.x > c2.y && c1.x > c3.z )
+		{
+			q.v.x = c1.x - c2.y - c3.z + 1.0f;
+			q.v.y = c2.x + c1.y;
+			q.v.z = c3.x + c1.z;
+			q.s = c2.z - c3.y;
+		}
+		else if ( c2.y > c3.z )
+		{
+			q.v.x = c1.y + c2.x;
+			q.v.y = c2.y - c3.z - c1.x + 1.0f;
+			q.v.z = c3.y + c2.z;
+			q.s = c3.x - c1.z;
+		}
+		else
+		{
+			q.v.x = c1.z + c3.x;
+			q.v.y = c2.z + c3.y;
+			q.v.z = c3.z - c1.x - c2.y + 1.0f;
+			q.s = c1.y - c2.x;
+		}
+	}
+
+	// The algorithm is simplified and made more accurate by normalizing at the end
+	return b3NormalizeQuat( q );
+}
+
+b3Quat b3ComputeQuatBetweenUnitVectors( b3Vec3 v1, b3Vec3 v2 )
+{
+	B3_ASSERT( b3IsNormalized( v1 ) );
+	B3_ASSERT( b3IsNormalized( v2 ) );
+
+	b3Quat out;
+
+	b3Vec3 m = b3Lerp( v1, v2, 0.5f );
+	float tolerance = 100.0f * FLT_EPSILON;
+	if ( b3LengthSquared( m ) > tolerance * tolerance )
+	{
+		out.v = b3Cross( v1, m );
+		out.s = b3Dot( v1, m );
+	}
+	else
+	{
+		// Anti-parallel: Use a perpendicular vector
+		if ( b3AbsFloat( v1.x ) > 0.5f )
+		{
+			out.v.x = v1.y;
+			out.v.y = -v1.x;
+			out.v.z = 0.0f;
+		}
+		else
+		{
+			out.v.x = 0.0f;
+			out.v.y = v1.z;
+			out.v.z = -v1.y;
+		}
+
+		out.s = 0.0f;
+	}
+
+	// The algorithm is simplified and made more accurate by normalizing at the end
+	return b3NormalizeQuat( out );
+}
+
+b3SegmentDistanceResult b3LineDistance( b3Vec3 p1, b3Vec3 d1, b3Vec3 p2, b3Vec3 d2 )
+{
+	b3SegmentDistanceResult result;
+
+	// Solve A*x = b
+	float a11 = b3Dot( d1, d1 );
+	float a12 = -b3Dot( d1, d2 );
+	float a21 = b3Dot( d2, d1 );
+	float a22 = -b3Dot( d2, d2 );
+
+	b3Vec3 w = b3Sub( p1, p2 );
+	float b1 = -b3Dot( d1, w );
+	float b2 = -b3Dot( d2, w );
+
+	float det = a11 * a22 - a12 * a21;
+	if ( det * det < 1000.0f * FLT_MIN )
+	{
+		// Lines are parallel - project p2 onto line L1: x1 = p1 + s1 * d1
+		float s1 = b3Dot( b3Sub( p2, p1 ), d1 ) / b3Dot( d1, d1 );
+		float s2 = 0.0f;
+
+		result.point1 = b3MulAdd( p1, s1, d1 );
+		result.fraction1 = s1;
+		result.point2 = b3MulAdd( p2, s2, d2 );
+		result.fraction2 = s2;
+
+		return result;
+	}
+
+	float s1 = ( a22 * b1 - a12 * b2 ) / det;
+	float s2 = ( a11 * b2 - a21 * b1 ) / det;
+
+	result.point1 = b3MulAdd( p1, s1, d1 );
+	result.fraction1 = s1;
+	result.point2 = b3MulAdd( p2, s2, d2 );
+	result.fraction2 = s2;
+	return result;
+}
+
+b3SegmentDistanceResult b3SegmentDistance( b3Vec3 p1, b3Vec3 q1, b3Vec3 p2, b3Vec3 q2 )
+{
+	b3SegmentDistanceResult result;
+
+	b3Vec3 d1 = b3Sub( q1, p1 );
+	b3Vec3 d2 = b3Sub( q2, p2 );
+	b3Vec3 r = b3Sub( p1, p2 );
+
+	float a = b3Dot( d1, d1 );
+	float b = b3Dot( d1, d2 );
+	float c = b3Dot( d1, r );
+	float e = b3Dot( d2, d2 );
+	float f = b3Dot( d2, r );
+
+	// Check if one of the segments degenerates into a point
+	if ( a < 100.0f * FLT_EPSILON && e < 100.0f * FLT_EPSILON )
+	{
+		// Both segments degenerate into points
+		result.point1 = p1;
+		result.fraction1 = 0.0f;
+		result.point2 = p2;
+		result.fraction2 = 0.0f;
+
+		return result;
+	}
+
+	if ( a < 100.0f * FLT_EPSILON )
+	{
+		// First segment degenerates into a point
+		float s2 = b3ClampFloat( f / e, 0.0f, 1.0f );
+
+		result.point1 = p1;
+		result.fraction1 = 0.0f;
+		result.point2 = b3MulAdd( p2, s2, d2 );
+		result.fraction2 = s2;
+
+		return result;
+	}
+
+	if ( e < 100.0f * FLT_EPSILON )
+	{
+		// Second segment degenerates into a point
+		float s1 = b3ClampFloat( -c / a, 0.0f, 1.0f );
+
+		result.point1 = b3MulAdd( p1, s1, d1 );
+		result.fraction1 = s1;
+		result.point2 = p2;
+		result.fraction2 = 0.0f;
+
+		return result;
+	}
+
+	// Non-degenerate case
+	float denom = a * e - b * b;
+	float s1 = denom > 1000.0f * FLT_MIN ? b3ClampFloat( ( b * f - c * e ) / denom, 0.0f, 1.0f ) : 0.0f;
+	float s2 = ( b * s1 + f ) / e;
+
+	// Clamp lambda2 and recompute lambda1 if necessary
+	if ( s2 < 0.0f )
+	{
+		s1 = b3ClampFloat( -c / a, 0.0f, 1.0f );
+		s2 = 0.0f;
+	}
+	else if ( s2 > 1.0f )
+	{
+		s1 = b3ClampFloat( ( b - c ) / a, 0.0f, 1.0f );
+		s2 = 1.0f;
+	}
+
+	result.point1 = b3MulAdd( p1, s1, d1 );
+	result.fraction1 = s1;
+	result.point2 = b3MulAdd( p2, s2, d2 );
+	result.fraction2 = s2;
+
+	return result;
+}
+
+b3Vec3 b3PointToSegmentDistance( b3Vec3 a, b3Vec3 b, b3Vec3 q )
+{
+	b3Vec3 ab = b3Sub( b, a );
+	b3Vec3 aq = b3Sub( q, a );
+
+	float alpha = b3Dot( ab, aq );
+
+	if ( alpha <= 0.0f )
+	{
+		// q projects outside interval [a, b] on the side of a
+		return a;
+	}
+	else
+	{
+		float denominator = b3Dot( ab, ab );
+		if ( alpha > denominator )
+		{
+			// q projects outside interval [a, b] on the side of b
+			return b;
+		}
+		else
+		{
+			// q projects inside interval [a, b]
+			alpha /= denominator;
+			return b3MulAdd( a, alpha, ab );
+		}
+	}
+}
+
+b3TrianglePoint b3ClosestPointOnTriangle( b3Vec3 a, b3Vec3 b, b3Vec3 c, b3Vec3 q )
+{
+	// Check if P lies in vertex region of A
+	b3Vec3 ab = b3Sub( b, a );
+	b3Vec3 ac = b3Sub( c, a );
+	b3Vec3 aq = b3Sub( q, a );
+
+	float d1 = b3Dot( ab, aq );
+	float d2 = b3Dot( ac, aq );
+	if ( d1 <= 0.0f && d2 <= 0.0f )
+	{
+		return (b3TrianglePoint){ a, b3_featureVertex1 };
+	}
+
+	// Check if P lies in vertex region of B
+	b3Vec3 bq = b3Sub( q, b );
+
+	float d3 = b3Dot( ab, bq );
+	float d4 = b3Dot( ac, bq );
+	if ( d3 > 0.0f && d4 <= d3 )
+	{
+		return (b3TrianglePoint){ b, b3_featureVertex2 };
+	}
+
+	// Check if P lies in edge region AB
+	float vc = d1 * d4 - d3 * d2;
+	if ( vc <= 0.0f && d1 >= 0.0f && d3 <= 0.0f )
+	{
+		float t = d1 / ( d1 - d3 );
+		return (b3TrianglePoint){ b3MulAdd( a, t, ab ), b3_featureEdge1 };
+	}
+
+	// Check if P lies in vertex region of C
+	b3Vec3 cq = b3Sub( q, c );
+
+	float d5 = b3Dot( ab, cq );
+	float d6 = b3Dot( ac, cq );
+	if ( d6 >= 0.0f && d5 <= d6 )
+	{
+		return (b3TrianglePoint){ c, b3_featureVertex3 };
+	}
+
+	// Check if P lies in edge region AC
+	float vb = d5 * d2 - d1 * d6;
+	if ( vb <= 0.0f && d2 >= 0.0f && d6 <= 0.0f )
+	{
+		float t = d2 / ( d2 - d6 );
+		return (b3TrianglePoint){ b3MulAdd( a, t, ac ), b3_featureEdge3 };
+	}
+
+	// Check if P lies in edge region of BC
+	float va = d3 * d6 - d5 * d4;
+	if ( va <= 0.0f && d4 >= d3 && d5 >= d6 )
+	{
+		b3Vec3 bc = b3Sub( c, b );
+
+		float t = ( d4 - d3 ) / ( ( d4 - d3 ) + ( d5 - d6 ) );
+		return (b3TrianglePoint){ b3MulAdd( b, t, bc ), b3_featureEdge2 };
+	}
+
+	// P inside face region ABC
+	float t1 = vb / ( va + vb + vc );
+	float t2 = vc / ( va + vb + vc );
+
+	b3Vec3 p = b3MulAdd( a, t1, ab );
+	p = b3MulAdd( p, t2, ac );
+	return (b3TrianglePoint){ p, b3_featureTriangleFace };
+}
+
+b3Matrix3 b3SphereInertia( float mass, float radius )
+{
+	float i = 0.4f * mass * radius * radius;
+	return b3MakeDiagonalMatrix( i, i, i );
+}
+
+b3Matrix3 b3CylinderInertia( float mass, float radius, float height )
+{
+	float ixx = mass * ( 3 * radius * radius + height * height ) / 12.0f;
+	float iyy = 0.5f * mass * radius * radius;
+	return b3MakeDiagonalMatrix( ixx, iyy, ixx );
+}
+
+b3Matrix3 b3BoxInertia( float mass, b3Vec3 min, b3Vec3 max )
+{
+	b3Vec3 delta = b3Sub( max, min );
+	float ixx = mass * ( delta.y * delta.y + delta.z * delta.z ) / 12.0f;
+	float iyy = mass * ( delta.x * delta.x + delta.z * delta.z ) / 12.0f;
+	float izz = mass * ( delta.x * delta.x + delta.y * delta.y ) / 12.0f;
+
+	return b3MakeDiagonalMatrix( ixx, iyy, izz );
+}
+
+// https://en.wikipedia.org/wiki/Parallel_axis_theorem
+b3Matrix3 b3Steiner( float mass, b3Vec3 origin )
+{
+	// Usage: Io = Ic + Is and Ic = Io - Is
+	float ixx = mass * ( origin.y * origin.y + origin.z * origin.z );
+	float iyy = mass * ( origin.x * origin.x + origin.z * origin.z );
+	float izz = mass * ( origin.x * origin.x + origin.y * origin.y );
+	float ixy = -mass * origin.x * origin.y;
+	float ixz = -mass * origin.x * origin.z;
+	float iyz = -mass * origin.y * origin.z;
+
+	// Write
+	b3Matrix3 out;
+	out.cx.x = ixx;
+	out.cy.x = ixy;
+	out.cz.x = ixz;
+	out.cx.y = ixy;
+	out.cy.y = iyy;
+	out.cz.y = iyz;
+	out.cx.z = ixz;
+	out.cy.z = iyz;
+	out.cz.z = izz;
+
+	return out;
+}
+
+bool b3IsValidRay( const b3RayCastInput* input )
+{
+	bool isValid = b3IsValidVec3( input->origin ) && b3IsValidVec3( input->translation ) &&
+				   b3IsValidFloat( input->maxFraction ) && 0.0f <= input->maxFraction && input->maxFraction < B3_HUGE;
+	return isValid;
+}
+```
+
+Convert the above program from C to Rust. Respond directly with a single file of Rust code and no other information. Replace `printf` and other functions with their Rust equivalents.
+
+Conversion attempt #1
+Waiting... $OPENAI_BASE_URL = http://litellm-proxy:4000/v1
+$OPENAI_API_KEY = ************
+model='gemini-3.8-flash'
+
+RESPONSE:
+    #![allow(non_snake_case)]
+    #![allow(non_camel_case_types)]
+    #![allow(dead_code)]
+    
+    use std::alloc::{alloc, dealloc, Layout};
+    use std::ffi::c_void;
+    use std::sync::atomic::{AtomicI64, Ordering};
+    
+    pub const B3_ALIGNMENT: usize = 32;
+    pub const B3_SECRET_COOKIE: u32 = 0x11223344;
+    pub const B3_MAX_MANIFOLD_POINTS: usize = 4;
+    pub const B3_DEFAULT_CATEGORY_BITS: u64 = 1;
+    pub const B3_DEFAULT_MASK_BITS: u64 = !0;
+    pub const B3_PI: f32 = std::f32::consts::PI;
+    pub const B3_HUGE: f32 = 1.0e10;
+    pub const B3_MAX_STACK_ENTRIES: usize = 32;
+    
+    // --- Core Math Types ---
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Vec3 {
+        pub x: f32,
+        pub y: f32,
+        pub z: f32,
+    }
+    
+    pub type b3Pos = b3Vec3;
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Quat {
+        pub v: b3Vec3,
+        pub s: f32,
+    }
+    
+    pub const b3Quat_identity: b3Quat = b3Quat {
+        v: b3Vec3 {
+            x: 0.0,
+            y: 0.0,
+            z: 0.0,
+        },
+        s: 1.0,
+    };
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Transform {
+        pub p: b3Vec3,
+        pub q: b3Quat,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3WorldTransform {
+        pub p: b3Pos,
+        pub q: b3Quat,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Matrix3 {
+        pub cx: b3Vec3,
+        pub cy: b3Vec3,
+        pub cz: b3Vec3,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3AABB {
+        pub lowerBound: b3Vec3,
+        pub upperBound: b3Vec3,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Plane {
+        pub normal: b3Vec3,
+        pub offset: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3CosSin {
+        pub cosine: f32,
+        pub sine: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3SegmentDistanceResult {
+        pub point1: b3Vec3,
+        pub fraction1: f32,
+        pub point2: b3Vec3,
+        pub fraction2: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3Feature {
+        b3_featureVertex1,
+        b3_featureVertex2,
+        b3_featureVertex3,
+        b3_featureEdge1,
+        b3_featureEdge2,
+        b3_featureEdge3,
+        b3_featureTriangleFace,
+    }
+    
+    pub use b3Feature::*;
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3TrianglePoint {
+        pub point: b3Vec3,
+        pub feature: b3Feature,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3RayCastInput {
+        pub origin: b3Vec3,
+        pub translation: b3Vec3,
+        pub maxFraction: f32,
+    }
+    
+    pub type b3HexColor = u32;
+    
+    // --- Math Helpers ---
+    
+    #[inline]
+    pub fn b3Dot(a: b3Vec3, b: b3Vec3) -> f32 {
+        a.x * b.x + a.y * b.y + a.z * b.z
+    }
+    
+    #[inline]
+    pub fn b3Cross(a: b3Vec3, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.y * b.z - a.z * b.y,
+            y: a.z * b.x - a.x * b.z,
+            z: a.x * b.y - a.y * b.x,
+        }
+    }
+    
+    #[inline]
+    pub fn b3Sub(a: b3Vec3, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.x - b.x,
+            y: a.y - b.y,
+            z: a.z - b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3MulAdd(a: b3Vec3, s: f32, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.x + s * b.x,
+            y: a.y + s * b.y,
+            z: a.z + s * b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3Lerp(a: b3Vec3, b: b3Vec3, t: f32) -> b3Vec3 {
+        b3Vec3 {
+            x: (1.0 - t) * a.x + t * b.x,
+            y: (1.0 - t) * a.y + t * b.y,
+            z: (1.0 - t) * a.z + t * b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3LengthSquared(v: b3Vec3) -> f32 {
+        b3Dot(v, v)
+    }
+    
+    #[inline]
+    pub fn b3AbsFloat(f: f32) -> f32 {
+        f.abs()
+    }
+    
+    #[inline]
+    pub fn b3ClampFloat(a: f32, low: f32, high: f32) -> f32 {
+        a.clamp(low, high)
+    }
+    
+    #[inline]
+    pub fn b3IsNormalized(v: b3Vec3) -> bool {
+        let diff = b3LengthSquared(v) - 1.0;
+        -0.001 <= diff && diff <= 0.001
+    }
+    
+    #[inline]
+    pub fn b3IsNormalizedQuat(q: b3Quat) -> bool {
+        let diff = b3Dot(q.v, q.v) + q.s * q.s - 1.0;
+        -0.001 <= diff && diff <= 0.001
+    }
+    
+    #[inline]
+    pub fn b3NormalizeQuat(q: b3Quat) -> b3Quat {
+        let mag = (b3Dot(q.v, q.v) + q.s * q.s).sqrt();
+        let inv = if mag > 0.0 { 1.0 / mag } else { 0.0 };
+        b3Quat {
+            v: b3Vec3 {
+                x: q.v.x * inv,
+                y: q.v.y * inv,
+                z: q.v.z * inv,
+            },
+            s: q.s * inv,
+        }
+    }
+    
+    #[inline]
+    pub fn b3MakeDiagonalMatrix(x: f32, y: f32, z: f32) -> b3Matrix3 {
+        b3Matrix3 {
+            cx: b3Vec3 { x, y: 0.0, z: 0.0 },
+            cy: b3Vec3 { x: 0.0, y, z: 0.0 },
+            cz: b3Vec3 { x: 0.0, y: 0.0, z },
+        }
+    }
+    
+    #[inline]
+    pub fn b3UnwindAngle(angle: f32) -> f32 {
+        let mut x = angle % (2.0 * B3_PI);
+        if x < -B3_PI {
+            x += 2.0 * B3_PI;
+        } else if x > B3_PI {
+            x -= 2.0 * B3_PI;
+        }
+        x
+    }
+    
+    // --- Math Functions ---
+    
+    pub fn b3IsValidFloat(a: f32) -> bool {
+        !a.is_nan() && !a.is_infinite()
+    }
+    
+    pub fn b3IsValidVec3(a: b3Vec3) -> bool {
+        b3IsValidFloat(a.x) && b3IsValidFloat(a.y) && b3IsValidFloat(a.z)
+    }
+    
+    pub fn b3IsValidQuat(a: b3Quat) -> bool {
+        if !b3IsValidVec3(a.v) || !b3IsValidFloat(a.s) {
+            return false;
+        }
+        b3IsNormalizedQuat(a)
+    }
+    
+    pub fn b3IsValidTransform(a: b3Transform) -> bool {
+        b3IsValidVec3(a.p) && b3IsValidQuat(a.q)
+    }
+    
+    pub fn b3IsValidMatrix3(a: b3Matrix3) -> bool {
+        b3IsValidVec3(a.cx) && b3IsValidVec3(a.cy) && b3IsValidVec3(a.cz)
+    }
+    
+    pub fn b3IsValidAABB(a: b3AABB) -> bool {
+        if !b3IsValidVec3(a.lowerBound) || !b3IsValidVec3(a.upperBound) {
+            return false;
+        }
+        !(a.lowerBound.x > a.upperBound.x
+            || a.lowerBound.y > a.upperBound.y
+            || a.lowerBound.z > a.upperBound.z)
+    }
+    
+    pub fn b3IsBoundedAABB(a: b3AABB) -> bool {
+        if a.lowerBound.x < -B3_HUGE || a.lowerBound.y < -B3_HUGE || a.lowerBound.z < -B3_HUGE {
+            return false;
+        }
+        if a.upperBound.x > B3_HUGE || a.upperBound.y > B3_HUGE || a.upperBound.z > B3_HUGE {
+            return false;
+        }
+        true
+    }
+    
+    pub fn b3IsSaneAABB(a: b3AABB) -> bool {
+        if !b3IsValidAABB(a) {
+            return false;
+        }
+        b3IsBoundedAABB(a)
+    }
+    
+    pub fn b3IsValidPlane(a: b3Plane) -> bool {
+        if !b3IsValidVec3(a.normal) || !b3IsNormalized(a.normal) {
+            return false;
+        }
+        b3IsValidFloat(a.offset)
+    }
+    
+    pub fn b3IsValidPosition(p: b3Pos) -> bool {
+        b3IsValidFloat(p.x) && b3IsValidFloat(p.y) && b3IsValidFloat(p.z)
+    }
+    
+    pub fn b3IsValidWorldTransform(t: b3WorldTransform) -> bool {
+        b3IsValidPosition(t.p) && b3IsValidQuat(t.q)
+    }
+    
+    pub fn b3ComputeCosSin(radians: f32) -> b3CosSin {
+        let x = b3UnwindAngle(radians);
+        let pi2 = B3_PI * B3_PI;
+    
+        let c = if x < -0.5 * B3_PI {
+            let y = x + B3_PI;
+            let y2 = y * y;
+            -(pi2 - 4.0 * y2) / (pi2 + y2)
+        } else if x > 0.5 * B3_PI {
+            let y = x - B3_PI;
+            let y2 = y * y;
+            -(pi2 - 4.0 * y2) / (pi2 + y2)
+        } else {
+            let y2 = x * x;
+            (pi2 - 4.0 * y2) / (pi2 + y2)
+        };
+    
+        let s = if x < 0.0 {
+            let y = x + B3_PI;
+            -16.0 * y * (B3_PI - y) / (5.0 * pi2 - 4.0 * y * (B3_PI - y))
+        } else {
+            16.0 * x * (B3_PI - x) / (5.0 * pi2 - 4.0 * x * (B3_PI - x))
+        };
+    
+        let mag = (s * s + c * c).sqrt();
+        let inv_mag = if mag > 0.0 { 1.0 / mag } else { 0.0 };
+        b3CosSin {
+            cosine: c * inv_mag,
+            sine: s * inv_mag,
+        }
+    }
+    
+    pub fn b3MakeQuatFromMatrix(m: &b3Matrix3) -> b3Quat {
+        let c1 = m.cx;
+        let c2 = m.cy;
+        let c3 = m.cz;
+    
+        let mut q = b3Quat::default();
+        let trace = m.cx.x + m.cy.y + m.cz.z;
+    
+        if trace >= 0.0 {
+            q.v.x = c2.z - c3.y;
+            q.v.y = c3.x - c1.z;
+            q.v.z = c1.y - c2.x;
+            q.s = trace + 1.0;
+        } else if c1.x > c2.y && c1.x > c3.z {
+            q.v.x = c1.x - c2.y - c3.z + 1.0;
+            q.v.y = c2.x + c1.y;
+            q.v.z = c3.x + c1.z;
+            q.s = c2.z - c3.y;
+        } else if c2.y > c3.z {
+            q.v.x = c1.y + c2.x;
+            q.v.y = c2.y - c3.z - c1.x + 1.0;
+            q.v.z = c3.y + c2.z;
+            q.s = c3.x - c1.z;
+        } else {
+            q.v.x = c1.z + c3.x;
+            q.v.y = c2.z + c3.y;
+            q.v.z = c3.z - c1.x - c2.y + 1.0;
+            q.s = c1.y - c2.x;
+        }
+    
+        b3NormalizeQuat(q)
+    }
+    
+    pub fn b3ComputeQuatBetweenUnitVectors(v1: b3Vec3, v2: b3Vec3) -> b3Quat {
+        debug_assert!(b3IsNormalized(v1));
+        debug_assert!(b3IsNormalized(v2));
+    
+        let mut out = b3Quat::default();
+        let m = b3Lerp(v1, v2, 0.5);
+        let tolerance = 100.0 * f32::EPSILON;
+    
+        if b3LengthSquared(m) > tolerance * tolerance {
+            out.v = b3Cross(v1, m);
+            out.s = b3Dot(v1, m);
+        } else {
+            if b3AbsFloat(v1.x) > 0.5 {
+                out.v.x = v1.y;
+                out.v.y = -v1.x;
+                out.v.z = 0.0;
+            } else {
+                out.v.x = 0.0;
+                out.v.y = v1.z;
+                out.v.z = -v1.y;
+            }
+            out.s = 0.0;
+        }
+    
+        b3NormalizeQuat(out)
+    }
+    
+    pub fn b3LineDistance(p1: b3Vec3, d1: b3Vec3, p2: b3Vec3, d2: b3Vec3) -> b3SegmentDistanceResult {
+        let mut result = b3SegmentDistanceResult::default();
+    
+        let a11 = b3Dot(d1, d1);
+        let a12 = -b3Dot(d1, d2);
+        let a21 = b3Dot(d2, d1);
+        let a22 = -b3Dot(d2, d2);
+    
+        let w = b3Sub(p1, p2);
+        let b1 = -b3Dot(d1, w);
+        let b2 = -b3Dot(d2, w);
+    
+        let det = a11 * a22 - a12 * a21;
+        if det * det < 1000.0 * f32::MIN_POSITIVE {
+            let s1 = b3Dot(b3Sub(p2, p1), d1) / b3Dot(d1, d1);
+            let s2 = 0.0;
+    
+            result.point1 = b3MulAdd(p1, s1, d1);
+            result.fraction1 = s1;
+            result.point2 = b3MulAdd(p2, s2, d2);
+            result.fraction2 = s2;
+            return result;
+        }
+    
+        let s1 = (a22 * b1 - a12 * b2) / det;
+        let s2 = (a11 * b2 - a21 * b1) / det;
+    
+        result.point1 = b3MulAdd(p1, s1, d1);
+        result.fraction1 = s1;
+        result.point2 = b3MulAdd(p2, s2, d2);
+        result.fraction2 = s2;
+        result
+    }
+    
+    pub fn b3SegmentDistance(p1: b3Vec3, q1: b3Vec3, p2: b3Vec3, q2: b3Vec3) -> b3SegmentDistanceResult {
+        let mut result = b3SegmentDistanceResult::default();
+    
+        let d1 = b3Sub(q1, p1);
+        let d2 = b3Sub(q2, p2);
+        let r = b3Sub(p1, p2);
+    
+        let a = b3Dot(d1, d1);
+        let b = b3Dot(d1, d2);
+        let c = b3Dot(d1, r);
+        let e = b3Dot(d2, d2);
+        let f = b3Dot(d2, r);
+    
+        let eps = 100.0 * f32::EPSILON;
+    
+        if a < eps && e < eps {
+            result.point1 = p1;
+            result.fraction1 = 0.0;
+            result.point2 = p2;
+            result.fraction2 = 0.0;
+            return result;
+        }
+    
+        if a < eps {
+            let s2 = b3ClampFloat(f / e, 0.0, 1.0);
+            result.point1 = p1;
+            result.fraction1 = 0.0;
+            result.point2 = b3MulAdd(p2, s2, d2);
+            result.fraction2 = s2;
+            return result;
+        }
+    
+        if e < eps {
+            let s1 = b3ClampFloat(-c / a, 0.0, 1.0);
+            result.point1 = b3MulAdd(p1, s1, d1);
+            result.fraction1 = s1;
+            result.point2 = p2;
+            result.fraction2 = 0.0;
+            return result;
+        }
+    
+        let denom = a * e - b * b;
+        let mut s1 = if denom > 1000.0 * f32::MIN_POSITIVE {
+            b3ClampFloat((b * f - c * e) / denom, 0.0, 1.0)
+        } else {
+            0.0
+        };
+        let mut s2 = (b * s1 + f) / e;
+    
+        if s2 < 0.0 {
+            s1 = b3ClampFloat(-c / a, 0.0, 1.0);
+            s2 = 0.0;
+        } else if s2 > 1.0 {
+            s1 = b3ClampFloat((b - c) / a, 0.0, 1.0);
+            s2 = 1.0;
+        }
+    
+        result.point1 = b3MulAdd(p1, s1, d1);
+        result.fraction1 = s1;
+        result.point2 = b3MulAdd(p2, s2, d2);
+        result.fraction2 = s2;
+        result
+    }
+    
+    pub fn b3PointToSegmentDistance(a: b3Vec3, b: b3Vec3, q: b3Vec3) -> b3Vec3 {
+        let ab = b3Sub(b, a);
+        let aq = b3Sub(q, a);
+        let alpha = b3Dot(ab, aq);
+    
+        if alpha <= 0.0 {
+            a
+        } else {
+            let denominator = b3Dot(ab, ab);
+            if alpha > denominator {
+                b
+            } else {
+                b3MulAdd(a, alpha / denominator, ab)
+            }
+        }
+    }
+    
+    pub fn b3ClosestPointOnTriangle(a: b3Vec3, b: b3Vec3, c: b3Vec3, q: b3Vec3) -> b3TrianglePoint {
+        let ab = b3Sub(b, a);
+        let ac = b3Sub(c, a);
+        let aq = b3Sub(q, a);
+    
+        let d1 = b3Dot(ab, aq);
+        let d2 = b3Dot(ac, aq);
+        if d1 <= 0.0 && d2 <= 0.0 {
+            return b3TrianglePoint {
+                point: a,
+                feature: b3_featureVertex1,
+            };
+        }
+    
+        let bq = b3Sub(q, b);
+        let d3 = b3Dot(ab, bq);
+        let d4 = b3Dot(ac, bq);
+        if d3 > 0.0 && d4 <= d3 {
+            return b3TrianglePoint {
+                point: b,
+                feature: b3_featureVertex2,
+            };
+        }
+    
+        let vc = d1 * d4 - d3 * d2;
+        if vc <= 0.0 && d1 >= 0.0 && d3 <= 0.0 {
+            let t = d1 / (d1 - d3);
+            return b3TrianglePoint {
+                point: b3MulAdd(a, t, ab),
+                feature: b3_featureEdge1,
+            };
+        }
+    
+        let cq = b3Sub(q, c);
+        let d5 = b3Dot(ab, cq);
+        let d6 = b3Dot(ac, cq);
+        if d6 >= 0.0 && d5 <= d6 {
+            return b3TrianglePoint {
+                point: c,
+                feature: b3_featureVertex3,
+            };
+        }
+    
+        let vb = d5 * d2 - d1 * d6;
+        if vb <= 0.0 && d2 >= 0.0 && d6 <= 0.0 {
+            let t = d2 / (d2 - d6);
+            return b3TrianglePoint {
+                point: b3MulAdd(a, t, ac),
+                feature: b3_featureEdge3,
+            };
+        }
+    
+        let va = d3 * d6 - d5 * d4;
+        if va <= 0.0 && d4 >= d3 && d5 >= d6 {
+            let bc = b3Sub(c, b);
+            let t = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+            return b3TrianglePoint {
+                point: b3MulAdd(b, t, bc),
+                feature: b3_featureEdge2,
+            };
+        }
+    
+        let t1 = vb / (va + vb + vc);
+        let t2 = vc / (va + vb + vc);
+        let p = b3MulAdd(a, t1, ab);
+        let p = b3MulAdd(p, t2, ac);
+        b3TrianglePoint {
+            point: p,
+            feature: b3_featureTriangleFace,
+        }
+    }
+    
+    pub fn b3SphereInertia(mass: f32, radius: f32) -> b3Matrix3 {
+        let i = 0.4 * mass * radius * radius;
+        b3MakeDiagonalMatrix(i, i, i)
+    }
+    
+    pub fn b3CylinderInertia(mass: f32, radius: f32, height: f32) -> b3Matrix3 {
+        let ixx = mass * (3.0 * radius * radius + height * height) / 12.0;
+        let iyy = 0.5 * mass * radius * radius;
+        b3MakeDiagonalMatrix(ixx, iyy, ixx)
+    }
+    
+    pub fn b3BoxInertia(mass: f32, min: b3Vec3, max: b3Vec3) -> b3Matrix3 {
+        let delta = b3Sub(max, min);
+        let ixx = mass * (delta.y * delta.y + delta.z * delta.z) / 12.0;
+        let iyy = mass * (delta.x * delta.x + delta.z * delta.z) / 12.0;
+        let izz = mass * (delta.x * delta.x + delta.y * delta.y) / 12.0;
+        b3MakeDiagonalMatrix(ixx, iyy, izz)
+    }
+    
+    pub fn b3Steiner(mass: f32, origin: b3Vec3) -> b3Matrix3 {
+        let ixx = mass * (origin.y * origin.y + origin.z * origin.z);
+        let iyy = mass * (origin.x * origin.x + origin.z * origin.z);
+        let izz = mass * (origin.x * origin.x + origin.y * origin.y);
+        let ixy = -mass * origin.x * origin.y;
+        let ixz = -mass * origin.x * origin.z;
+        let iyz = -mass * origin.y * origin.z;
+    
+        b3Matrix3 {
+            cx: b3Vec3 {
+                x: ixx,
+                y: ixy,
+                z: ixz,
+            },
+            cy: b3Vec3 {
+                x: ixy,
+                y: iyy,
+                z: iyz,
+            },
+            cz: b3Vec3 {
+                x: ixz,
+                y: iyz,
+                z: izz,
+            },
+        }
+    }
+    
+    pub fn b3IsValidRay(input: &b3RayCastInput) -> bool {
+        b3IsValidVec3(input.origin)
+            && b3IsValidVec3(input.translation)
+            && b3IsValidFloat(input.maxFraction)
+            && 0.0 <= input.maxFraction
+            && input.maxFraction < B3_HUGE
+    }
+    
+    // --- Core Runtime State & Allocation ---
+    
+    static B3_LENGTH_UNITS_PER_METER: std::sync::atomic::AtomicU32 =
+        std::sync::atomic::AtomicU32::new(1.0f32.to_bits());
+    static B3_BYTE_COUNT: AtomicI64 = AtomicI64::new(0);
+    
+    pub type b3AllocFcn = unsafe fn(usize, usize) -> *mut u8;
+    pub type b3FreeFcn = unsafe fn(*mut u8, usize);
+    
+    static mut B3_ALLOC_FCN: Option<b3AllocFcn> = None;
+    static mut B3_FREE_FCN: Option<b3FreeFcn> = None;
+    
+    pub fn b3SetLengthUnitsPerMeter(lengthUnits: f32) {
+        assert!(b3IsValidFloat(lengthUnits) && lengthUnits > 0.0);
+        B3_LENGTH_UNITS_PER_METER.store(lengthUnits.to_bits(), Ordering::Relaxed);
+    }
+    
+    pub fn b3GetLengthUnitsPerMeter() -> f32 {
+        f32::from_bits(B3_LENGTH_UNITS_PER_METER.load(Ordering::Relaxed))
+    }
+    
+    pub fn b3SetAllocator(allocFcn: b3AllocFcn, freeFcn: b3FreeFcn) {
+        unsafe {
+            B3_ALLOC_FCN = Some(allocFcn);
+            B3_FREE_FCN = Some(freeFcn);
+        }
+    }
+    
+    pub unsafe fn b3Alloc(size: usize) -> *mut u8 {
+        if size == 0 {
+            return std::ptr::null_mut();
+        }
+    
+        B3_BYTE_COUNT.fetch_add(size as i64, Ordering::SeqCst);
+    
+        let aligned_size = ((size - 1) | (B3_ALIGNMENT - 1)) + 1;
+    
+        if let Some(alloc_fcn) = B3_ALLOC_FCN {
+            let ptr = alloc_fcn(aligned_size, B3_ALIGNMENT);
+            assert!(!ptr.is_null());
+            assert!((ptr as usize & (B3_ALIGNMENT - 1)) == 0);
+            return ptr;
+        }
+    
+        let layout = Layout::from_size_align_unchecked(aligned_size, B3_ALIGNMENT);
+        let ptr = alloc(layout);
+        assert!(!ptr.is_null());
+        assert!((ptr as usize & (B3_ALIGNMENT - 1)) == 0);
+        ptr
+    }
+    
+    pub unsafe fn b3Free(mem: *mut u8, size: usize) {
+        if mem.is_null() {
+            return;
+        }
+    
+        let aligned_size = if size > 0 {
+            ((size - 1) | (B3_ALIGNMENT - 1)) + 1
+        } else {
+            0
+        };
+    
+        if let Some(free_fcn) = B3_FREE_FCN {
+            free_fcn(mem, aligned_size);
+        } else if aligned_size > 0 {
+            let layout = Layout::from_size_align_unchecked(aligned_size, B3_ALIGNMENT);
+            dealloc(mem, layout);
+        }
+    
+        B3_BYTE_COUNT.fetch_add(-(size as i64), Ordering::SeqCst);
+    }
+    
+    pub unsafe fn b3GrowAlloc(oldMem: *mut u8, oldSize: usize, newSize: usize) -> *mut u8 {
+        assert!(newSize > oldSize);
+        let newMem = b3Alloc(newSize);
+        if oldSize > 0 && !oldMem.is_null() {
+            std::ptr::copy_nonoverlapping(oldMem, newMem, oldSize);
+            b3Free(oldMem, oldSize);
+        }
+        newMem
+    }
+    
+    pub unsafe fn b3GrowAllocZeroed(oldMem: *mut u8, oldSize: usize, newSize: usize) -> *mut u8 {
+        let newMem = b3GrowAlloc(oldMem, oldSize, newSize);
+        std::ptr::write_bytes(newMem.add(oldSize), 0, newSize - oldSize);
+        newMem
+    }
+    
+    pub unsafe fn b3AllocZero(size: usize) -> *mut u8 {
+        let mem = b3Alloc(size);
+        if !mem.is_null() {
+            std::ptr::write_bytes(mem, 0, size);
+        }
+        mem
+    }
+    
+    pub fn b3GetByteCount() -> i64 {
+        B3_BYTE_COUNT.load(Ordering::SeqCst)
+    }
+    
+    #[derive(Copy, Clone, Debug, Default)]
+    #[repr(C)]
+    pub struct b3Version {
+        pub major: i32,
+        pub minor: i32,
+        pub revision: i32,
+    }
+    
+    pub fn b3GetVersion() -> b3Version {
+        b3Version {
+            major: 0,
+            minor: 2,
+            revision: 0,
+        }
+    }
+    
+    pub fn b3IsDoublePrecision() -> bool {
+        false
+    }
+    
+    pub fn b3GetMaxManifoldPoints() -> usize {
+        B3_MAX_MANIFOLD_POINTS
+    }
+    
+    pub fn b3Hash64NonZero(bytes: &[u8]) -> u64 {
+        if bytes.is_empty() {
+            return 1;
+        }
+        let mut h: u64 = 0x8840a1f790f637cb;
+        for &b in bytes {
+            h ^= b as u64;
+            h = h.wrapping_mul(0x100000001b3);
+        }
+        if h == 0 {
+            1
+        } else {
+            h
+        }
+    }
+    
+    // --- Arena Allocator ---
+    
+    #[derive(Copy, Clone, Debug)]
+    #[repr(C)]
+    pub struct b3StackEntry {
+        pub data: *mut u8,
+        pub size: usize,
+        pub name: *const str,
+        pub usedMalloc: bool,
+    }
+    
+    pub struct b3Stack {
+        pub memory: *mut u8,
+        pub capacity: usize,
+        pub index: usize,
+        pub allocation: usize,
+        pub maxAllocation: usize,
+        pub entryCount: usize,
+        pub entries: [Option<b3StackEntry>; B3_MAX_STACK_ENTRIES],
+    }
+    
+    pub unsafe fn b3CreateStack(capacity: usize) -> b3Stack {
+        b3Stack {
+            memory: b3Alloc(capacity),
+            capacity,
+            index: 0,
+            allocation: 0,
+            maxAllocation: 0,
+            entryCount: 0,
+            entries: [None; B3_MAX_STACK_ENTRIES],
+        }
+    }
+    
+    pub unsafe fn b3DestroyStack(stack: &mut b3Stack) {
+        b3Free(stack->memory, stack->capacity);
+        stack.memory = std::ptr::null_mut();
+        stack.capacity = 0;
+    }
+    
+    pub unsafe fn b3StackAlloc(stack: &mut b3Stack, size: usize, name: &'static str) -> *mut u8 {
+        if stack.entryCount == B3_MAX_STACK_ENTRIES {
+            panic!("Stack overflow: reached B3_MAX_STACK_ENTRIES");
+        }
+    
+        let aligned_size = ((size - 1) | (B3_ALIGNMENT - 1)) + 1;
+        let mut entry = b3StackEntry {
+            data: std::ptr::null_mut(),
+            size: aligned_size,
+            name: name as *const str,
+            usedMalloc: false,
+        };
+    
+        if stack.index + aligned_size > stack.capacity {
+            entry.data = b3Alloc(aligned_size);
+            entry.usedMalloc = true;
+        } else {
+            entry.data = stack.memory.add(stack.index);
+            entry.usedMalloc = false;
+            stack.index += aligned_size;
+        }
+    
+        assert!((entry.data as usize & (B3_ALIGNMENT - 1)) == 0);
+    
+        stack.allocation += aligned_size;
+        if stack.allocation > stack.maxAllocation {
+            stack.maxAllocation = stack.allocation;
+        }
+    
+        stack.entries[stack.entryCount] = Some(entry);
+        stack.entryCount += 1;
+        entry.data
+    }
+    
+    pub unsafe fn b3StackFree(stack: &mut b3Stack, mem: *mut u8) {
+        assert!(stack.entryCount > 0);
+        let entry = stack.entries[stack.entryCount - 1].take().unwrap();
+        assert_eq!(mem, entry.data);
+    
+        if entry.usedMalloc {
+            b3Free(mem, entry.size);
+        } else {
+            stack.index -= entry.size;
+        }
+        stack.allocation -= entry.size;
+        stack.entryCount -= 1;
+    }
+    
+    pub unsafe fn b3GrowStack(stack: &mut b3Stack) {
+        assert_eq!(stack.allocation, 0);
+    
+        if stack.maxAllocation > stack.capacity {
+            b3Free(stack.memory, stack.capacity);
+            stack.capacity = stack.maxAllocation + stack.maxAllocation / 2;
+            stack.memory = b3Alloc(stack.capacity);
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug)]
+    pub struct b3OverflowBlock {
+        pub data: *mut u8,
+        pub size: usize,
+    }
+    
+    #[derive(Default)]
+    pub struct b3ArenaSharedState {
+        pub overflows: Vec<b3OverflowBlock>,
+        pub overflowBytes: usize,
+        pub maxIndex: usize,
+        pub peakDemand: usize,
+    }
+    
+    pub struct b3Arena {
+        pub memory: *mut u8,
+        pub capacity: usize,
+        pub index: usize,
+        pub shared: Option<Box<b3ArenaSharedState>>,
+    }
+    
+    pub unsafe fn b3CreateArena(capacity: usize) -> b3Arena {
+        let c = if capacity > 8 { capacity } else { 8 };
+        b3Arena {
+            memory: b3Alloc(c),
+            capacity: c,
+            index: 0,
+            shared: Some(Box::new(b3ArenaSharedState::default())),
+        }
+    }
+    
+    pub unsafe fn b3DestroyArena(arena: &mut b3Arena) {
+        if let Some(mut shared) = arena.shared.take() {
+            for block in &shared.overflows {
+                b3Free(block.data, block.size);
+            }
+            shared.overflows.clear();
+        }
+        b3Free(arena.memory, arena.capacity);
+        arena.memory = std::ptr::null_mut();
+        arena.capacity = 0;
+    }
+    
+    pub unsafe fn b3ArenaOverflowAlloc(arena: &mut b3Arena, size: usize) -> *mut u8 {
+        let shared = arena.shared.as_mut().unwrap();
+        let data = b3Alloc(size);
+        shared.overflows.push(b3OverflowBlock { data, size });
+        shared.overflowBytes += size;
+        data
+    }
+    
+    pub unsafe fn b3ArenaSync(arena: &mut b3Arena) {
+        let shared = arena.shared.as_mut().unwrap();
+        for block in &shared.overflows {
+            b3Free(block.data, block.size);
+        }
+        shared.overflows.clear();
+    
+        let demand = shared.maxIndex + shared.overflowBytes;
+        if demand > shared.peakDemand {
+            shared.peakDemand = demand;
+        }
+        if demand > arena.capacity {
+            b3Free(arena.memory, arena.capacity);
+            let new_capacity = demand + demand / 2;
+            arena.memory = b3Alloc(new_capacity);
+            arena.capacity = new_capacity;
+        }
+    
+        arena.index = 0;
+        shared.maxIndex = 0;
+        shared.overflowBytes = 0;
+    }
+    
+    // --- Types ---
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3TaskType {
+        b3_taskPairs,
+        b3_taskCollide,
+        b3_taskTreeRebuild,
+        b3_taskIslandSplit,
+        b3_taskSolver,
+        b3_taskFinalize,
+        b3_taskContinuous,
+        b3_taskSensors,
+    }
+    
+    pub fn b3GetTaskTypeName(task_type: b3TaskType) -> &'static str {
+        match task_type {
+            b3TaskType::b3_taskPairs => "pairs",
+            b3TaskType::b3_taskCollide => "collide",
+            b3TaskType::b3_taskTreeRebuild => "tree",
+            b3TaskType::b3_taskIslandSplit => "split",
+            b3TaskType::b3_taskSolver => "solve",
+            b3TaskType::b3_taskFinalize => "finalize",
+            b3TaskType::b3_taskContinuous => "continuous",
+            b3TaskType::b3_taskSensors => "sensors",
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3WorldDef {
+        pub gravity: b3Vec3,
+        pub hitEventThreshold: f32,
+        pub restitutionThreshold: f32,
+        pub restitutionIterations: i32,
+        pub enableRestitutionPropagation: bool,
+        pub contactSpeed: f32,
+        pub contactHertz: f32,
+        pub contactDampingRatio: f32,
+        pub maximumLinearSpeed: f32,
+        pub isotropicInertiaTolerance: f32,
+        pub enableSleep: bool,
+        pub enableContinuous: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultWorldDef() -> b3WorldDef {
+        let length_units = b3GetLengthUnitsPerMeter();
+        b3WorldDef {
+            gravity: b3Vec3 {
+                x: 0.0,
+                y: -10.0,
+                z: 0.0,
+            },
+            hitEventThreshold: 1.0 * length_units,
+            restitutionThreshold: 1.0 * length_units,
+            restitutionIterations: 2,
+            enableRestitutionPropagation: false,
+            contactSpeed: 3.0 * length_units,
+            contactHertz: 30.0,
+            contactDampingRatio: 10.0,
+            maximumLinearSpeed: 400.0 * length_units,
+            isotropicInertiaTolerance: 0.2,
+            enableSleep: true,
+            enableContinuous: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3BodyType {
+        b3_staticBody,
+        b3_kinematicBody,
+        b3_dynamicBody,
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3BodyDef {
+        pub body_type: b3BodyType,
+        pub position: b3Pos,
+        pub rotation: b3Quat,
+        pub sleepThreshold: f32,
+        pub safetyFactor: f32,
+        pub gravityScale: f32,
+        pub enableSleep: bool,
+        pub isAwake: bool,
+        pub isEnabled: bool,
+        pub enableContactRecycling: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultBodyDef() -> b3BodyDef {
+        b3BodyDef {
+            body_type: b3BodyType::b3_staticBody,
+            position: b3Pos::default(),
+            rotation: b3Quat_identity,
+            sleepThreshold: 0.05 * b3GetLengthUnitsPerMeter(),
+            safetyFactor: 0.5,
+            gravityScale: 1.0,
+            enableSleep: true,
+            isAwake: true,
+            isEnabled: true,
+            enableContactRecycling: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub struct b3Filter {
+        pub categoryBits: u64,
+        pub maskBits: u64,
+        pub groupIndex: i32,
+    }
+    
+    pub fn b3DefaultFilter() -> b3Filter {
+        b3Filter {
+            categoryBits: B3_DEFAULT_CATEGORY_BITS,
+            maskBits: B3_DEFAULT_MASK_BITS,
+            groupIndex: 0,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3QueryFilter {
+        pub categoryBits: u64,
+        pub maskBits: u64,
+        pub groupIndex: i32,
+        pub context: *mut c_void,
+    }
+    
+    pub fn b3DefaultQueryFilter() -> b3QueryFilter {
+        b3QueryFilter {
+            categoryBits: B3_DEFAULT_CATEGORY_BITS,
+            maskBits: B3_DEFAULT_MASK_BITS,
+            groupIndex: 0,
+            context: std::ptr::null_mut(),
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3SurfaceMaterial {
+        pub friction: f32,
+        pub restitution: f32,
+        pub rollingResistance: f32,
+        pub tangentSpeed: f32,
+        pub materialIndex: i32,
+    }
+    
+    pub fn b3DefaultSurfaceMaterial() -> b3SurfaceMaterial {
+        b3SurfaceMaterial {
+            friction: 0.6,
+            restitution: 0.0,
+            rollingResistance: 0.0,
+            tangentSpeed: 0.0,
+            materialIndex: 0,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3ShapeDef {
+        pub baseMaterial: b3SurfaceMaterial,
+        pub density: f32,
+        pub explosionScale: f32,
+        pub filter: b3Filter,
+        pub updateBodyMass: bool,
+        pub invokeContactCreation: bool,
+        pub enableSpeculativeContact: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultShapeDef() -> b3ShapeDef {
+        let length_units = b3GetLengthUnitsPerMeter();
+        b3ShapeDef {
+            baseMaterial: b3DefaultSurfaceMaterial(),
+            density: 1000.0 / (length_units * length_units * length_units),
+            explosionScale: 1.0,
+            filter: b3DefaultFilter(),
+            updateBodyMass: true,
+            invokeContactCreation: true,
+            enableSpeculativeContact: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    pub type b3DrawShapeFcn = fn(*mut c_void, b3WorldTransform, b3HexColor, *mut c_void);
+    pub type b3DrawSegmentFcn = fn(b3Pos, b3Pos, b3HexColor, *mut c_void);
+    pub type b3DrawTransformFcn = fn(b3WorldTransform, *mut c_void);
+    pub type b3DrawPointFcn = fn(b3Pos, f32, b3HexColor, *mut c_void);
+    pub type b3DrawSphereFcn = fn(b3Pos, f32, b3HexColor, f32, *mut c_void);
+    pub type b3DrawCapsuleFcn = fn(b3Pos, b3Pos, f32, b3HexColor, f32, *mut c_void);
+    pub type b3DrawBoundsFcn = fn(b3AABB, b3HexColor, *mut c_void);
+    pub type b3DrawBoxFcn = fn(b3Vec3, b3WorldTransform, b3HexColor, *mut c_void);
+    pub type b3DrawStringFcn = fn(b3Pos, &str, b3HexColor, *mut c_void);
+    
+    pub struct b3DebugDraw {
+        pub DrawShapeFcn: b3DrawShapeFcn,
+        pub DrawSegmentFcn: b3DrawSegmentFcn,
+        pub DrawTransformFcn: b3DrawTransformFcn,
+        pub DrawPointFcn: b3DrawPointFcn,
+        pub DrawSphereFcn: b3DrawSphereFcn,
+        pub DrawCapsuleFcn: b3DrawCapsuleFcn,
+        pub DrawBoundsFcn: b3DrawBoundsFcn,
+        pub DrawBoxFcn: b3DrawBoxFcn,
+        pub DrawStringFcn: b3DrawStringFcn,
+        pub drawingBounds: b3AABB,
+        pub jointScale: f32,
+        pub forceScale: f32,
+        pub context: *mut c_void,
+    }
+    
+    fn b3EmptyDrawShape(_: *mut c_void, _: b3WorldTransform, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawSegment(_: b3Pos, _: b3Pos, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawTransform(_: b3WorldTransform, _: *mut c_void) {}
+    fn b3EmptyDrawPoint(_: b3Pos, _: f32, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawSphere(_: b3Pos, _: f32, _: b3HexColor, _: f32, _: *mut c_void) {}
+    fn b3EmptyDrawCapsule(_: b3Pos, _: b3Pos, _: f32, _: b3HexColor, _: f32, _: *mut c_void) {}
+    fn b3EmptyDrawBounds(_: b3AABB, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawBox(_: b3Vec3, _: b3WorldTransform, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawString(_: b3Pos, _: &str, _: b3HexColor, _: *mut c_void) {}
+    
+    pub fn b3DefaultDebugDraw() -> b3DebugDraw {
+        let h = 100.0 * b3GetLengthUnitsPerMeter();
+        b3DebugDraw {
+            DrawShapeFcn: b3EmptyDrawShape,
+            DrawSegmentFcn: b3EmptyDrawSegment,
+            DrawTransformFcn: b3EmptyDrawTransform,
+            DrawPointFcn: b3EmptyDrawPoint,
+            DrawSphereFcn: b3EmptyDrawSphere,
+            DrawCapsuleFcn: b3EmptyDrawCapsule,
+            DrawBoundsFcn: b3EmptyDrawBounds,
+            DrawBoxFcn: b3EmptyDrawBox,
+            DrawStringFcn: b3EmptyDrawString,
+            drawingBounds: b3AABB {
+                lowerBound: b3Vec3 {
+                    x: -h,
+                    y: -h,
+                    z: -h,
+                },
+                upperBound: b3Vec3 { x: h, y: h, z: h },
+            },
+            jointScale: 1.0,
+            forceScale: 0.001,
+            context: std::ptr::null_mut(),
+        }
+    }
+    
+    // --- Main Program ---
+    
+    fn main() {
+        unsafe {
+            let list_of_ten_integers = b3Alloc(std::mem::size_of::<i32>() * 10) as *mut i32;
+            println!("(list of 10) pointer at: {:p}", list_of_ten_integers);
+    
+            let list_of_5_integers = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+            let list_of_5_integers_prime = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+    
+            println!("(list of 5) pointer at: {:p}", list_of_5_integers);
+            println!("(list of 5') pointer at: {:p}", list_of_5_integers_prime);
+    
+            println!(
+                "Delta (5 - 10): {} bytes",
+                (list_of_5_integers as *const u8).offset_from(list_of_ten_integers as *const u8)
+            );
+            println!(
+                "Delta (5' - 5): {} bytes",
+                (list_of_5_integers_prime as *const u8).offset_from(list_of_5_integers as *const u8)
+            );
+    
+            b3Free(list_of_ten_integers as *mut u8, std::mem::size_of::<i32>() * 10);
+    
+            let list_of_5_integers_first = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+            println!("(list of new 5) pointer at: {:p}", list_of_5_integers_first);
+    
+            println!(
+                "Delta (new 5 - old 5): {} bytes",
+                (list_of_5_integers_first as *const u8).offset_from(list_of_5_integers as *const u8)
+            );
+            println!(
+                "Delta (new 5 - old 5'): {} bytes",
+                (list_of_5_integers_first as *const u8).offset_from(list_of_5_integers_prime as *const u8)
+            );
+    
+            b3Free(list_of_5_integers as *mut u8, std::mem::size_of::<i32>() * 5);
+            b3Free(list_of_5_integers_prime as *mut u8, std::mem::size_of::<i32>() * 5);
+            b3Free(list_of_5_integers_first as *mut u8, std::mem::size_of::<i32>() * 5);
+        }
+    }
+
+Fix attempt #1 with errors:
+error: failed to open `/opt/rust/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/cfg-if-1.0.5.crate`
+
+
+Waiting... $OPENAI_BASE_URL = http://litellm-proxy:4000/v1
+$OPENAI_API_KEY = ************
+model='gemini-3.8-flash'
+
+RESPONSE:
+    #![allow(non_snake_case)]
+    #![allow(non_camel_case_types)]
+    #![allow(dead_code)]
+    
+    use std::alloc::{alloc, dealloc, Layout};
+    use std::ffi::c_void;
+    use std::sync::atomic::{AtomicI64, Ordering};
+    
+    pub const B3_ALIGNMENT: usize = 32;
+    pub const B3_SECRET_COOKIE: u32 = 0x11223344;
+    pub const B3_MAX_MANIFOLD_POINTS: usize = 4;
+    pub const B3_DEFAULT_CATEGORY_BITS: u64 = 1;
+    pub const B3_DEFAULT_MASK_BITS: u64 = !0;
+    pub const B3_PI: f32 = std::f32::consts::PI;
+    pub const B3_HUGE: f32 = 1.0e10;
+    pub const B3_MAX_STACK_ENTRIES: usize = 32;
+    
+    // --- Core Math Types ---
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Vec3 {
+        pub x: f32,
+        pub y: f32,
+        pub z: f32,
+    }
+    
+    pub type b3Pos = b3Vec3;
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Quat {
+        pub v: b3Vec3,
+        pub s: f32,
+    }
+    
+    pub const b3Quat_identity: b3Quat = b3Quat {
+        v: b3Vec3 {
+            x: 0.0,
+            y: 0.0,
+            z: 0.0,
+        },
+        s: 1.0,
+    };
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Transform {
+        pub p: b3Vec3,
+        pub q: b3Quat,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3WorldTransform {
+        pub p: b3Pos,
+        pub q: b3Quat,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Matrix3 {
+        pub cx: b3Vec3,
+        pub cy: b3Vec3,
+        pub cz: b3Vec3,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3AABB {
+        pub lowerBound: b3Vec3,
+        pub upperBound: b3Vec3,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3Plane {
+        pub normal: b3Vec3,
+        pub offset: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3CosSin {
+        pub cosine: f32,
+        pub sine: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3SegmentDistanceResult {
+        pub point1: b3Vec3,
+        pub fraction1: f32,
+        pub point2: b3Vec3,
+        pub fraction2: f32,
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3Feature {
+        b3_featureVertex1,
+        b3_featureVertex2,
+        b3_featureVertex3,
+        b3_featureEdge1,
+        b3_featureEdge2,
+        b3_featureEdge3,
+        b3_featureTriangleFace,
+    }
+    
+    pub use b3Feature::*;
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3TrianglePoint {
+        pub point: b3Vec3,
+        pub feature: b3Feature,
+    }
+    
+    #[derive(Copy, Clone, Debug, Default, PartialEq)]
+    #[repr(C)]
+    pub struct b3RayCastInput {
+        pub origin: b3Vec3,
+        pub translation: b3Vec3,
+        pub maxFraction: f32,
+    }
+    
+    pub type b3HexColor = u32;
+    
+    // --- Math Helpers ---
+    
+    #[inline]
+    pub fn b3Dot(a: b3Vec3, b: b3Vec3) -> f32 {
+        a.x * b.x + a.y * b.y + a.z * b.z
+    }
+    
+    #[inline]
+    pub fn b3Cross(a: b3Vec3, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.y * b.z - a.z * b.y,
+            y: a.z * b.x - a.x * b.z,
+            z: a.x * b.y - a.y * b.x,
+        }
+    }
+    
+    #[inline]
+    pub fn b3Sub(a: b3Vec3, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.x - b.x,
+            y: a.y - b.y,
+            z: a.z - b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3MulAdd(a: b3Vec3, s: f32, b: b3Vec3) -> b3Vec3 {
+        b3Vec3 {
+            x: a.x + s * b.x,
+            y: a.y + s * b.y,
+            z: a.z + s * b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3Lerp(a: b3Vec3, b: b3Vec3, t: f32) -> b3Vec3 {
+        b3Vec3 {
+            x: (1.0 - t) * a.x + t * b.x,
+            y: (1.0 - t) * a.y + t * b.y,
+            z: (1.0 - t) * a.z + t * b.z,
+        }
+    }
+    
+    #[inline]
+    pub fn b3LengthSquared(v: b3Vec3) -> f32 {
+        b3Dot(v, v)
+    }
+    
+    #[inline]
+    pub fn b3AbsFloat(f: f32) -> f32 {
+        f.abs()
+    }
+    
+    #[inline]
+    pub fn b3ClampFloat(a: f32, low: f32, high: f32) -> f32 {
+        a.clamp(low, high)
+    }
+    
+    #[inline]
+    pub fn b3IsNormalized(v: b3Vec3) -> bool {
+        let diff = b3LengthSquared(v) - 1.0;
+        -0.001 <= diff && diff <= 0.001
+    }
+    
+    #[inline]
+    pub fn b3IsNormalizedQuat(q: b3Quat) -> bool {
+        let diff = b3Dot(q.v, q.v) + q.s * q.s - 1.0;
+        -0.001 <= diff && diff <= 0.001
+    }
+    
+    #[inline]
+    pub fn b3NormalizeQuat(q: b3Quat) -> b3Quat {
+        let mag = (b3Dot(q.v, q.v) + q.s * q.s).sqrt();
+        let inv = if mag > 0.0 { 1.0 / mag } else { 0.0 };
+        b3Quat {
+            v: b3Vec3 {
+                x: q.v.x * inv,
+                y: q.v.y * inv,
+                z: q.v.z * inv,
+            },
+            s: q.s * inv,
+        }
+    }
+    
+    #[inline]
+    pub fn b3MakeDiagonalMatrix(x: f32, y: f32, z: f32) -> b3Matrix3 {
+        b3Matrix3 {
+            cx: b3Vec3 { x, y: 0.0, z: 0.0 },
+            cy: b3Vec3 { x: 0.0, y, z: 0.0 },
+            cz: b3Vec3 { x: 0.0, y: 0.0, z },
+        }
+    }
+    
+    #[inline]
+    pub fn b3UnwindAngle(angle: f32) -> f32 {
+        let mut x = angle % (2.0 * B3_PI);
+        if x < -B3_PI {
+            x += 2.0 * B3_PI;
+        } else if x > B3_PI {
+            x -= 2.0 * B3_PI;
+        }
+        x
+    }
+    
+    // --- Math Functions ---
+    
+    pub fn b3IsValidFloat(a: f32) -> bool {
+        !a.is_nan() && !a.is_infinite()
+    }
+    
+    pub fn b3IsValidVec3(a: b3Vec3) -> bool {
+        b3IsValidFloat(a.x) && b3IsValidFloat(a.y) && b3IsValidFloat(a.z)
+    }
+    
+    pub fn b3IsValidQuat(a: b3Quat) -> bool {
+        if !b3IsValidVec3(a.v) || !b3IsValidFloat(a.s) {
+            return false;
+        }
+        b3IsNormalizedQuat(a)
+    }
+    
+    pub fn b3IsValidTransform(a: b3Transform) -> bool {
+        b3IsValidVec3(a.p) && b3IsValidQuat(a.q)
+    }
+    
+    pub fn b3IsValidMatrix3(a: b3Matrix3) -> bool {
+        b3IsValidVec3(a.cx) && b3IsValidVec3(a.cy) && b3IsValidVec3(a.cz)
+    }
+    
+    pub fn b3IsValidAABB(a: b3AABB) -> bool {
+        if !b3IsValidVec3(a.lowerBound) || !b3IsValidVec3(a.upperBound) {
+            return false;
+        }
+        !(a.lowerBound.x > a.upperBound.x
+            || a.lowerBound.y > a.upperBound.y
+            || a.lowerBound.z > a.upperBound.z)
+    }
+    
+    pub fn b3IsBoundedAABB(a: b3AABB) -> bool {
+        if a.lowerBound.x < -B3_HUGE || a.lowerBound.y < -B3_HUGE || a.lowerBound.z < -B3_HUGE {
+            return false;
+        }
+        if a.upperBound.x > B3_HUGE || a.upperBound.y > B3_HUGE || a.upperBound.z > B3_HUGE {
+            return false;
+        }
+        true
+    }
+    
+    pub fn b3IsSaneAABB(a: b3AABB) -> bool {
+        if !b3IsValidAABB(a) {
+            return false;
+        }
+        b3IsBoundedAABB(a)
+    }
+    
+    pub fn b3IsValidPlane(a: b3Plane) -> bool {
+        if !b3IsValidVec3(a.normal) || !b3IsNormalized(a.normal) {
+            return false;
+        }
+        b3IsValidFloat(a.offset)
+    }
+    
+    pub fn b3IsValidPosition(p: b3Pos) -> bool {
+        b3IsValidFloat(p.x) && b3IsValidFloat(p.y) && b3IsValidFloat(p.z)
+    }
+    
+    pub fn b3IsValidWorldTransform(t: b3WorldTransform) -> bool {
+        b3IsValidPosition(t.p) && b3IsValidQuat(t.q)
+    }
+    
+    pub fn b3ComputeCosSin(radians: f32) -> b3CosSin {
+        let x = b3UnwindAngle(radians);
+        let pi2 = B3_PI * B3_PI;
+    
+        let c = if x < -0.5 * B3_PI {
+            let y = x + B3_PI;
+            let y2 = y * y;
+            -(pi2 - 4.0 * y2) / (pi2 + y2)
+        } else if x > 0.5 * B3_PI {
+            let y = x - B3_PI;
+            let y2 = y * y;
+            -(pi2 - 4.0 * y2) / (pi2 + y2)
+        } else {
+            let y2 = x * x;
+            (pi2 - 4.0 * y2) / (pi2 + y2)
+        };
+    
+        let s = if x < 0.0 {
+            let y = x + B3_PI;
+            -16.0 * y * (B3_PI - y) / (5.0 * pi2 - 4.0 * y * (B3_PI - y))
+        } else {
+            16.0 * x * (B3_PI - x) / (5.0 * pi2 - 4.0 * x * (B3_PI - x))
+        };
+    
+        let mag = (s * s + c * c).sqrt();
+        let inv_mag = if mag > 0.0 { 1.0 / mag } else { 0.0 };
+        b3CosSin {
+            cosine: c * inv_mag,
+            sine: s * inv_mag,
+        }
+    }
+    
+    pub fn b3MakeQuatFromMatrix(m: &b3Matrix3) -> b3Quat {
+        let c1 = m.cx;
+        let c2 = m.cy;
+        let c3 = m.cz;
+    
+        let mut q = b3Quat::default();
+        let trace = m.cx.x + m.cy.y + m.cz.z;
+    
+        if trace >= 0.0 {
+            q.v.x = c2.z - c3.y;
+            q.v.y = c3.x - c1.z;
+            q.v.z = c1.y - c2.x;
+            q.s = trace + 1.0;
+        } else if c1.x > c2.y && c1.x > c3.z {
+            q.v.x = c1.x - c2.y - c3.z + 1.0;
+            q.v.y = c2.x + c1.y;
+            q.v.z = c3.x + c1.z;
+            q.s = c2.z - c3.y;
+        } else if c2.y > c3.z {
+            q.v.x = c1.y + c2.x;
+            q.v.y = c2.y - c3.z - c1.x + 1.0;
+            q.v.z = c3.y + c2.z;
+            q.s = c3.x - c1.z;
+        } else {
+            q.v.x = c1.z + c3.x;
+            q.v.y = c2.z + c3.y;
+            q.v.z = c3.z - c1.x - c2.y + 1.0;
+            q.s = c1.y - c2.x;
+        }
+    
+        b3NormalizeQuat(q)
+    }
+    
+    pub fn b3ComputeQuatBetweenUnitVectors(v1: b3Vec3, v2: b3Vec3) -> b3Quat {
+        debug_assert!(b3IsNormalized(v1));
+        debug_assert!(b3IsNormalized(v2));
+    
+        let mut out = b3Quat::default();
+        let m = b3Lerp(v1, v2, 0.5);
+        let tolerance = 100.0 * f32::EPSILON;
+    
+        if b3LengthSquared(m) > tolerance * tolerance {
+            out.v = b3Cross(v1, m);
+            out.s = b3Dot(v1, m);
+        } else {
+            if b3AbsFloat(v1.x) > 0.5 {
+                out.v.x = v1.y;
+                out.v.y = -v1.x;
+                out.v.z = 0.0;
+            } else {
+                out.v.x = 0.0;
+                out.v.y = v1.z;
+                out.v.z = -v1.y;
+            }
+            out.s = 0.0;
+        }
+    
+        b3NormalizeQuat(out)
+    }
+    
+    pub fn b3LineDistance(p1: b3Vec3, d1: b3Vec3, p2: b3Vec3, d2: b3Vec3) -> b3SegmentDistanceResult {
+        let mut result = b3SegmentDistanceResult::default();
+    
+        let a11 = b3Dot(d1, d1);
+        let a12 = -b3Dot(d1, d2);
+        let a21 = b3Dot(d2, d1);
+        let a22 = -b3Dot(d2, d2);
+    
+        let w = b3Sub(p1, p2);
+        let b1 = -b3Dot(d1, w);
+        let b2 = -b3Dot(d2, w);
+    
+        let det = a11 * a22 - a12 * a21;
+        if det * det < 1000.0 * f32::MIN_POSITIVE {
+            let s1 = b3Dot(b3Sub(p2, p1), d1) / b3Dot(d1, d1);
+            let s2 = 0.0;
+    
+            result.point1 = b3MulAdd(p1, s1, d1);
+            result.fraction1 = s1;
+            result.point2 = b3MulAdd(p2, s2, d2);
+            result.fraction2 = s2;
+            return result;
+        }
+    
+        let s1 = (a22 * b1 - a12 * b2) / det;
+        let s2 = (a11 * b2 - a21 * b1) / det;
+    
+        result.point1 = b3MulAdd(p1, s1, d1);
+        result.fraction1 = s1;
+        result.point2 = b3MulAdd(p2, s2, d2);
+        result.fraction2 = s2;
+        result
+    }
+    
+    pub fn b3SegmentDistance(p1: b3Vec3, q1: b3Vec3, p2: b3Vec3, q2: b3Vec3) -> b3SegmentDistanceResult {
+        let mut result = b3SegmentDistanceResult::default();
+    
+        let d1 = b3Sub(q1, p1);
+        let d2 = b3Sub(q2, p2);
+        let r = b3Sub(p1, p2);
+    
+        let a = b3Dot(d1, d1);
+        let b = b3Dot(d1, d2);
+        let c = b3Dot(d1, r);
+        let e = b3Dot(d2, d2);
+        let f = b3Dot(d2, r);
+    
+        let eps = 100.0 * f32::EPSILON;
+    
+        if a < eps && e < eps {
+            result.point1 = p1;
+            result.fraction1 = 0.0;
+            result.point2 = p2;
+            result.fraction2 = 0.0;
+            return result;
+        }
+    
+        if a < eps {
+            let s2 = b3ClampFloat(f / e, 0.0, 1.0);
+            result.point1 = p1;
+            result.fraction1 = 0.0;
+            result.point2 = b3MulAdd(p2, s2, d2);
+            result.fraction2 = s2;
+            return result;
+        }
+    
+        if e < eps {
+            let s1 = b3ClampFloat(-c / a, 0.0, 1.0);
+            result.point1 = b3MulAdd(p1, s1, d1);
+            result.fraction1 = s1;
+            result.point2 = p2;
+            result.fraction2 = 0.0;
+            return result;
+        }
+    
+        let denom = a * e - b * b;
+        let mut s1 = if denom > 1000.0 * f32::MIN_POSITIVE {
+            b3ClampFloat((b * f - c * e) / denom, 0.0, 1.0)
+        } else {
+            0.0
+        };
+        let mut s2 = (b * s1 + f) / e;
+    
+        if s2 < 0.0 {
+            s1 = b3ClampFloat(-c / a, 0.0, 1.0);
+            s2 = 0.0;
+        } else if s2 > 1.0 {
+            s1 = b3ClampFloat((b - c) / a, 0.0, 1.0);
+            s2 = 1.0;
+        }
+    
+        result.point1 = b3MulAdd(p1, s1, d1);
+        result.fraction1 = s1;
+        result.point2 = b3MulAdd(p2, s2, d2);
+        result.fraction2 = s2;
+        result
+    }
+    
+    pub fn b3PointToSegmentDistance(a: b3Vec3, b: b3Vec3, q: b3Vec3) -> b3Vec3 {
+        let ab = b3Sub(b, a);
+        let aq = b3Sub(q, a);
+        let alpha = b3Dot(ab, aq);
+    
+        if alpha <= 0.0 {
+            a
+        } else {
+            let denominator = b3Dot(ab, ab);
+            if alpha > denominator {
+                b
+            } else {
+                b3MulAdd(a, alpha / denominator, ab)
+            }
+        }
+    }
+    
+    pub fn b3ClosestPointOnTriangle(a: b3Vec3, b: b3Vec3, c: b3Vec3, q: b3Vec3) -> b3TrianglePoint {
+        let ab = b3Sub(b, a);
+        let ac = b3Sub(c, a);
+        let aq = b3Sub(q, a);
+    
+        let d1 = b3Dot(ab, aq);
+        let d2 = b3Dot(ac, aq);
+        if d1 <= 0.0 && d2 <= 0.0 {
+            return b3TrianglePoint {
+                point: a,
+                feature: b3_featureVertex1,
+            };
+        }
+    
+        let bq = b3Sub(q, b);
+        let d3 = b3Dot(ab, bq);
+        let d4 = b3Dot(ac, bq);
+        if d3 > 0.0 && d4 <= d3 {
+            return b3TrianglePoint {
+                point: b,
+                feature: b3_featureVertex2,
+            };
+        }
+    
+        let vc = d1 * d4 - d3 * d2;
+        if vc <= 0.0 && d1 >= 0.0 && d3 <= 0.0 {
+            let t = d1 / (d1 - d3);
+            return b3TrianglePoint {
+                point: b3MulAdd(a, t, ab),
+                feature: b3_featureEdge1,
+            };
+        }
+    
+        let cq = b3Sub(q, c);
+        let d5 = b3Dot(ab, cq);
+        let d6 = b3Dot(ac, cq);
+        if d6 >= 0.0 && d5 <= d6 {
+            return b3TrianglePoint {
+                point: c,
+                feature: b3_featureVertex3,
+            };
+        }
+    
+        let vb = d5 * d2 - d1 * d6;
+        if vb <= 0.0 && d2 >= 0.0 && d6 <= 0.0 {
+            let t = d2 / (d2 - d6);
+            return b3TrianglePoint {
+                point: b3MulAdd(a, t, ac),
+                feature: b3_featureEdge3,
+            };
+        }
+    
+        let va = d3 * d6 - d5 * d4;
+        if va <= 0.0 && d4 >= d3 && d5 >= d6 {
+            let bc = b3Sub(c, b);
+            let t = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+            return b3TrianglePoint {
+                point: b3MulAdd(b, t, bc),
+                feature: b3_featureEdge2,
+            };
+        }
+    
+        let t1 = vb / (va + vb + vc);
+        let t2 = vc / (va + vb + vc);
+        let p = b3MulAdd(a, t1, ab);
+        let p = b3MulAdd(p, t2, ac);
+        b3TrianglePoint {
+            point: p,
+            feature: b3_featureTriangleFace,
+        }
+    }
+    
+    pub fn b3SphereInertia(mass: f32, radius: f32) -> b3Matrix3 {
+        let i = 0.4 * mass * radius * radius;
+        b3MakeDiagonalMatrix(i, i, i)
+    }
+    
+    pub fn b3CylinderInertia(mass: f32, radius: f32, height: f32) -> b3Matrix3 {
+        let ixx = mass * (3.0 * radius * radius + height * height) / 12.0;
+        let iyy = 0.5 * mass * radius * radius;
+        b3MakeDiagonalMatrix(ixx, iyy, ixx)
+    }
+    
+    pub fn b3BoxInertia(mass: f32, min: b3Vec3, max: b3Vec3) -> b3Matrix3 {
+        let delta = b3Sub(max, min);
+        let ixx = mass * (delta.y * delta.y + delta.z * delta.z) / 12.0;
+        let iyy = mass * (delta.x * delta.x + delta.z * delta.z) / 12.0;
+        let izz = mass * (delta.x * delta.x + delta.y * delta.y) / 12.0;
+        b3MakeDiagonalMatrix(ixx, iyy, izz)
+    }
+    
+    pub fn b3Steiner(mass: f32, origin: b3Vec3) -> b3Matrix3 {
+        let ixx = mass * (origin.y * origin.y + origin.z * origin.z);
+        let iyy = mass * (origin.x * origin.x + origin.z * origin.z);
+        let izz = mass * (origin.x * origin.x + origin.y * origin.y);
+        let ixy = -mass * origin.x * origin.y;
+        let ixz = -mass * origin.x * origin.z;
+        let iyz = -mass * origin.y * origin.z;
+    
+        b3Matrix3 {
+            cx: b3Vec3 {
+                x: ixx,
+                y: ixy,
+                z: ixz,
+            },
+            cy: b3Vec3 {
+                x: ixy,
+                y: iyy,
+                z: iyz,
+            },
+            cz: b3Vec3 {
+                x: ixz,
+                y: iyz,
+                z: izz,
+            },
+        }
+    }
+    
+    pub fn b3IsValidRay(input: &b3RayCastInput) -> bool {
+        b3IsValidVec3(input.origin)
+            && b3IsValidVec3(input.translation)
+            && b3IsValidFloat(input.maxFraction)
+            && 0.0 <= input.maxFraction
+            && input.maxFraction < B3_HUGE
+    }
+    
+    // --- Core Runtime State & Allocation ---
+    
+    static B3_LENGTH_UNITS_PER_METER: std::sync::atomic::AtomicU32 =
+        std::sync::atomic::AtomicU32::new(1.0f32.to_bits());
+    static B3_BYTE_COUNT: AtomicI64 = AtomicI64::new(0);
+    
+    pub type b3AllocFcn = unsafe fn(usize, usize) -> *mut u8;
+    pub type b3FreeFcn = unsafe fn(*mut u8, usize);
+    
+    static mut B3_ALLOC_FCN: Option<b3AllocFcn> = None;
+    static mut B3_FREE_FCN: Option<b3FreeFcn> = None;
+    
+    pub fn b3SetLengthUnitsPerMeter(lengthUnits: f32) {
+        assert!(b3IsValidFloat(lengthUnits) && lengthUnits > 0.0);
+        B3_LENGTH_UNITS_PER_METER.store(lengthUnits.to_bits(), Ordering::Relaxed);
+    }
+    
+    pub fn b3GetLengthUnitsPerMeter() -> f32 {
+        f32::from_bits(B3_LENGTH_UNITS_PER_METER.load(Ordering::Relaxed))
+    }
+    
+    pub fn b3SetAllocator(allocFcn: b3AllocFcn, freeFcn: b3FreeFcn) {
+        unsafe {
+            B3_ALLOC_FCN = Some(allocFcn);
+            B3_FREE_FCN = Some(freeFcn);
+        }
+    }
+    
+    pub unsafe fn b3Alloc(size: usize) -> *mut u8 {
+        if size == 0 {
+            return std::ptr::null_mut();
+        }
+    
+        B3_BYTE_COUNT.fetch_add(size as i64, Ordering::SeqCst);
+    
+        let aligned_size = ((size - 1) | (B3_ALIGNMENT - 1)) + 1;
+    
+        if let Some(alloc_fcn) = B3_ALLOC_FCN {
+            let ptr = alloc_fcn(aligned_size, B3_ALIGNMENT);
+            assert!(!ptr.is_null());
+            assert!((ptr as usize & (B3_ALIGNMENT - 1)) == 0);
+            return ptr;
+        }
+    
+        let layout = Layout::from_size_align_unchecked(aligned_size, B3_ALIGNMENT);
+        let ptr = alloc(layout);
+        assert!(!ptr.is_null());
+        assert!((ptr as usize & (B3_ALIGNMENT - 1)) == 0);
+        ptr
+    }
+    
+    pub unsafe fn b3Free(mem: *mut u8, size: usize) {
+        if mem.is_null() {
+            return;
+        }
+    
+        let aligned_size = if size > 0 {
+            ((size - 1) | (B3_ALIGNMENT - 1)) + 1
+        } else {
+            0
+        };
+    
+        if let Some(free_fcn) = B3_FREE_FCN {
+            free_fcn(mem, aligned_size);
+        } else if aligned_size > 0 {
+            let layout = Layout::from_size_align_unchecked(aligned_size, B3_ALIGNMENT);
+            dealloc(mem, layout);
+        }
+    
+        B3_BYTE_COUNT.fetch_add(-(size as i64), Ordering::SeqCst);
+    }
+    
+    pub unsafe fn b3GrowAlloc(oldMem: *mut u8, oldSize: usize, newSize: usize) -> *mut u8 {
+        assert!(newSize > oldSize);
+        let newMem = b3Alloc(newSize);
+        if oldSize > 0 && !oldMem.is_null() {
+            std::ptr::copy_nonoverlapping(oldMem, newMem, oldSize);
+            b3Free(oldMem, oldSize);
+        }
+        newMem
+    }
+    
+    pub unsafe fn b3GrowAllocZeroed(oldMem: *mut u8, oldSize: usize, newSize: usize) -> *mut u8 {
+        let newMem = b3GrowAlloc(oldMem, oldSize, newSize);
+        std::ptr::write_bytes(newMem.add(oldSize), 0, newSize - oldSize);
+        newMem
+    }
+    
+    pub unsafe fn b3AllocZero(size: usize) -> *mut u8 {
+        let mem = b3Alloc(size);
+        if !mem.is_null() {
+            std::ptr::write_bytes(mem, 0, size);
+        }
+        mem
+    }
+    
+    pub fn b3GetByteCount() -> i64 {
+        B3_BYTE_COUNT.load(Ordering::SeqCst)
+    }
+    
+    #[derive(Copy, Clone, Debug, Default)]
+    #[repr(C)]
+    pub struct b3Version {
+        pub major: i32,
+        pub minor: i32,
+        pub revision: i32,
+    }
+    
+    pub fn b3GetVersion() -> b3Version {
+        b3Version {
+            major: 0,
+            minor: 2,
+            revision: 0,
+        }
+    }
+    
+    pub fn b3IsDoublePrecision() -> bool {
+        false
+    }
+    
+    pub fn b3GetMaxManifoldPoints() -> usize {
+        B3_MAX_MANIFOLD_POINTS
+    }
+    
+    pub fn b3Hash64NonZero(bytes: &[u8]) -> u64 {
+        if bytes.is_empty() {
+            return 1;
+        }
+        let mut h: u64 = 0x8840a1f790f637cb;
+        for &b in bytes {
+            h ^= b as u64;
+            h = h.wrapping_mul(0x100000001b3);
+        }
+        if h == 0 {
+            1
+        } else {
+            h
+        }
+    }
+    
+    // --- Arena Allocator ---
+    
+    #[derive(Copy, Clone, Debug)]
+    #[repr(C)]
+    pub struct b3StackEntry {
+        pub data: *mut u8,
+        pub size: usize,
+        pub name: *const str,
+        pub usedMalloc: bool,
+    }
+    
+    pub struct b3Stack {
+        pub memory: *mut u8,
+        pub capacity: usize,
+        pub index: usize,
+        pub allocation: usize,
+        pub maxAllocation: usize,
+        pub entryCount: usize,
+        pub entries: [Option<b3StackEntry>; B3_MAX_STACK_ENTRIES],
+    }
+    
+    pub unsafe fn b3CreateStack(capacity: usize) -> b3Stack {
+        b3Stack {
+            memory: b3Alloc(capacity),
+            capacity,
+            index: 0,
+            allocation: 0,
+            maxAllocation: 0,
+            entryCount: 0,
+            entries: [None; B3_MAX_STACK_ENTRIES],
+        }
+    }
+    
+    pub unsafe fn b3DestroyStack(stack: &mut b3Stack) {
+        b3Free(stack.memory, stack.capacity);
+        stack.memory = std::ptr::null_mut();
+        stack.capacity = 0;
+    }
+    
+    pub unsafe fn b3StackAlloc(stack: &mut b3Stack, size: usize, name: &'static str) -> *mut u8 {
+        if stack.entryCount == B3_MAX_STACK_ENTRIES {
+            panic!("Stack overflow: reached B3_MAX_STACK_ENTRIES");
+        }
+    
+        let aligned_size = ((size - 1) | (B3_ALIGNMENT - 1)) + 1;
+        let mut entry = b3StackEntry {
+            data: std::ptr::null_mut(),
+            size: aligned_size,
+            name: name as *const str,
+            usedMalloc: false,
+        };
+    
+        if stack.index + aligned_size > stack.capacity {
+            entry.data = b3Alloc(aligned_size);
+            entry.usedMalloc = true;
+        } else {
+            entry.data = stack.memory.add(stack.index);
+            entry.usedMalloc = false;
+            stack.index += aligned_size;
+        }
+    
+        assert!((entry.data as usize & (B3_ALIGNMENT - 1)) == 0);
+    
+        stack.allocation += aligned_size;
+        if stack.allocation > stack.maxAllocation {
+            stack.maxAllocation = stack.allocation;
+        }
+    
+        stack.entries[stack.entryCount] = Some(entry);
+        stack.entryCount += 1;
+        entry.data
+    }
+    
+    pub unsafe fn b3StackFree(stack: &mut b3Stack, mem: *mut u8) {
+        assert!(stack.entryCount > 0);
+        let entry = stack.entries[stack.entryCount - 1].take().unwrap();
+        assert_eq!(mem, entry.data);
+    
+        if entry.usedMalloc {
+            b3Free(mem, entry.size);
+        } else {
+            stack.index -= entry.size;
+        }
+        stack.allocation -= entry.size;
+        stack.entryCount -= 1;
+    }
+    
+    pub unsafe fn b3GrowStack(stack: &mut b3Stack) {
+        assert_eq!(stack.allocation, 0);
+    
+        if stack.maxAllocation > stack.capacity {
+            b3Free(stack.memory, stack.capacity);
+            stack.capacity = stack.maxAllocation + stack.maxAllocation / 2;
+            stack.memory = b3Alloc(stack.capacity);
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug)]
+    pub struct b3OverflowBlock {
+        pub data: *mut u8,
+        pub size: usize,
+    }
+    
+    #[derive(Default)]
+    pub struct b3ArenaSharedState {
+        pub overflows: Vec<b3OverflowBlock>,
+        pub overflowBytes: usize,
+        pub maxIndex: usize,
+        pub peakDemand: usize,
+    }
+    
+    pub struct b3Arena {
+        pub memory: *mut u8,
+        pub capacity: usize,
+        pub index: usize,
+        pub shared: Option<Box<b3ArenaSharedState>>,
+    }
+    
+    pub unsafe fn b3CreateArena(capacity: usize) -> b3Arena {
+        let c = if capacity > 8 { capacity } else { 8 };
+        b3Arena {
+            memory: b3Alloc(c),
+            capacity: c,
+            index: 0,
+            shared: Some(Box::new(b3ArenaSharedState::default())),
+        }
+    }
+    
+    pub unsafe fn b3DestroyArena(arena: &mut b3Arena) {
+        if let Some(mut shared) = arena.shared.take() {
+            for block in &shared.overflows {
+                b3Free(block.data, block.size);
+            }
+            shared.overflows.clear();
+        }
+        b3Free(arena.memory, arena.capacity);
+        arena.memory = std::ptr::null_mut();
+        arena.capacity = 0;
+    }
+    
+    pub unsafe fn b3ArenaOverflowAlloc(arena: &mut b3Arena, size: usize) -> *mut u8 {
+        let shared = arena.shared.as_mut().unwrap();
+        let data = b3Alloc(size);
+        shared.overflows.push(b3OverflowBlock { data, size });
+        shared.overflowBytes += size;
+        data
+    }
+    
+    pub unsafe fn b3ArenaSync(arena: &mut b3Arena) {
+        let shared = arena.shared.as_mut().unwrap();
+        for block in &shared.overflows {
+            b3Free(block.data, block.size);
+        }
+        shared.overflows.clear();
+    
+        let demand = shared.maxIndex + shared.overflowBytes;
+        if demand > shared.peakDemand {
+            shared.peakDemand = demand;
+        }
+        if demand > arena.capacity {
+            b3Free(arena.memory, arena.capacity);
+            let new_capacity = demand + demand / 2;
+            arena.memory = b3Alloc(new_capacity);
+            arena.capacity = new_capacity;
+        }
+    
+        arena.index = 0;
+        shared.maxIndex = 0;
+        shared.overflowBytes = 0;
+    }
+    
+    // --- Types ---
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3TaskType {
+        b3_taskPairs,
+        b3_taskCollide,
+        b3_taskTreeRebuild,
+        b3_taskIslandSplit,
+        b3_taskSolver,
+        b3_taskFinalize,
+        b3_taskContinuous,
+        b3_taskSensors,
+    }
+    
+    pub fn b3GetTaskTypeName(task_type: b3TaskType) -> &'static str {
+        match task_type {
+            b3TaskType::b3_taskPairs => "pairs",
+            b3TaskType::b3_taskCollide => "collide",
+            b3TaskType::b3_taskTreeRebuild => "tree",
+            b3TaskType::b3_taskIslandSplit => "split",
+            b3TaskType::b3_taskSolver => "solve",
+            b3TaskType::b3_taskFinalize => "finalize",
+            b3TaskType::b3_taskContinuous => "continuous",
+            b3TaskType::b3_taskSensors => "sensors",
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3WorldDef {
+        pub gravity: b3Vec3,
+        pub hitEventThreshold: f32,
+        pub restitutionThreshold: f32,
+        pub restitutionIterations: i32,
+        pub enableRestitutionPropagation: bool,
+        pub contactSpeed: f32,
+        pub contactHertz: f32,
+        pub contactDampingRatio: f32,
+        pub maximumLinearSpeed: f32,
+        pub isotropicInertiaTolerance: f32,
+        pub enableSleep: bool,
+        pub enableContinuous: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultWorldDef() -> b3WorldDef {
+        let length_units = b3GetLengthUnitsPerMeter();
+        b3WorldDef {
+            gravity: b3Vec3 {
+                x: 0.0,
+                y: -10.0,
+                z: 0.0,
+            },
+            hitEventThreshold: 1.0 * length_units,
+            restitutionThreshold: 1.0 * length_units,
+            restitutionIterations: 2,
+            enableRestitutionPropagation: false,
+            contactSpeed: 3.0 * length_units,
+            contactHertz: 30.0,
+            contactDampingRatio: 10.0,
+            maximumLinearSpeed: 400.0 * length_units,
+            isotropicInertiaTolerance: 0.2,
+            enableSleep: true,
+            enableContinuous: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub enum b3BodyType {
+        b3_staticBody,
+        b3_kinematicBody,
+        b3_dynamicBody,
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3BodyDef {
+        pub body_type: b3BodyType,
+        pub position: b3Pos,
+        pub rotation: b3Quat,
+        pub sleepThreshold: f32,
+        pub safetyFactor: f32,
+        pub gravityScale: f32,
+        pub enableSleep: bool,
+        pub isAwake: bool,
+        pub isEnabled: bool,
+        pub enableContactRecycling: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultBodyDef() -> b3BodyDef {
+        b3BodyDef {
+            body_type: b3BodyType::b3_staticBody,
+            position: b3Pos::default(),
+            rotation: b3Quat_identity,
+            sleepThreshold: 0.05 * b3GetLengthUnitsPerMeter(),
+            safetyFactor: 0.5,
+            gravityScale: 1.0,
+            enableSleep: true,
+            isAwake: true,
+            isEnabled: true,
+            enableContactRecycling: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+    #[repr(C)]
+    pub struct b3Filter {
+        pub categoryBits: u64,
+        pub maskBits: u64,
+        pub groupIndex: i32,
+    }
+    
+    pub fn b3DefaultFilter() -> b3Filter {
+        b3Filter {
+            categoryBits: B3_DEFAULT_CATEGORY_BITS,
+            maskBits: B3_DEFAULT_MASK_BITS,
+            groupIndex: 0,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3QueryFilter {
+        pub categoryBits: u64,
+        pub maskBits: u64,
+        pub groupIndex: i32,
+        pub context: *mut c_void,
+    }
+    
+    pub fn b3DefaultQueryFilter() -> b3QueryFilter {
+        b3QueryFilter {
+            categoryBits: B3_DEFAULT_CATEGORY_BITS,
+            maskBits: B3_DEFAULT_MASK_BITS,
+            groupIndex: 0,
+            context: std::ptr::null_mut(),
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3SurfaceMaterial {
+        pub friction: f32,
+        pub restitution: f32,
+        pub rollingResistance: f32,
+        pub tangentSpeed: f32,
+        pub materialIndex: i32,
+    }
+    
+    pub fn b3DefaultSurfaceMaterial() -> b3SurfaceMaterial {
+        b3SurfaceMaterial {
+            friction: 0.6,
+            restitution: 0.0,
+            rollingResistance: 0.0,
+            tangentSpeed: 0.0,
+            materialIndex: 0,
+        }
+    }
+    
+    #[derive(Copy, Clone, Debug, PartialEq)]
+    #[repr(C)]
+    pub struct b3ShapeDef {
+        pub baseMaterial: b3SurfaceMaterial,
+        pub density: f32,
+        pub explosionScale: f32,
+        pub filter: b3Filter,
+        pub updateBodyMass: bool,
+        pub invokeContactCreation: bool,
+        pub enableSpeculativeContact: bool,
+        pub internalValue: u32,
+    }
+    
+    pub fn b3DefaultShapeDef() -> b3ShapeDef {
+        let length_units = b3GetLengthUnitsPerMeter();
+        b3ShapeDef {
+            baseMaterial: b3DefaultSurfaceMaterial(),
+            density: 1000.0 / (length_units * length_units * length_units),
+            explosionScale: 1.0,
+            filter: b3DefaultFilter(),
+            updateBodyMass: true,
+            invokeContactCreation: true,
+            enableSpeculativeContact: true,
+            internalValue: B3_SECRET_COOKIE,
+        }
+    }
+    
+    pub type b3DrawShapeFcn = fn(*mut c_void, b3WorldTransform, b3HexColor, *mut c_void);
+    pub type b3DrawSegmentFcn = fn(b3Pos, b3Pos, b3HexColor, *mut c_void);
+    pub type b3DrawTransformFcn = fn(b3WorldTransform, *mut c_void);
+    pub type b3DrawPointFcn = fn(b3Pos, f32, b3HexColor, *mut c_void);
+    pub type b3DrawSphereFcn = fn(b3Pos, f32, b3HexColor, f32, *mut c_void);
+    pub type b3DrawCapsuleFcn = fn(b3Pos, b3Pos, f32, b3HexColor, f32, *mut c_void);
+    pub type b3DrawBoundsFcn = fn(b3AABB, b3HexColor, *mut c_void);
+    pub type b3DrawBoxFcn = fn(b3Vec3, b3WorldTransform, b3HexColor, *mut c_void);
+    pub type b3DrawStringFcn = fn(b3Pos, &str, b3HexColor, *mut c_void);
+    
+    pub struct b3DebugDraw {
+        pub DrawShapeFcn: b3DrawShapeFcn,
+        pub DrawSegmentFcn: b3DrawSegmentFcn,
+        pub DrawTransformFcn: b3DrawTransformFcn,
+        pub DrawPointFcn: b3DrawPointFcn,
+        pub DrawSphereFcn: b3DrawSphereFcn,
+        pub DrawCapsuleFcn: b3DrawCapsuleFcn,
+        pub DrawBoundsFcn: b3DrawBoundsFcn,
+        pub DrawBoxFcn: b3DrawBoxFcn,
+        pub DrawStringFcn: b3DrawStringFcn,
+        pub drawingBounds: b3AABB,
+        pub jointScale: f32,
+        pub forceScale: f32,
+        pub context: *mut c_void,
+    }
+    
+    fn b3EmptyDrawShape(_: *mut c_void, _: b3WorldTransform, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawSegment(_: b3Pos, _: b3Pos, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawTransform(_: b3WorldTransform, _: *mut c_void) {}
+    fn b3EmptyDrawPoint(_: b3Pos, _: f32, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawSphere(_: b3Pos, _: f32, _: b3HexColor, _: f32, _: *mut c_void) {}
+    fn b3EmptyDrawCapsule(_: b3Pos, _: b3Pos, _: f32, _: b3HexColor, _: f32, _: *mut c_void) {}
+    fn b3EmptyDrawBounds(_: b3AABB, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawBox(_: b3Vec3, _: b3WorldTransform, _: b3HexColor, _: *mut c_void) {}
+    fn b3EmptyDrawString(_: b3Pos, _: &str, _: b3HexColor, _: *mut c_void) {}
+    
+    pub fn b3DefaultDebugDraw() -> b3DebugDraw {
+        let h = 100.0 * b3GetLengthUnitsPerMeter();
+        b3DebugDraw {
+            DrawShapeFcn: b3EmptyDrawShape,
+            DrawSegmentFcn: b3EmptyDrawSegment,
+            DrawTransformFcn: b3EmptyDrawTransform,
+            DrawPointFcn: b3EmptyDrawPoint,
+            DrawSphereFcn: b3EmptyDrawSphere,
+            DrawCapsuleFcn: b3EmptyDrawCapsule,
+            DrawBoundsFcn: b3EmptyDrawBounds,
+            DrawBoxFcn: b3EmptyDrawBox,
+            DrawStringFcn: b3EmptyDrawString,
+            drawingBounds: b3AABB {
+                lowerBound: b3Vec3 {
+                    x: -h,
+                    y: -h,
+                    z: -h,
+                },
+                upperBound: b3Vec3 { x: h, y: h, z: h },
+            },
+            jointScale: 1.0,
+            forceScale: 0.001,
+            context: std::ptr::null_mut(),
+        }
+    }
+    
+    // --- Main Program ---
+    
+    fn main() {
+        unsafe {
+            let list_of_ten_integers = b3Alloc(std::mem::size_of::<i32>() * 10) as *mut i32;
+            println!("(list of 10) pointer at: {:p}", list_of_ten_integers);
+    
+            let list_of_5_integers = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+            let list_of_5_integers_prime = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+    
+            println!("(list of 5) pointer at: {:p}", list_of_5_integers);
+            println!("(list of 5') pointer at: {:p}", list_of_5_integers_prime);
+    
+            println!(
+                "Delta (5 - 10): {} bytes",
+                (list_of_5_integers as *const u8).offset_from(list_of_ten_integers as *const u8)
+            );
+            println!(
+                "Delta (5' - 5): {} bytes",
+                (list_of_5_integers_prime as *const u8).offset_from(list_of_5_integers as *const u8)
+            );
+    
+            b3Free(list_of_ten_integers as *mut u8, std::mem::size_of::<i32>() * 10);
+    
+            let list_of_5_integers_first = b3Alloc(std::mem::size_of::<i32>() * 5) as *mut i32;
+            println!("(list of new 5) pointer at: {:p}", list_of_5_integers_first);
+    
+            println!(
+                "Delta (new 5 - old 5): {} bytes",
+                (list_of_5_integers_first as *const u8).offset_from(list_of_5_integers as *const u8)
+            );
+            println!(
+                "Delta (new 5 - old 5'): {} bytes",
+                (list_of_5_integers_first as *const u8).offset_from(list_of_5_integers_prime as *const u8)
+            );
+    
+            b3Free(list_of_5_integers as *mut u8, std::mem::size_of::<i32>() * 5);
+            b3Free(list_of_5_integers_prime as *mut u8, std::mem::size_of::<i32>() * 5);
+            b3Free(list_of_5_integers_first as *mut u8, std::mem::size_of::<i32>() * 5);
+        }
+    }
+
+Fix attempt #2 with errors:
+error: failed to open `/opt/rust/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/ppv-lite86-0.2.21.crate`
+
+
+Waiting... $OPENAI_BASE_URL = http://litellm-proxy:4000/v1
+$OPENAI_API_KEY = ************
+model='gemini-3.8-flash'
+
+RESPONSE:
+    [package]
+    name = "b3"
+    version = "0.1.0"
+    edition = "2021"
+    
+    [dependencies]
+
+Error: exceeded maximum fix attempts without a successful translation.
+Error: exceeded maximum conversion attempts without a successful translation.

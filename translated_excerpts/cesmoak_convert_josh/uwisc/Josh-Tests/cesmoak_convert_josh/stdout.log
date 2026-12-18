@@ -1,0 +1,75 @@
+[claude_commands] project_name=cesmoak_convert_josh project_dir=/tmp/c2rust-pipeline-OAKPfF/cesmoak_convert_josh
+[claude_commands] vertex auth: DISABLED (VERTEX_SERVICE_ACCOUNT_JSON not set)
+[run_pipeline] kind=non_configurable output=binary prompt_kind=non_configurable has_clar=False
+[run_pipeline] tests_context phase skipped (no clar suite)
+[run_pipeline] testgen phase enabled (binary; hard cap 1800s)
+[run_pipeline] agent: Claude (model=claude-opus-4-8)
+[run_pipeline] phases: ['Plan', 'TestGen', 'Translate'] (run_fix=False, tests_context=False, testgen=True)
+[run_pipeline] stage plan attempt 1 success in 290.89s
+[run_pipeline] stage testgen attempt 1 failed in 1282.49s
+[run_pipeline] TestGen failed (PhaseError: generated vectors for campaign 'campaign_0001' failed against original C under c2rust.testgen.runner
+STDOUT:
+
+Summary:
+- Test Vectors Discovered:   20
+- Test Vectors Passed:       17
+- Test Vectors Skipped:      0
+- Test Vectors Failed:       3
+- Test Vector Errors:        0
+
+Summary of failures/errors:
+- testgen_campaign_0001_0007: testgen_campaign_0001_0007: stdout mismatch
+--- expected stdout
++++ actual stdout
+@@ -1,5 +1,5 @@
+    .---------------------------------------------------------------------------------.
+-  / T))))))SET
++  / T))))))SET
+ )))/))                                                                |
+  /   ▌▌▌▌▌▌ ▌  ▌▌▌ ▌▌                                                                |
+ |                                                                                    |
+
+
+expected rc=0, actual rc=0
+
+- testgen_campaign_0001_0011: testgen_campaign_0001_0011: stdout mismatch
+--- expected stdout
++++ actual stdout
+@@ -64,7 +64,7 @@
+ '------------------------------------------------------------------------------------'
+ 
+    .---------------------------------------------------------------------------------.
+-  / S
++  / S
+ T                                                                       |
+  /                                                                                   |
+ |                                                                                    |
+
+
+expected rc=0, actual rc=0
+
+- testgen_campaign_0001_0017: testgen_campaign_0001_0017: stdout mismatch
+--- expected stdout
++++ actual stdout
+@@ -15,7 +15,7 @@
+ '------------------------------------------------------------------------------------'
+ 
+    .---------------------------------------------------------------------------------.
+-  / S
++  / S
+ T                                                                              |
+  /                                                                                   |
+ |                                                                                    |
+
+
+expected rc=0, actual rc=0
+
+
+STDERR:
+); rolled back to the pre-TestGen plan/verify.sh and continuing
+[run_pipeline] stage translate attempt 1 success in 276.52s
+[run_pipeline] stage timings:
+[run_pipeline]   plan: 290.89s across 1 attempt(s)
+[run_pipeline]   testgen: 1282.49s across 1 attempt(s)
+[run_pipeline]   translate: 276.52s across 1 attempt(s)
+[run_pipeline] wrote timing report: /tmp/c2rust-pipeline-OAKPfF/results/pipeline_timings.json

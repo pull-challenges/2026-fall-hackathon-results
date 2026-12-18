@@ -1,0 +1,9 @@
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+find: ‘build-ninja’: No such file or directory
+2026/12/14 22:51:20 WARNING dspy.clients.lm: LM response was truncated due to exceeding max_tokens=32000. You can inspect the latest LM interactions with `dspy.inspect_history()`. To avoid truncation, consider passing a larger max_tokens when setting up dspy.LM. You may also consider increasing the temperature (currently 0.0)  if the reason for truncation is repetition.
+     Removed 267 files, 155.5MiB total

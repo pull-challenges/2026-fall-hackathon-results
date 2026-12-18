@@ -1,0 +1,5 @@
++ mkdir build
++ pushd build
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmpd9a3dhzz/endoh2_josh_static_seed/test_case/CMakeLists.txt

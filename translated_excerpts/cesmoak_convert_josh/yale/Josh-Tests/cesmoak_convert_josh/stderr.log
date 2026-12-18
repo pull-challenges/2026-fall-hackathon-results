@@ -1,0 +1,57 @@
+$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -S /tmp/tmp-w0g69jj4-cesmoak_convert_josh/cesmoak_convert_josh/c -B /tmp/tmp-w0g69jj4-cesmoak_convert_josh/cesmoak_convert_josh/c/build -G Ninja
+
+$ c2rust-transpile -o /tmp/tmp-w0g69jj4-cesmoak_convert_josh/rust/driver -e /tmp/tmp-w0g69jj4-cesmoak_convert_josh/cesmoak_convert_josh/c/build/compile_commands.json
+
+$ crat -o /tmp/tmp-7yn5g7oh/expand --config /tmp/tmp-7yn5g7oh/c2rust/cesmoak_convert_josh/config.toml --pass expand /tmp/tmp-7yn5g7oh/c2rust/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/extern --config /tmp/tmp-7yn5g7oh/expand/cesmoak_convert_josh/config.toml --pass extern --extern-ignore-return-type --extern-ignore-param-type /tmp/tmp-7yn5g7oh/expand/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/preprocess --config /tmp/tmp-7yn5g7oh/extern/cesmoak_convert_josh/config.toml --pass preprocess /tmp/tmp-7yn5g7oh/extern/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/outparam --config /tmp/tmp-7yn5g7oh/preprocess/cesmoak_convert_josh/config.toml --pass outparam --outparam-simplify /tmp/tmp-7yn5g7oh/preprocess/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/punning --config /tmp/tmp-7yn5g7oh/outparam/cesmoak_convert_josh/config.toml --pass punning /tmp/tmp-7yn5g7oh/outparam/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/enum --config /tmp/tmp-7yn5g7oh/punning/cesmoak_convert_josh/config.toml --pass enum /tmp/tmp-7yn5g7oh/punning/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/pointer --config /tmp/tmp-7yn5g7oh/enum/cesmoak_convert_josh/config.toml --pass pointer /tmp/tmp-7yn5g7oh/enum/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/io --config /tmp/tmp-7yn5g7oh/pointer/cesmoak_convert_josh/config.toml --pass io --io-assume-to-str-ok /tmp/tmp-7yn5g7oh/pointer/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/libc --config /tmp/tmp-7yn5g7oh/io/cesmoak_convert_josh/config.toml --pass libc /tmp/tmp-7yn5g7oh/io/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/static --config /tmp/tmp-7yn5g7oh/libc/cesmoak_convert_josh/config.toml --pass static /tmp/tmp-7yn5g7oh/libc/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/simpl --config /tmp/tmp-7yn5g7oh/static/cesmoak_convert_josh/config.toml --pass simpl /tmp/tmp-7yn5g7oh/static/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/interface --config /tmp/tmp-7yn5g7oh/simpl/cesmoak_convert_josh/config.toml --pass interface /tmp/tmp-7yn5g7oh/simpl/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/unsafe --config /tmp/tmp-7yn5g7oh/interface/cesmoak_convert_josh/config.toml --pass unsafe --unsafe-remove-unused --unsafe-remove-no-mangle --unsafe-replace-pub --unsafe-remove-extern-c /tmp/tmp-7yn5g7oh/interface/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/unexpand --config /tmp/tmp-7yn5g7oh/unsafe/cesmoak_convert_josh/config.toml --pass unexpand --unexpand-use-print /tmp/tmp-7yn5g7oh/unsafe/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/split --config /tmp/tmp-7yn5g7oh/unexpand/cesmoak_convert_josh/config.toml --pass split /tmp/tmp-7yn5g7oh/unexpand/cesmoak_convert_josh
+
+$ crat -o /tmp/tmp-7yn5g7oh/bin --config /tmp/tmp-7yn5g7oh/split/cesmoak_convert_josh/config.toml --pass bin /tmp/tmp-7yn5g7oh/split/cesmoak_convert_josh
+
+$ cargo fix --workspace --all-targets --allow-no-vcs --allow-dirty
+    Updating crates.io index
+     Locking 1 package to latest compatible version
+ Downloading crates ...
+  Downloaded bytemuck v1.25.2
+   Compiling driver v0.0.0 (/tmp/tmp-7yn5g7oh/bin/cesmoak_convert_josh)
+    Checking bytemuck v1.25.2
+       Fixed src/convert.rs (12 fixes)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.94s
+
+$ cargo check --workspace --all-targets
+   Compiling driver v0.0.0 (/tmp/tmp-7yn5g7oh/bin/cesmoak_convert_josh)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+$ cargo clippy --fix --workspace --all-targets --allow-no-vcs --allow-dirty
+   Compiling driver v0.0.0 (/tmp/tmp-7yn5g7oh/bin/cesmoak_convert_josh)
+       Fixed src/convert.rs (23 fixes)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+
+$ cargo fmt
+

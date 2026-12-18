@@ -1,0 +1,11 @@
+[package]
+name = "_drake_box3d"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
