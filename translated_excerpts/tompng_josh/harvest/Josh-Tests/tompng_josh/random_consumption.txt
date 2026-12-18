@@ -1,0 +1,36 @@
+RANDOM NUMBER CONSUMPTION ANALYSIS
+===================================
+
+In g_func inner loop (per k iteration):
+  C: h=r%P;                    // 1 rand call
+     [conditional block with more rands]
+     if(r%2)g=e,e=f,f=g;        // 1 rand call
+     [various R calculations]   // multiple R (each is 1 rand)
+  
+Rust equivalent (lines 78-95):
+  let h = (rand() % P as i32) as usize;         // 1 rand
+  
+  Then in the if/else block:
+    if a != 0:
+      let d = random_normalized() * ...         // 1 rand
+      let f = 1.0 + random_normalized() / ...   // 1 rand
+    else:
+      let d = (0.2 + random_normalized()) * ... // 1 rand
+      let e = 1.2 + random_normalized() / ...   // 1 rand
+      let f = 1.3 + random_normalized() / ...   // 1 rand
+      
+  if rand() % 2 != 0 { ... }                    // 1 rand
+  
+  let g = c_base + random_normalized();         // 1 rand
+  let c_coeff = c_base + random_normalized();   // 1 rand
+
+This seems to match the C code pattern. The key is that all R usages in the C code
+are macro expansions that each consume one rand() call.
+
+PHASE 2 RANDOM CONSUMPTION:
+  C: for(i=15;i--;){ ... b=r%3000; ... }
+  Rust: for i in 0..15 { ... let b_offset = (rand() % 3000) ... }
+  
+  This should match (1 rand per i iteration), BUT the ITERATION ORDER IS REVERSED!
+  So the rand() calls happen in different sequence, which means they affect
+  different parts of the phase.

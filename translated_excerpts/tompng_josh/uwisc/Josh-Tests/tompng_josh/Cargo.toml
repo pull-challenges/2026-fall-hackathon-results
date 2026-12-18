@@ -1,0 +1,20 @@
+[package]
+name = "_tompng_josh"
+version = "0.1.0"
+edition = "2021"
+
+[package.metadata]
+original_target_name = "_tompng_josh"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 2
+
+[workspace]
+# Empty workspace

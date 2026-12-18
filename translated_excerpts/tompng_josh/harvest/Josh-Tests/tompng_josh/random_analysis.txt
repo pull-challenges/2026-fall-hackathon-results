@@ -1,0 +1,47 @@
+RANDOM NUMBER CONSUMPTION ANALYSIS
+===================================
+
+Phase 1 (Initialize I arrays):
+  for k in 0..13 {
+    for i in 0..28098 {
+      let val = f_func(..., random_normalized() - 0.5)
+      This calls random_normalized() which uses one rand() call
+    }
+  }
+  Total: 13 * 28098 = 365274 rand() calls
+
+Phase 2:
+  for k in 0..13 {
+    for i in 0..15 {
+      a = ...
+      b_offset = rand() % 3000;  // 1 rand call
+      for j in 0..w_a { ... }
+    }
+  }
+  Total: 13 * 15 = 195 rand() calls
+
+G(0):
+  iterations = 15 - 0 = 15
+  for i in 0..15 {
+    for k in 0..13 {
+      let h = (rand() % 13) as usize;  // 1 rand call
+      [conditional d/e/f with 2-3 more rand() calls]
+      let g = ... + random_normalized();  // 1 rand call  
+      let c_coeff = ... + random_normalized();  // 1 rand call
+      [1 more rand for the swap check]
+    }
+  }
+  Total: 15 * 13 * (1 + 2-3 + 1 + 1 + 1) = 15 * 13 * 7-8 = 1365-1560 rand() calls
+
+Main loop:
+  for i in 0..X {
+    [Complex rand() usage based on many conditions]
+  }
+
+POTENTIAL ISSUE: If random sequence is off at any point (even by 1 rand() call),
+all subsequent audio will be different. This cascades through the entire output.
+
+The first 1073 samples match, which suggests the random sequence is correct
+through at least that point.
+
+The break at sample 1074 suggests something changes at that sample boundary.

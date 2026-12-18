@@ -1,0 +1,128 @@
+uid=0(root) gid=0(root) groups=0(root)
+CRISP_API_BASE=http://litellm-proxy:4000/v1
+CRISP_API_MODEL=
+['cmake', PosixPath('/tmp/tmpo3aj5p1y/tompng_josh/test_case/CMakeLists.txt')]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpxvhzdc2z
+src/prog.c: 0256c8d28e2c372a36833f9b64c7cb7cb04c34ff0dd763bbb9eb7bd9b56ce1e5
+CMakeLists.txt: c3fcac07a35d8f9ea0cce834c1623fbf90bae1eb967656ffa42b4754d9c65234
+committed c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+ ** transpile
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+src_loc_annotations = True
+hayroll = True
+  * cc_custom
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+artifact = driver
+   * cc_custom_op
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+artifact = driver
+run <function _cc_impl at 0x7db618df4250>
+cd /tmp/crisp_sandbox_1000/. && sh -c 'cd /tmp/crisp_sandbox_1000/. && cmake -B build .'
+cd /tmp/crisp_sandbox_1000/. && sh -c 'cd /tmp/crisp_sandbox_1000/. && bear --output /tmp/crisp_sandbox_1000/compile_commands.json -- sh -c '"'"'cmake --build build'"'"''
+cc_custom_op result = bba39250f9f527f7e83853b5995100262b44f4b52a6ddd11f7348d17632eb227
+cc_custom result = 2deaaea143ee256830a80b1459b2da8c7cd7e757a1280dea31eba263f7af81d4
+  * transpile_cc_op
+n_c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+n_cc = 2deaaea143ee256830a80b1459b2da8c7cd7e757a1280dea31eba263f7af81d4
+artifact = 0
+subdir = .
+src_loc_annotations = True
+hayroll = True
+cd /tmp/crisp_sandbox_1000/. && mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && hayroll /tmp/crisp_sandbox_1000/compile_commands.json /tmp/crisp_sandbox_1000/translated_rust --project-dir . --binary prog --thin-binaries
+The following argument was not expected: --thin-binaries
+Run with --help for more information.
+
+c2rust process failed with code 109:
+['hayroll', '/tmp/crisp_sandbox_1000/compile_commands.json', '/tmp/crisp_sandbox_1000/translated_rust', '--project-dir', '.', '--binary', 'prog', '--thin-binaries']
+transpile_cc_op result = 0faeb2f02560ae482624cf7cb66fd120702afb01dae77c80e0a0fd12e6364a3a
+ ** transpile
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+  * cc_custom
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+artifact = driver
+   * cc_custom_op
+c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+artifact = driver
+found bba39250f9f527f7e83853b5995100262b44f4b52a6ddd11f7348d17632eb227
+cc_custom_op result = bba39250f9f527f7e83853b5995100262b44f4b52a6ddd11f7348d17632eb227
+cc_custom result = 2deaaea143ee256830a80b1459b2da8c7cd7e757a1280dea31eba263f7af81d4
+  * transpile_cc_op
+n_c_code = b0b3113bf65eea09c6775df649d8e7976a81afaf962cc364bd2334681359cf83
+n_cc = 2deaaea143ee256830a80b1459b2da8c7cd7e757a1280dea31eba263f7af81d4
+artifact = 0
+subdir = .
+src_loc_annotations = False
+hayroll = False
+cd /tmp/crisp_sandbox_1000/. && mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && mkdir -p translated_rust
+cd /tmp/crisp_sandbox_1000/. && c2rust transpile /tmp/crisp_sandbox_1000/compile_commands.json --output-dir /tmp/crisp_sandbox_1000/translated_rust --emit-build-files --binary prog --thin-binaries
+cd /tmp/crisp_sandbox_1000/translated_rust && cargo clean
+c2rust process succeeded with code 0:
+['c2rust', 'transpile', '/tmp/crisp_sandbox_1000/compile_commands.json', '--output-dir', '/tmp/crisp_sandbox_1000/translated_rust', '--emit-build-files', '--binary', 'prog', '--thin-binaries']
+transpile_cc_op result = da42fe4645e554680a56da8532f9e32a2d735478ad14d46582124c02e3acf8e5
+  * patch_cargo_toml
+code = 1dbdf911acbc963449c52341c25fc14aac5c6409f44b22d65ccf79320fce3318
+name = driver
+   * patch_cargo_toml_op
+code = 1dbdf911acbc963449c52341c25fc14aac5c6409f44b22d65ccf79320fce3318
+name = driver
+patch_cargo_toml_op result = e4a75206c696550ee0ea11210d66a6c89dd0ee3fb8ef994d8164263eda012936
+patch_cargo_toml result = 25cc836ddd01051cae6aa2e922463007963656587524c3a0f65a16f225d6ec79
+  * patch_build_rs
+code = 25cc836ddd01051cae6aa2e922463007963656587524c3a0f65a16f225d6ec79
+libs[0] = m
+   * patch_build_rs_op
+code = 25cc836ddd01051cae6aa2e922463007963656587524c3a0f65a16f225d6ec79
+libs[0] = m
+patch_build_rs_op result = 9fe7a0324f03cf9c02ff2b4e563024723801707d89af96ba26f3252ad2f3acf6
+patch_build_rs result = 7550b62ba757e80dbafa16ef07975cb7e10965a5e8682f45b125a45dc868f7a3
+  * patch_cargo_toml_workspace
+code = 7550b62ba757e80dbafa16ef07975cb7e10965a5e8682f45b125a45dc868f7a3
+   * patch_cargo_toml_workspace_op
+code = 7550b62ba757e80dbafa16ef07975cb7e10965a5e8682f45b125a45dc868f7a3
+patch_cargo_toml_workspace_op result = ddde33158974d55785a0bd8a7fb73fc210672da0ba7addced6e64d841311056e
+patch_cargo_toml_workspace result = 93437693f7b908cc2205d92ac26e6cf40f4bf70c51c2722bb2d50276539c50ca
+  * cargo_check_json_op
+code = 93437693f7b908cc2205d92ac26e6cf40f4bf70c51c2722bb2d50276539c50ca
+run <function cargo_check_json at 0x7db618de7b60>
+cd /tmp/crisp_sandbox_1000/. && sh -c 'cd translated_rust && cargo check --message-format=json 2>/dev/null'
+[17:11:58     0] {"reason":"compiler-artifact","package_id":"unicode-ident 1.0.22 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-ident-1.0.22/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"unicode_ident","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/unicode-ident-1.0.22/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libunicode_ident-11d7a1adbafab4c4.rlib","/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libunicode_ident-11d7a1adbafab4c4.rmeta"],"executable":null,"fresh":false}
+[17:11:58     0] {"reason":"compiler-artifact","package_id":"driver 0.0.0 (path+file:///tmp/crisp_sandbox_1000/translated_rust)","manifest_path":"/tmp/crisp_sandbox_1000/translated_rust/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/tmp/crisp_sandbox_1000/translated_rust/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/build/driver-14a82b0284fea850/build-script-build"],"executable":null,"fresh":false}
+[17:11:58     0] {"reason":"build-script-executed","package_id":"driver 0.0.0 (path+file:///tmp/crisp_sandbox_1000/translated_rust)","linked_libs":["m"],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/tmp/crisp_sandbox_1000/translated_rust/target/debug/build/driver-23555acd2f7cd819/out"}
+[17:11:58     0] {"reason":"compiler-artifact","package_id":"proc-macro2 1.0.103 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.103/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.103/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/build/proc-macro2-54c6a4e146ee1c4e/build-script-build"],"executable":null,"fresh":false}
+[17:11:58     0] {"reason":"build-script-executed","package_id":"proc-macro2 1.0.103 (registry+https://github.com/rust-lang/crates.io-index)","linked_libs":[],"linked_paths":[],"cfgs":["no_literal_byte_character","no_literal_c_string","wrap_proc_macro"],"env":[],"out_dir":"/tmp/crisp_sandbox_1000/translated_rust/target/debug/build/proc-macro2-b604fa51bde0da9f/out"}
+[17:11:58     0] {"reason":"compiler-artifact","package_id":"proc-macro2 1.0.103 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.103/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"proc_macro2","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/proc-macro2-1.0.103/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libproc_macro2-0239ee55a8ea9f34.rlib","/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libproc_macro2-0239ee55a8ea9f34.rmeta"],"executable":null,"fresh":false}
+[17:11:58     0] {"reason":"compiler-artifact","package_id":"quote 1.0.40 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.40/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"quote","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/quote-1.0.40/src/lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default","proc-macro"],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libquote-0219d0d047d94f51.rlib","/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libquote-0219d0d047d94f51.rmeta"],"executable":null,"fresh":false}
+[17:12:00     1] {"reason":"compiler-artifact","package_id":"syn 2.0.106 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-2.0.106/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"syn","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/syn-2.0.106/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["clone-impls","default","derive","full","parsing","printing","proc-macro"],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libsyn-57cda0fab3790f1a.rlib","/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libsyn-57cda0fab3790f1a.rmeta"],"executable":null,"fresh":false}
+[17:12:00     1] {"reason":"compiler-artifact","package_id":"c2rust-bitfields-derive 0.22.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/c2rust-bitfields-derive-0.22.1/Cargo.toml","target":{"kind":["proc-macro"],"crate_types":["proc-macro"],"name":"c2rust_bitfields_derive","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/c2rust-bitfields-derive-0.22.1/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":null,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libc2rust_bitfields_derive-fd0f22f836ce070b.so"],"executable":null,"fresh":false}
+[17:12:00     1] {"reason":"compiler-artifact","package_id":"c2rust-bitfields 0.22.1 (registry+https://github.com/rust-lang/crates.io-index)","manifest_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/c2rust-bitfields-0.22.1/Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"c2rust_bitfields","src_path":"/home/crisp_sandbox_user/.cargo/registry/src/index.crates.io-6f17d22bba15001f/c2rust-bitfields-0.22.1/src/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":2,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/tmp/crisp_sandbox_1000/translated_rust/target/debug/deps/libc2rust_bitfields-db408ef6f7ad6e96.rmeta"],"executable":null,"fresh":false}
+[17:12:00     1] {"reason":"compiler-message","package_id":"driver 0.0.0 (path+file:///tmp/crisp_sandbox_1000/translated_rust)","manifest_path":"/tmp/crisp_sandbox_1000/translated_rust/Cargo.toml","target":{"kind":["staticlib","rlib"],"crate_types":["staticlib","rlib"],"name":"translated_rust","src_path":"/tmp/crisp_sandbox_1000/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"message":{"rendered":"error: `mut` must be followed by a named binding\n   --> src/prog.rs:260:5\n    |\n260 |     mut _: ::core::ffi::c_int,\n    |     ^^^^^ help: remove the `mut` prefix: `_`\n    |\n    = note: `mut` may be followed by `variable` and `variable @ pattern`\n\n","children":[{"children":[],"code":null,"level":"note","message":"`mut` may be followed by `variable` and `variable @ pattern`","rendered":null,"spans":[]},{"children":[],"code":null,"level":"help","message":"remove the `mut` prefix","rendered":null,"spans":[{"byte_end":11369,"byte_start":11364,"column_end":10,"column_start":5,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":260,"line_start":260,"suggested_replacement":"_","suggestion_applicability":"MachineApplicable","text":[{"highlight_end":10,"highlight_start":5,"text":"    mut _: ::core::ffi::c_int,"}]}]}],"code":null,"level":"error","message":"`mut` must be followed by a named binding","spans":[{"byte_end":11369,"byte_start":11364,"column_end":10,"column_start":5,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":260,"line_start":260,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":10,"highlight_start":5,"text":"    mut _: ::core::ffi::c_int,"}]}]}}
+[17:12:00     2] {"reason":"compiler-message","package_id":"driver 0.0.0 (path+file:///tmp/crisp_sandbox_1000/translated_rust)","manifest_path":"/tmp/crisp_sandbox_1000/translated_rust/Cargo.toml","target":{"kind":["staticlib","rlib"],"crate_types":["staticlib","rlib"],"name":"translated_rust","src_path":"/tmp/crisp_sandbox_1000/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"message":{"rendered":"error: aborting due to previous error\n\n","children":[],"code":null,"level":"error","message":"aborting due to previous error","spans":[]}}
+[17:12:00     2] {"reason":"build-finished","success":false}
+error: `mut` must be followed by a named binding
+   --> src/prog.rs:260:5
+    |
+260 |     mut _: ::core::ffi::c_int,
+    |     ^^^^^ help: remove the `mut` prefix: `_`
+    |
+    = note: `mut` may be followed by `variable` and `variable @ pattern`
+
+error: aborting due to previous error
+
+cargo_check_json_op result = adc3368e73a322e348adef50aae86adb12d662b6459c58e89281eb23b6f46a85
+error: build failed after transpile

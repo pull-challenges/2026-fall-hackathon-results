@@ -1,0 +1,25 @@
+CRITICAL ISSUE FOUND IN PHASE 2 LOOP ITERATION ORDER
+======================================================
+
+C code (lines 19-20):
+  for(i=15;i--;){a=i*P+(k+i)%P;...}
+  
+This is: i=15; while(i--) { ... }
+So i values are: 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+Loop body runs 15 times with i from 15 down to 1.
+
+Rust code (line 232):
+  for i in 0..15 { 
+  
+This runs with i values: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+Loop body runs 15 times with i from 0 up to 14.
+
+THE ITERATION ORDER IS REVERSED!
+
+This matters because:
+1. a = i*P + (k+i)%P accesses DIFFERENT J arrays based on i
+2. The accumulation uses pow(0.63, i) which gives DIFFERENT weights
+3. I[k][j+b] += J[a][j] * pow(0.63, i) is ORDER-DEPENDENT due to floating point
+4. Reversing the iteration order changes both WHICH data and HOW MUCH we weight each piece
+
+THIS IS A SYSTEMATIC BUG affecting all samples in Phase 2!

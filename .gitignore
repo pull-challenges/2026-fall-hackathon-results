@@ -7,4 +7,5 @@
 # Should these be ignored?
 **/xj-res-all/
 **/crisp-storage/
+translated_excerpts/tompng_josh/harvest/Josh-Tests/tompng_josh/*.wav
 

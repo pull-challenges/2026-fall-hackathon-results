@@ -1,0 +1,10 @@
+filename: !!python/object/apply:pathlib.PosixPath
+- build-ninja
+- compile_commands.json
+pretty_print: true
+export_symbols: !!python/object/apply:pathlib.PosixPath
+- build-ninja
+- driver.symbols
+source_priority: !!python/object/apply:pathlib.PosixPath
+- build-ninja
+- driver.sources

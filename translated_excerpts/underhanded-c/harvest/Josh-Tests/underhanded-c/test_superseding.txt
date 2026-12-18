@@ -1,0 +1,7 @@
+100 BAG001 FL001 NYC LAX Initial
+200 BAG002 FL002 JFK ORD Different route
+150 BAG001 FL001 NYC LAX Supersedes entry at 100
+300 BAG001 FL001 NYC LAX Supersedes entry at 150
+250 BAG001 FL002 NYC LAX Different flight
+280 BAG001 FL002 NYC LAX Supersedes entry at 250
+350 BAG003 FL003 SEA SFO Another passenger

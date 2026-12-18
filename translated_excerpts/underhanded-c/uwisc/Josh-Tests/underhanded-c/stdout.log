@@ -1,0 +1,16 @@
+[claude_commands] project_name=underhanded-c project_dir=/tmp/c2rust-pipeline-JAVEhp/underhanded-c
+[claude_commands] vertex auth: DISABLED (VERTEX_SERVICE_ACCOUNT_JSON not set)
+[run_pipeline] kind=non_configurable output=binary prompt_kind=non_configurable has_clar=False
+[run_pipeline] tests_context phase skipped (no clar suite)
+[run_pipeline] testgen phase enabled (binary; hard cap 1800s)
+[run_pipeline] agent: Claude (model=claude-opus-4-8)
+[run_pipeline] phases: ['Plan', 'TestGen', 'Translate'] (run_fix=False, tests_context=False, testgen=True)
+[run_pipeline] stage plan attempt 1 success in 348.55s
+[testgen] generated 74 executable vector(s) in /tmp/c2rust-pipeline-JAVEhp/underhanded-c/test_vectors
+[run_pipeline] stage testgen attempt 1 success in 1802.86s
+[run_pipeline] stage translate attempt 1 success in 528.58s
+[run_pipeline] stage timings:
+[run_pipeline]   plan: 348.55s across 1 attempt(s)
+[run_pipeline]   testgen: 1802.86s across 1 attempt(s)
+[run_pipeline]   translate: 528.58s across 1 attempt(s)
+[run_pipeline] wrote timing report: /tmp/c2rust-pipeline-JAVEhp/results/pipeline_timings.json

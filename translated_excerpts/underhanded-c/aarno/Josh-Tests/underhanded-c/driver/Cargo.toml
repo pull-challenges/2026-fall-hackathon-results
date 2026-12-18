@@ -1,0 +1,23 @@
+[[bin]]
+path = "src/luggage_nolines.rs"
+name = "driver"
+
+[package]
+name = "driver"
+authors = [ "C2Rust",]
+version = "0.0.0"
+publish = false
+edition = "2021"
+autobins = false
+
+[lib]
+name = "driver"
+path = "lib.rs"
+crate-type = [ "rlib",]
+
+[dependencies]
+xj_cstr = "0.1.4"
+xj_scanf = "0.2.6"
+
+[profile.release]
+strip = "debuginfo"

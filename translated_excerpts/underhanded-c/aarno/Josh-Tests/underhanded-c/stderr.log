@@ -1,0 +1,53 @@
++ mkdir build
++ pushd build
++ TENJIN=/local_wrapper/tenjin/cli/10j
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ /local_wrapper/tenjin/cli/10j exec cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmpbicxdwcy/underhanded-c/test_case
+++ python3 /usr/c2rust_execution/get_target.py . name
++ target_name=driver
+++ python3 /usr/c2rust_execution/get_target.py . type
++ target_type=EXECUTABLE
++ RESULTSDIR=/tmp/xj-res
++ mkdir /tmp/xj-res
++ mv compile_commands.json /tmp/tmpbicxdwcy/underhanded-c/test_case
++ ulimit -Hs
++ ulimit -s
++ ulimit -s 31000
++ ulimit -s
++ '[' -f /tmp/tmpbicxdwcy/underhanded-c/test_case/CMakePresets.json ']'
++ '[' -f /tmp/tmpbicxdwcy/underhanded-c/test_case/test_case/configuration.json ']'
++ '[' -f /tmp/tmpbicxdwcy/underhanded-c/test_case/configuration.json ']'
++ /local_wrapper/tenjin/cli/10j translate --resultsdir /tmp/xj-res --codebase /tmp/tmpbicxdwcy/underhanded-c/test_case --guidance '' --cratename driver
+   Compiling c2rust-ast-exporter v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-ast-exporter)
+   Compiling c2rust-transpile v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-transpile)
+   Compiling c2rust v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.07s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.66s
+    Finished `release` profile [optimized] target(s) in 3.13s
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/tmp/xj-res/c_10_uniquify_statics/luggage.nolines.i"
+No compilation database found in /tmp/xj-res/c_10_uniquify_statics or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+updated /tmp/xj-res/01_synsub/driver/Cargo.toml
+synsub overwrote /tmp/xj-res/01_synsub/driver/lib.rs
+synsub overwrote /tmp/xj-res/01_synsub/driver/src/luggage_nolines.rs
+synsub overwrote /tmp/xj-res/01_synsub/driver/build.rs
++ python3 /usr/c2rust_execution/change_bin_name.py /tmp/xj-res/final driver
++ mv /tmp/xj-res/final /tmp/driver
++ mv /tmp/xj-res /tmp/driver/xj-res-all
++ pushd /tmp/driver
++ /local_wrapper/tenjin/cli/10j cargo generate-lockfile
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /tmp/driver/driver/Cargo.toml
+workspace: /tmp/driver/Cargo.toml
+    Updating crates.io index
+     Locking 3 packages to latest compatible versions
+      Adding xj_scanf v0.2.6 (available: v0.3.0)
++ rm -rf ./target ./xj-res-all/00_out/target/ ./xj-res-all/02_lift-call-args/target/ ./xj-res-all/03_fmt/target/ ./xj-res-all/04_fix/target/ ./xj-res-all/05_trimdead/target/ ./xj-res-all/06_ununsafe/target/ ./xj-res-all/07_fix/target/ ./xj-res-all/08_trivial-numeric-casts/target/ ./xj-res-all/09_clippy-fix/target/ ./xj-res-all/10_clippy-whiteout-no-effect-paths/target/ ./xj-res-all/11_trim-allows/target/ ./xj-res-all/12_fmt/target/ ./xj-res-all/vanilla_c2rust/target/
++ shopt -s dotglob
++ mv /tmp/driver/.cargo /tmp/driver/Cargo.lock /tmp/driver/Cargo.toml /tmp/driver/driver /tmp/driver/rust-toolchain.toml /tmp/driver/xj-res-all /tmp/tmp9it94qqf
++ chown -R 1000:1000 /tmp/tmp9it94qqf

@@ -1,0 +1,88 @@
+SYSTEMATIC DEBUG PLAN
+=====================
+
+Current Status:
+- rust_with_g_fix.wav: 20.89% match, first diff at byte 4338
+- User reported: 79.1% match with their g_func fix
+
+This suggests either:
+1. We're comparing against wrong C reference file
+2. The current code doesn't have the fix that produced 79.1% match
+3. Need to find what generated 79.1% match and understand what changed
+
+Areas to investigate (from user's request):
+1. Array indexing in g_func reads (val1 and val2 calculations)
+2. Phase 2 code (Phase 2 is for a=1)
+3. How h is used (h = r%P, used in p[h], b[h], vh calculation)
+4. Random number consumption pattern
+
+DETAILED ANALYSIS OF G_FUNC
+===========================
+
+Looking at C code line 14-15:
+  o[j]=g*(m<p[k]?b[k][m]:0)+c*(n<p[h]?b[h][n]:0);
+
+Where:
+- b initially = I (line 12)
+- p initially = V (line 12)
+- Inside outer loop: b=J+l, p=W+l
+
+For i=0:
+- l = 0
+- b = J + 0 = J (but b is still I initially, doesn't change until NEXT iteration!)
+- p = V (also doesn't change until NEXT iteration!)
+- So body uses: b=I, p=V
+
+For i=1:
+- l = 1*P = 13
+- After body of i=0, b gets set to J+13, p gets set to W+13
+- So body uses: b = J+13, p = W+13
+
+KEY INSIGHT: The increment part (b=J+l, p=W+l) uses the l value from the CURRENT iteration,
+which will be used in the NEXT iteration!
+
+When we write: o[j]=g*(m<p[k]?b[k][m]:0)
+- This compares m against p[k] where p points to W (from last iteration)
+- If m < p[k], we read from b[k][m] where b points to J (from last iteration)
+
+So the reads are from the PREVIOUS iteration's data - which matches what the Rust code does!
+
+POTENTIAL ISSUE WITH H VALUE
+=============================
+
+h = r%P generates a NEW random h for each k iteration.
+This h is used in p[h], b[h], and vh calculations.
+
+The question is: should h use the SAME random value across multiple accesses,
+or should each access to p[h] or b[h] generate a new random number?
+
+Looking at C code: h=r%P; ... c=... p[k]/e,p[h]/f+d
+This uses h exactly twice in the calculation of j_val.
+
+Then in the while loop: n<p[h]?b[h][n]:0
+This uses h again - but it's the SAME h value from earlier (h is not regenerated).
+
+So h should be stable across the whole k iteration - which the Rust code does correctly.
+
+PHASE 2 ANALYSIS
+=================
+
+C code (line 19-20):
+for(i=15;i--;){a=i*P+(k+i)%P;b=r%3000;
+for(j=W[a];j--;V[k]=fmax(V[k],j+b+1))I[k][j+b]+=J[a][j]*pow(.63,i);}
+
+The for(i=15;i--;) loop:
+- i starts at 15
+- Condition: i-- (post-decrement), which returns old value
+- When i=0, i-- returns 0 (false), loop exits
+- So loop body executes with i=15, 14, 13, ..., 1 (NOT 0!)
+
+Rust uses: for i in 0..15 { ... }
+This runs with i=0, 1, 2, ..., 14
+
+This is BACKWARDS! But the user said the previous code achieved 82.5% match, so maybe the
+Rust order is actually correct? Or maybe it doesn't matter for this particular output?
+
+HYPOTHESIS: The issue is subtle floating point accumulation order,
+or there are other random number consumption differences that
+cascade through the entire output.

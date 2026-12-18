@@ -1,0 +1,96 @@
+DETAILED G_FUNC VERIFICATION
+=============================
+
+Looking at Rust g_func lines 114-140 (val1 and val2 calculations):
+
+val1 = if i == 0 {
+    if (m as i32) < vk as i32 { *I[k].offset(m as isize) } else { 0.0 }
+} else {
+    if (m as i32) < vk as i32 { *J[read_l + k].offset(m as isize) } else { 0.0 }
+};
+
+POTENTIAL ISSUE: Type casting
+- m is f64 (calculated as j as f64 * e)
+- vk is f64 (calculated from V[k] or W[read_l+k])
+- We cast to i32: (m as i32)
+
+What if m is 10.9? Then (m as i32) = 10, not 11!
+In C: m<p[k] uses f64 comparison directly
+
+Let me check if there's a type mismatch. In C:
+  m=j*e (f64 * f64 = f64)
+  p[k] is an int (W[l+k] or V[k])
+  Comparison m<p[k] converts p[k] to f64 implicitly
+  This compares f64 < f64
+
+In Rust:
+  m is f64
+  vk is f64 (from V[k] as f64)
+  But then we do (m as i32) < vk as i32
+  This casts both to i32!
+  
+This is WRONG! We should compare as f64, not cast to i32 first!
+
+EXAMPLE:
+m = 10.5, vk = 11.0
+C: 10.5 < 11.0 = true, reads I[k][10.5]? No, indexes are always integer...
+
+Wait, let me reconsider. In C, the array indexing b[k][m] requires m to be an integer or gets truncated.
+But the comparison m<p[k] is floating point comparison.
+
+So:
+- C: if (m < p[k]) then read b[k][(int)m]
+- Rust: if ((int)m < (int)vk) then read I[k][m]
+
+Actually in C, m<p[k] where p[k] is an int will implicitly cast p[k] to f64:
+- m = 10.5 (f64)
+- p[k] = 11 (int)
+- Comparison: 10.5 < 11 (true)
+- Then access: b[k][m] where m is used as b[k][(int)m] = b[k][10]
+
+In Rust current code:
+- m = 10.5 (f64)
+- vk = 11.0 (f64)
+- Comparison: (10.5 as i32) < (11.0 as i32) = 10 < 11 (true)
+- Then access: I[k].offset(10)
+
+This seems to match, BUT the floating point comparison is converted to int comparison.
+
+ISSUE: If vk = 10.4, then:
+C: 10.5 < 10 (false), doesn't read
+Rust: (10.5 as i32) < (10.4 as i32) = 10 < 10 (false), doesn't read
+
+OK, that case is the same. But what if vk = 10.6?
+C: 10.5 < 10 (false)
+Rust: (10.5 as i32) < (10.6 as i32) = 10 < 10 (false)
+
+Still the same. The issue would be if the truncation causes a different result. For example:
+m = 9.9, vk = 10.5
+C: 9.9 < 10 (false - implicit cast of int to f64)
+Wait, that's wrong. p[k] is int, so it's 10. 9.9 < 10.0 (true), so read is done.
+Rust: (9.9 as i32) < (10.5 as i32) = 9 < 10 (true), read is done.
+
+Hmm, still the same. But wait, the implicit cast in C is different:
+- 9.9 < 10 (int) → 9.9 < 10.0 → true
+
+In Rust:
+- (9.9 as i32) < (10.5 as i32) → 9 < 10 → true
+
+Both true, good.
+
+What about: m = 10.1, vk = 10.0
+C: 10.1 < 10 (int) → 10.1 < 10.0 → false
+Rust: (10.1 as i32) < (10.0 as i32) → 10 < 10 → false
+
+Both false, good!
+
+Actually, it seems the casting to i32 is probably OK because the index is always cast anyway...
+
+Wait, let me check the actual C macro:
+  m<p[k]?b[k][m]:0
+
+This is a ternary, so the comparison determines whether we read. The read is b[k][m], where the index m needs to be converted to int. How does that happen?
+
+In C, b[k][m] with m being f64 and the array index being int... actually this is a compile error or at least a warning. The index must be integral.
+
+Let me look at the actual C code again more carefully to see if there's something I'm missing.

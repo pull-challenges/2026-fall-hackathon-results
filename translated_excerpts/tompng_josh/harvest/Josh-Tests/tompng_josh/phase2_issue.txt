@@ -1,0 +1,31 @@
+PHASE 2 LOOP ORDER CRITICAL ISSUE
+==================================
+
+C Code (line 19):
+  for(i=15;i--;){a=i*P+(k+i)%P;...I[k][j+b]+=J[a][j]*pow(.63,i);}
+
+Loop execution:
+- i starts at 15
+- Condition i-- returns current i, then decrements
+- Body executes with i = 15, 14, 13, ..., 2, 1
+
+Rust Code (line 232):
+  for i in 0..15 { ... I[k][j+b] += *J[a].offset(...) * 0.63_f64.powf(i as f64); }
+
+Loop execution:  
+- i goes 0, 1, 2, ..., 14
+
+CONSEQUENCES:
+1. Different floating point accumulation order
+   C: adds values weighted by pow(.63, 15), pow(.63, 14), ..., pow(.63, 1)
+   Rust: adds values weighted by pow(.63, 0), pow(.63, 1), ..., pow(.63, 14)
+   
+2. Different array access patterns
+   C processes J[15*P + ...], then J[14*P + ...], ..., then J[1*P + ...]
+   Rust processes J[0*P + ...], then J[1*P + ...], ..., then J[14*P + ...]
+   
+3. Different random number sequence in main loop
+   Phase 2 consumes 15 random numbers (one per i iteration for b_offset)
+   The order affects what random numbers are used for the main audio generation
+
+This should be fixed to match C behavior.

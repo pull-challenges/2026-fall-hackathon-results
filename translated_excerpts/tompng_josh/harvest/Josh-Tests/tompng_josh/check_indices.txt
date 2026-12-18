@@ -1,0 +1,16 @@
+Array bounds check:
+- J and W are size 195 (indices 0-194)
+- P = 13
+
+For Phase 2, C code: for(i=15;i--;){a=i*P+(k+i)%P;}
+This iterates i = 15, 14, 13, ..., 1
+
+Maximum a = i*P + (k+i)%P
+  = 15*13 + (12+15)%13
+  = 195 + 27%13  
+  = 195 + 1 
+  = 196 (OUT OF BOUNDS!)
+
+This is strange. Let me check if maybe in the original code I had it right as 0..15.
+
+The fact that 82.5% byte match was achieved with for i in 0..15 suggests that's correct!

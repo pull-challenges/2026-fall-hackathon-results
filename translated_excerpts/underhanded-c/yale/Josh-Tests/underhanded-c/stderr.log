@@ -1,0 +1,103 @@
+$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -S /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c -B /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c/build -G Ninja
+
+$ c2rust-transpile -o /tmp/tmp-5bhcu493-underhanded-c/rust/driver -e /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c/build/compile_commands.json
+
+$ crat -o /tmp/tmp-0b77_qy4/expand --config /tmp/tmp-0b77_qy4/c2rust/underhanded-c/config.toml --pass expand /tmp/tmp-0b77_qy4/c2rust/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/extern --config /tmp/tmp-0b77_qy4/expand/underhanded-c/config.toml --pass extern --extern-ignore-return-type --extern-ignore-param-type /tmp/tmp-0b77_qy4/expand/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/preprocess --config /tmp/tmp-0b77_qy4/extern/underhanded-c/config.toml --pass preprocess /tmp/tmp-0b77_qy4/extern/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/outparam --config /tmp/tmp-0b77_qy4/preprocess/underhanded-c/config.toml --pass outparam --outparam-simplify /tmp/tmp-0b77_qy4/preprocess/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/punning --config /tmp/tmp-0b77_qy4/outparam/underhanded-c/config.toml --pass punning /tmp/tmp-0b77_qy4/outparam/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/enum --config /tmp/tmp-0b77_qy4/punning/underhanded-c/config.toml --pass enum /tmp/tmp-0b77_qy4/punning/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/pointer --config /tmp/tmp-0b77_qy4/enum/underhanded-c/config.toml --pass pointer /tmp/tmp-0b77_qy4/enum/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/io --config /tmp/tmp-0b77_qy4/pointer/underhanded-c/config.toml --pass io --io-assume-to-str-ok /tmp/tmp-0b77_qy4/pointer/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/libc --config /tmp/tmp-0b77_qy4/io/underhanded-c/config.toml --pass libc /tmp/tmp-0b77_qy4/io/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/static --config /tmp/tmp-0b77_qy4/libc/underhanded-c/config.toml --pass static /tmp/tmp-0b77_qy4/libc/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/simpl --config /tmp/tmp-0b77_qy4/static/underhanded-c/config.toml --pass simpl /tmp/tmp-0b77_qy4/static/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/interface --config /tmp/tmp-0b77_qy4/simpl/underhanded-c/config.toml --pass interface /tmp/tmp-0b77_qy4/simpl/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/unsafe --config /tmp/tmp-0b77_qy4/interface/underhanded-c/config.toml --pass unsafe --unsafe-remove-unused --unsafe-remove-no-mangle --unsafe-replace-pub --unsafe-remove-extern-c /tmp/tmp-0b77_qy4/interface/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/unexpand --config /tmp/tmp-0b77_qy4/unsafe/underhanded-c/config.toml --pass unexpand --unexpand-use-print /tmp/tmp-0b77_qy4/unsafe/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/split --config /tmp/tmp-0b77_qy4/unexpand/underhanded-c/config.toml --pass split /tmp/tmp-0b77_qy4/unexpand/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/bin --config /tmp/tmp-0b77_qy4/split/underhanded-c/config.toml --pass bin /tmp/tmp-0b77_qy4/split/underhanded-c
+
+$ cargo fix --workspace --all-targets --allow-no-vcs --allow-dirty
+    Updating crates.io index
+     Locking 1 package to latest compatible version
+ Downloading crates ...
+  Downloaded bytemuck v1.25.2
+   Compiling driver v0.0.0 (/tmp/tmp-0b77_qy4/bin/underhanded-c)
+    Checking bytemuck v1.25.2
+       Fixed src/luggage.rs (17 fixes)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.78s
+
+$ cargo check --workspace --all-targets
+   Compiling driver v0.0.0 (/tmp/tmp-0b77_qy4/bin/underhanded-c)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+$ cargo clippy --fix --workspace --all-targets --allow-no-vcs --allow-dirty
+   Compiling driver v0.0.0 (/tmp/tmp-0b77_qy4/bin/underhanded-c)
+       Fixed src/luggage.rs (18 fixes)
+       Fixed c_lib.rs (16 fixes)
+warning: casting raw pointers to the same type and constness is unnecessary (`*mut src::luggage::RoutingDirective` -> `*mut src::luggage::RoutingDirective`)
+  --> src/luggage.rs:15:9
+   |
+15 |         (*previous_directive).next_directive as *mut RoutingDirective;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `(*previous_directive).next_directive`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+   = note: `#[warn(clippy::unnecessary_cast)]` on by default
+
+warning: casting raw pointers to the same type and constness is unnecessary (`*mut src::luggage::RoutingDirective` -> `*mut src::luggage::RoutingDirective`)
+  --> src/luggage.rs:19:13
+   |
+19 |             next_directive as *mut RoutingDirective;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `next_directive`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+
+warning: casting raw pointers to the same type and constness is unnecessary (`*mut src::luggage::RoutingDirective` -> `*mut src::luggage::RoutingDirective`)
+  --> src/luggage.rs:21:13
+   |
+21 |             new_directive as *mut RoutingDirective;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `new_directive`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+
+warning: casting raw pointers to the same type and constness is unnecessary (`*mut src::luggage::RoutingDirective` -> `*mut src::luggage::RoutingDirective`)
+  --> src/luggage.rs:74:21
+   |
+74 |         directive = (*directive).next_directive as *mut RoutingDirective;
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `(*directive).next_directive`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+
+warning: casting raw pointers to the same type and constness is unnecessary (`*mut src::luggage::RoutingDirective` -> `*mut src::luggage::RoutingDirective`)
+   --> src/luggage.rs:175:29
+    |
+175 |       printMatchingDirectives(directive_list_head.next_directive as
+    |  _____________________________^
+176 | |             *mut RoutingDirective,
+    | |_________________________________^ help: try: `directive_list_head.next_directive`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+
+warning: `driver` (lib) generated 5 warnings
+warning: `driver` (lib test) generated 5 warnings (5 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+
+$ cargo fmt
+

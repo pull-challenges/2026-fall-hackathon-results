@@ -1,0 +1,35 @@
++ set -u
++ set -o pipefail
++ id
++ '[' -z http://litellm-proxy:4000/v1 ']'
++ echo CRISP_API_BASE=http://litellm-proxy:4000/v1
++ echo CRISP_API_MODEL=
++++ dirname /usr/c2rust_execution/c2rust_commands.sh
+++ cd /usr/c2rust_execution
+++ pwd
++ local_upload_py=/usr/c2rust_execution/local_upload.py
+++ cd /tmp/tmpu02aunsl
+++ pwd
++ export CRISP_LOG_DIR=/tmp/tmpu02aunsl
++ CRISP_LOG_DIR=/tmp/tmpu02aunsl
++ uv run --project /opt/tractor-crisp /opt/tractor-crisp/scripts/test_eval.py --no-git --relax-implicit-none /tmp/tmpzpw7jovs/endoh2_josh/test_case -- --llm-mode agent_rand_target --on-accept /usr/c2rust_execution/local_upload.py
+   Building crisp @ file:///opt/tractor-crisp
+      Built crisp @ file:///opt/tractor-crisp
+Uninstalled 1 package in 3ms
+Installed 1 package in 2ms
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
++ cd /tmp/tmpzpw7jovs/endoh2_josh/test_case
++ crisp checkout
++ cd translated_rust
++ cargo generate-lockfile
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
++ mkdir -p /tmp/tmpu02aunsl
++ mv -v translated_rust/Cargo.lock translated_rust/Cargo.toml translated_rust/build.rs translated_rust/c2rust-bin-prog.rs translated_rust/lib.rs translated_rust/rust-toolchain.toml translated_rust/src /tmp/tmpu02aunsl
++ mv -v crisp.toml /tmp/tmpu02aunsl
++ mv -v crisp-storage /tmp/tmpu02aunsl
++ [[ -n 0 ]]
++ [[ -n 0 ]]
++ chown -R 0:0 /tmp/tmpu02aunsl

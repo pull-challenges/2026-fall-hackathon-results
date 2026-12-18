@@ -1,0 +1,65 @@
+SAMPLE 1084 ANALYSIS
+====================
+
+Byte offset where first difference appears: 4338
+WAV header: 44 bytes
+Bytes per sample: 4 (stereo 16-bit)
+
+Sample number = (4338 - 44) / 4 = 1073.5
+
+This is approximately sample 1084 (rounding), or sample 1073 (exact).
+
+For sample i=1073:
+- In the main loop, we calculate audio based on the f[], O[], and K[] arrays
+- These arrays are populated through Phase 1 (G(0)) and Phase 2 (loop after G(0))
+- Phase 2 heavily uses random numbers: b=r%3000 for each i iteration
+
+POTENTIAL ROOT CAUSES FOR BYTE 4338 DIFFERENCE:
+
+1. RANDOM NUMBER CONSUMPTION MISMATCH
+   If the random sequence is off by even one rand() call in Phase 1,
+   ALL subsequent random numbers in Phase 2 and the main loop will be shifted.
+   This would cause differences starting from the first audio sample!
+   But the first 44 bytes (header) match, and first 4294 bytes (1062 samples) match.
+   So random sequence is correct up to sample 1062.
+
+2. FLOATING POINT ACCUMULATION ORDER IN PHASE 2
+   In Phase 2, for each i iteration:
+   I[k][j+b] += J[a][j]*pow(.63,i)
+   
+   If the ORDER of accumulation differs (Rust goes 0..15, C goes 15..1),
+   then floating point rounding differences could accumulate.
+   
+   Actually, the loop goes through different j values each time:
+   for(j=W[a];j--;...) I[k][j+b]+=...
+   
+   Different iteration order of i would process arrays in different orders,
+   which WOULD change the floating point result!
+
+3. BOUNDARY CONDITION AT SAMPLE 1084
+   Sample 1084 ≈ 1084/44100 ≈ 0.0246 seconds
+   At 44100Hz, sample 1084 is about 24.6ms into the audio
+   
+   The main loop has various periodic events:
+   if(i%(a=H*60)<1) - triggers every 60 seconds of audio
+   
+   At 1084 samples, this wouldn't trigger yet.
+   
+   But there might be other state-dependent issues.
+
+4. PHASE 2 LOOP ORDER MISMATCH
+   The C code does: for(i=15;i--;) { ... I[k][j+b] += J[a][j] * pow(.63, i); }
+   This accumulates with weights: pow(.63, 15), pow(.63, 14), ..., pow(.63, 1)
+   
+   The Rust code does: for i in 0..15 { ... I[k][j+b] += J[a][j] * pow(.63, i); }
+   This accumulates with weights: pow(.63, 0), pow(.63, 1), ..., pow(.63, 14)
+   
+   These are COMPLETELY DIFFERENT!
+   
+   pow(.63, 0) = 1.0
+   pow(.63, 15) ≈ 0.000019
+   
+   So Rust puts high weight on the first few iterations,
+   C puts high weight on the last few iterations!
+
+HYPOTHESIS: The Phase 2 loop order is the culprit!

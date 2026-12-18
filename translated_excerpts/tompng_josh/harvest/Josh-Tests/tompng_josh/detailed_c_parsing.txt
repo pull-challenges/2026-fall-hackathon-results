@@ -1,0 +1,44 @@
+C code (lines 27-31):
+
+27: if( !(c<0||c%a ||c>H*40))  {  // If music block condition
+28:     x=fmin(1,(H*45-c)*.1/H);a=o<m?-1:n[o-m];
+        b=j%(d=m*8)<m;
+        a=b?o<d?-1:n[o-d]:a;
+        a=a<0||(j%(m*4)<m&&!b?R<.5:R<.2)?r%5:a;
+
+29:     a=R<.1?a%5+5:a;    n[o++]=a;
+        b=(H*40-c)<8.*H*R;
+        d=j%m;
+        c=d*t%P;
+
+30:     if(c<3+((j/m/2^u)%4) || ((j+u)/m%2&&c>11)) {
+
+31:         if(b) O[0]+=x*R;
+           else if((O[a]+=x*R,c=d%3)&&(c=o-7-6*c)>=0)
+               O[n[c]]+=x*R;
+        }
+
+32:     O[0]+=.4*x*!d;
+    }
+
+Variables at line 31:
+- a: the note value (0-9 after all the modulo operations)
+- b: b_check (whether to modify O[0] or not)
+- x: x_fade
+- R: a fresh random number for EACH consumption
+- c: will be recomputed as d%3
+- d: j%m
+- o: counter that was just incremented
+- n[]: note array
+
+So line 31 says:
+if b is true:
+    O[0] += x * R;  // 1 random call
+else if the condition is true:
+    // Condition uses: (O[a] += x*R, c=d%3)
+    // This is a comma expression:
+    // 1. First: O[a] += x*R (1 random call) - a is the note value
+    // 2. Then: c = d%3
+    // Returns the value of c (which is d%3)
+    // Then: && (c = o - 7 - 6*c) >= 0
+    // Then if full condition is true: O[n[c]] += x*R (1 random call)

@@ -1,0 +1,358 @@
+/tmp/tmpbicxdwcy/underhanded-c/test_case/build /tmp/tmpbicxdwcy/underhanded-c/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpbicxdwcy/underhanded-c/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 64 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/luggage.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 1456 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 147 ms
+Preparation pass 3 (uniquify_built) took 32 ms
+xj-locate-joined-decls completed in 0.1 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_04_split_joined_decls/luggage.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 617
+Number of multi-declarator decl locs at user scope: 0
+Number of multi-declarator decl locations with global storage: 0
+Number of decl locations not yet handled: 0
+
+==========================
+Preparation pass 4 (split_joined_decls) took 193 ms
+Codehawk parsed project in 0.5 seconds
+Codehawk stderr:
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:214: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:251: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:268: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+/local_wrapper/tenjin/_local/xj-llvm/bin/../sysroot/usr/include/x86_64-linux-gnu/bits/floatn-common.h:285: Error: Invalid combination of type specifiers
+Error on A.TYPEDEF (GoblintCil__Errormsg.Error)
+16:11.26.709:chk:INFO: Parsed /tmp/xj-res/c_05_analyze_errno/luggage.i [CHC/cchcil/cCHXParseFile.ml:269]
+16:11.26.714:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+16:11.26.716:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/luggage' (result: 0) [CHC/cchcil/cCHXParseFile.ml:131]
+16:11.26.718:chk:INFO: Found 6 function(s) [CHC/cchcil/cCHXParseFile.ml:244]
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.718:chk:INFO: Decl: /tmp/xj-res/c_05_analyze_errno/luggage.c
+16:11.26.721:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.724:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/main' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.724:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/main/luggage_main_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.727:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/printMatchingDirectives' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.728:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/printMatchingDirectives/luggage_printMatchingDirectives_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.730:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/matches' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.730:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/matches/luggage_matches_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.732:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/superseded' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.733:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/superseded/luggage_superseded_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.735:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/supersedes' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.735:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/supersedes/luggage_supersedes_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.737:chk:INFO: System command 'mkdir' '/tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/addRoutingDirectiveToList' (result: 0) [CHC/cchcil/cCHXParseFile.ml:208]
+16:11.26.738:chk:INFO: Saved function file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/functions/addRoutingDirectiveToList/luggage_addRoutingDirectiveToList_cfun.xml [CHC/cchcil/cCHXParseFile.ml:229]
+16:11.26.738:chk:INFO: Saved 6 function(s) [CHC/cchcil/cCHXParseFile.ml:257]
+16:11.26.738:chk:INFO: Saving cfile /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/luggage_cfile.xml [CHC/cchcil/cCHXParseFile.ml:180]
+16:11.26.738:chk:INFO: Saving dictionary file /tmp/xj-res/c_05_analyze_errno/errno_analysis.cch/a/luggage/luggage_cdict.xml [CHC/cchcil/cCHXParseFile.ml:197]
+[chkc] exitcode: 0
+
+Codehawk analyzed project in 1.3 seconds
+Codehawk stderr:
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+
+Generate-and-check: result: 0
+[chkc] exitcode: 0
+
+Preparation pass 5 (analyze_errno) took 1850 ms
+Collected declarations after preprocessing: 1 TUs
+Preparation pass 6 (expand_preprocessor) took 261 ms
+xj-localize-errno will run as errno analysis proved safety
+xj-localize-errno completed in 0.0 seconds
+xj-localize-errno stderr:
+
+Preparation pass 7 (localize_errno) took 76 ms
+xj-prepare-unionbitcasts completed in 0.0 seconds
+xj-prepare-unionbitcasts stderr:
+[SUMMARY] /tmp/xj-res/c_08_convert_union_bitcasts/luggage.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+
+Preparation pass 8 (convert_union_bitcasts) took 88 ms
+xj-prepare-pointertransform completed in 0.1 seconds
+xj-prepare-pointertransform stderr:
+[SUMMARY] /tmp/xj-res/c_09_pointertransform/luggage.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+
+Preparation pass 9 (pointertransform) took 127 ms
+Preparation pass 10 (uniquify_statics) took 118 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_11_run_cclzyerpp_analysis/luggage.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-c', '/tmp/xj-res/c_11_run_cclzyerpp_analysis/luggage.nolines.i'], output='CMakeFiles/driver.dir/luggage.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/luggage.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/luggage.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/luggage.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/luggage.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/luggage.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/luggage.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-o',
+                                         'driver'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/luggage.c.o'],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+cached  signature: ['c824e6c9c6c1a0c99513694a53f0add08866ff7c64ee5bca73ee24554a81c926', 'rev-5a807b90f', '--datalog-analysis=unification', '--debug-datalog=false', '--context-sensitivity=insensitive', '--entrypoints=library', '--internalize-globals']
+current signature: ['5010f438ae3230aed719d3956222ef68855a2147b3ff9adcda6798089d5133b7', 'rev-5a807b90f', '--datalog-analysis=unification', '--debug-datalog=false', '--context-sensitivity=insensitive', '--entrypoints=library', '--internalize-globals']
+Bitcode differs from cached cclyzer++ results; recomputing analysis...
+Running cclyzer++ analysis, this can take a while for larger programs...
+. (0.30 s)
+Preparation pass 11 (run_cclzyerpp_analysis) took 684 ms
+calling localize_mutable_globals_phase1()...
+xj-find-fn-ptr-decls completed in 0.0 seconds
+xj-find-fn-ptr-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_12_localize_mutable_globals/luggage.nolines.i
+
+==========================
+xj-find-fn-ptr-decls stdout:
+==========================
+{
+"modified_fn_ptr_type_locs": {
+}
+,
+"modified_fn_ptr_typedef_uses": {
+}
+,
+"fn_ptr_typedef_decls": {
+"/tmp/xj-res/c_12_localize_mutable_globals/luggage.nolines.i":
+[{ "name": "__compar_fn_t", "def_start_offset": 26640, "decl_post_offset": 26698, "name_offset": 26654, "lparen_offset": 26669, "rparen_offset": 26696 }]}
+,
+"unmod_fn_occ_wrappers": {
+}
+,
+"higher_order_potentially_modified_fn_ptr_type_locs": {
+}
+,
+"var_decl_fn_ptr_arg_lparen_locs": {
+}
+,
+"globals_without_initializers": ["stdout", "sys_nerr", "stdin", "stderr", "sys_errlist"]}
+==========================
+ineligible_lifting: []
+mutated_globals: []
+escaped_globals: []
+  collect_cursors_by_loc took 0.014 seconds
+phase1, cloning typedef-backed function pointer types
+phase1, renaming typedef-backed function pointer use sites
+phase1, adding rewrites for modified_fn_ptr_type_locs
+phase1, adding rewrites for unmod_fn_occ_wrappers
+phase1, adding rewrites for  nonmain_tissue_function_cursors
+phase1, adding rewrites for placeholder-for-xjg
+phase1, finding main()
+phase1, replicating type modifications across TUs
+phase1, appplying rewrites
+... localize_mutable_globals_phase1() done, elapsed: 0.1
+No liftable mutated globals found; skipping further localization steps.
+Preparation pass 12 (localize_mutable_globals) took 172 ms
+Found build target: BuildTarget(key='driver', type=<TargetType.EXECUTABLE: 'executable'>, stem_not_unique='driver')
+@@@@@@@@@@@@@@@@@@@@ targets.py Link info for driver : {'inputs': ['CMakeFiles/driver.dir/luggage.c.o'], 'c_files': [], 'libs': [], 'lib_dirs': [], 'type': 'exe'}
+Running upstream c2rust translation...
+Running Tenjin's c2rust translation...
+Improvement pass 1 synsub took 154 ms (then cleanup took another 0 ms)
+
+
+
+Improvement pass 2 lift-call-args took 6401 ms (then cleanup took another 489 ms)
+
+
+
+Improvement pass 3 fmt took 162 ms (then cleanup took another 284 ms)
+
+
+
+Improvement pass 4 fix took 327 ms (then cleanup took another 228 ms)
+
+
+
+Improvement pass 5 trimdead took 526 ms (then cleanup took another 352 ms)
+
+
+
+Improvement pass 6 ununsafe took 1438 ms (then cleanup took another 207 ms)
+
+
+
+Improvement pass 7 fix took 241 ms (then cleanup took another 140 ms)
+
+
+
+TENJIN: Trivial numeric cast removal: Ran cargo clippy+check 2+1 times, with 0 failures.
+TENJIN: Trivial numeric cast removal: Removed 21 casts.
+Improvement pass 8 trivial-numeric-casts took 827 ms (then cleanup took another 159 ms)
+
+
+
+Improvement pass 9 clippy-fix took 446 ms (then cleanup took another 310 ms)
+
+
+
+Improvement pass 10 clippy-whiteout-no-effect-paths took 386 ms (then cleanup took another 308 ms)
+
+
+
+TENJIN WARNING: cargo check failed after trimming   unused_assignments, in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming   unused_mut, in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming   unused_mut in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming #![feature(extern_types)] in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming #![allow(dead_code)] in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming #![allow(unused_mut)] in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming #![allow(mutable_transmutes)] in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming #![allow(unused_assignments)] in /tmp/xj-res/11_trim-allows restoring original content.
+Improvement pass 11 trim-allows took 2314 ms (then cleanup took another 202 ms)
+
+
+
+Improvement pass 12 fmt took 174 ms (then cleanup took another 283 ms)
+
+
+
+Translation finished.
+Collecting static code quality measurements...
+Error running clippy:
+ warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /tmp/xj-res/vanilla_c2rust/driver/Cargo.toml
+workspace: /tmp/xj-res/vanilla_c2rust/Cargo.toml
+warning: virtual workspace defaulting to `resolver = "1"` despite one or more workspace members being on edition 2021 which implies `resolver = "2"`
+  |
+  = note: to keep the current resolver, specify `workspace.resolver = "1"` in the workspace root's manifest
+  = note: to use the edition 2021 resolver, specify `workspace.resolver = "2"` in the workspace root's manifest
+  = note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions
+   Compiling driver v0.0.0 (/tmp/xj-res/vanilla_c2rust/driver)
+error: could not compile `driver` (bin "driver") due to 1 previous error; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `driver` (bin "luggage_nolines") due to 1 previous error; 1 warning emitted
+
+Rustc error found for /tmp/xj-res/vanilla_c2rust:
+ {'rendered': 'error[E0601]: `main` function not found in crate `driver`\n --> driver/lib.rs:8:24\n  |\n8 | #![feature(raw_ref_op)]\n  |                        ^ consider adding a `main` function to `driver/lib.rs`\n\n', '$message_type': 'diagnostic', 'children': [], 'level': 'error', 'message': '`main` function not found in crate `driver`', 'spans': [{'byte_end': 214, 'byte_start': 214, 'column_end': 24, 'column_start': 24, 'expansion': None, 'file_name': 'driver/lib.rs', 'is_primary': True, 'label': 'consider adding a `main` function to `driver/lib.rs`', 'line_end': 8, 'line_start': 8, 'suggested_replacement': None, 'suggestion_applicability': None, 'text': [{'highlight_end': 24, 'highlight_start': 24, 'text': '#![feature(raw_ref_op)]'}]}], 'code': {'code': 'E0601', 'explanation': 'No `main` function was found in a binary crate.\n\nTo fix this error, add a `main` function:\n\n```\nfn main() {\n    // Your program will start here.\n    println!("Hello world!");\n}\n```\n\nIf you don\'t know the basics of Rust, you can look at the\n[Rust Book][rust-book] to get started.\n\n[rust-book]: https://doc.rust-lang.org/book/\n'}}
+Rustc error found for /tmp/xj-res/vanilla_c2rust:
+ {'rendered': 'error[E0432]: unresolved import `driver`\n  --> driver/src/luggage_nolines.rs:11:5\n   |\n11 | use ::driver;\n   |     ^^^^^^^^ no external crate `driver`\n\n', '$message_type': 'diagnostic', 'children': [], 'level': 'error', 'message': 'unresolved import `driver`', 'spans': [{'byte_end': 216, 'byte_start': 208, 'column_end': 13, 'column_start': 5, 'expansion': None, 'file_name': 'driver/src/luggage_nolines.rs', 'is_primary': True, 'label': 'no external crate `driver`', 'line_end': 11, 'line_start': 11, 'suggested_replacement': None, 'suggestion_applicability': None, 'text': [{'highlight_end': 13, 'highlight_start': 5, 'text': 'use ::driver;'}]}], 'code': {'code': 'E0432', 'explanation': "An import was unresolved.\n\nErroneous code example:\n\n```compile_fail,E0432\nuse something::Foo; // error: unresolved import `something::Foo`.\n```\n\nIn Rust 2015, paths in `use` statements are relative to the crate root. To\nimport items relative to the current and parent modules, use the `self::` and\n`super::` prefixes, respectively.\n\nIn Rust 2018 or later, paths in `use` statements are relative to the current\nmodule unless they begin with the name of a crate or a literal `crate::`, in\nwhich case they start from the crate root. As in Rust 2015 code, the `self::`\nand `super::` prefixes refer to the current and parent modules respectively.\n\nAlso verify that you didn't misspell the import name and that the import exists\nin the module from where you tried to import it. Example:\n\n```\nuse self::something::Foo; // Ok.\n\nmod something {\n    pub struct Foo;\n}\n# fn main() {}\n```\n\nIf you tried to use a module from an external crate and are using Rust 2015,\nyou may have missed the `extern crate` declaration (which is usually placed in\nthe crate root):\n\n```edition2015\nextern crate core; // Required to use the `core` crate in Rust 2015.\n\nuse core::any;\n# fn main() {}\n```\n\nSince Rust 2018 the `extern crate` declaration is not required and\nyou can instead just `use` it:\n\n```edition2018\nuse core::any; // No extern crate required in Rust 2018.\n# fn main() {}\n```\n"}}
+Baseline from upstream c2rust:
+{'clippy_lints': 0,
+ 'files_count': 3,
+ 'nonempty_lines_count': 321,
+ 'rustc_errors': 3,
+ 'rustc_warnings': 2,
+ 'total_fns_count': 12,
+ 'total_unsafe_fns_count': 6,
+ 'total_unsafe_fns_ratio': 0.5}
+Tenjin's initial, un-improved Rust output:
+{'clippy_lints': 23,
+ 'files_count': 3,
+ 'nonempty_lines_count': 350,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 12,
+ 'total_unsafe_fns_count': 6,
+ 'total_unsafe_fns_ratio': 0.5}
+Tenjin's final, improved Rust output:
+{'clippy_lints': 8,
+ 'files_count': 3,
+ 'nonempty_lines_count': 284,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 11,
+ 'total_unsafe_fns_count': 6,
+ 'total_unsafe_fns_ratio': 0.545}
+/tmp/driver /tmp/tmpbicxdwcy/underhanded-c/test_case/build /tmp/tmpbicxdwcy/underhanded-c/test_case

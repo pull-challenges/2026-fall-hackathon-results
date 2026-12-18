@@ -1,0 +1,21 @@
+[package]
+name = "_endoh2_josh"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata]
+original_target_name = "_endoh2_josh"
+description = "Rust translation of endoh2_josh: obfuscated C ASCII art generator with ANSI colors"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+# No external dependencies needed; uses only std library
+
+[profile.release]
+opt-level = 3
+lto = true
+
+[workspace]

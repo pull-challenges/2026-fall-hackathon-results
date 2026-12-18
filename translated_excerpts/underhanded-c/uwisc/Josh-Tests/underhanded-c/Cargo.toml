@@ -1,0 +1,15 @@
+[package]
+name = "_underhanded_c"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata]
+original_target_name = "_underhanded_c"
+
+[[bin]]
+name = "driver"
+path = "src/main.rs"
+
+[dependencies]
+
+[workspace]

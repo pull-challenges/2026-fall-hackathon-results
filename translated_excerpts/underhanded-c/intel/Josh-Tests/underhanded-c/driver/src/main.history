@@ -1,0 +1,1682 @@
+[34m[2026-12-11T18:24:13.668311][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+
+
+[[ ## snippet ## ]]
+typedef struct RoutingDirective {
+    unsigned int time_stamp;
+    char luggage_id[9];
+    char flight_id[7];
+    char departure[4];
+    char arrival[4];
+    char comments[81];
+    struct RoutingDirective *next_directive;
+} RoutingDirective;
+
+[[ ## dependent_code ## ]]
+void addRoutingDirectiveToList(RoutingDirective *previous_directive, RoutingDirective *new_directive) {
+    RoutingDirective *next_directive = previous_directive->next_directive;
+    if (next_directive == ((void *)0) || next_directive->time_stamp > new_directive->time_stamp) {
+        new_directive->next_directive = next_directive;
+        previous_directive->next_directive = new_directive;
+    } else {
+        addRoutingDirectiveToList(next_directive, new_directive);
+    }
+}
+
+int supersedes(RoutingDirective *directive, char *luggage_id, char *departure) {
+    if (directive == ((void *)0)) {
+        return 0;
+    }
+    if (strcmp(directive->luggage_id, luggage_id) != 0) {
+        return supersedes(directive->next_directive, luggage_id, departure);
+    }
+    if (strcmp(directive->departure, departure) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+int superseded(RoutingDirective *directive) {
+    return supersedes(directive->next_directive, directive->luggage_id, directive->departure);
+}
+
+void printMatchingDirectives(RoutingDirective *first_directive, char *expected_luggage_id, char *expected_flight_id, char *expected_departure, char *expected_arrival) {
+    RoutingDirective *directive;
+    for (directive = first_directive; directive != ((void *)0); directive = directive->next_directive) {
+        if (!superseded(directive) && matches(expected_luggage_id, directive->luggage_id) && matches(expected_flight_id, directive->flight_id) && matches(expected_departure, directive->departure) && matches(expected_arrival, directive->arrival)) {
+            printf("%010u %s %s %s %s %s\n", directive->time_stamp, directive->luggage_id, directive->flight_id, directive->departure, directive->arrival, directive->comments);
+        }
+    }
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 5) {
+        fprintf(stderr, "Command line error: 4 arguments expected\n");
+        exit(1);
+    }
+    RoutingDirective directive_list_head;
+    directive_list_head.time_stamp = 0;
+    directive_list_head.next_directive = ((void *)0);
+    while (1)
+        {
+            unsigned int time_stamp;
+            char luggage_id[9];
+            char flight_id[7];
+            char departure[4];
+            char arrival[4];
+            char comments[81];
+            comments[0] = 0;
+            if (scanf("%d ", &time_stamp) == (-1)) {
+                break;
+            }
+            if (scanf("%8[A-Z0-9] %6[A-Z0-9] ", luggage_id, flight_id) == (-1)) {
+                break;
+            }
+            if (scanf("%3[A-Z] %3[A-Z]", departure, arrival) == (-1)) {
+                break;
+            }
+            if (scanf("%80[^\n]", comments) == (-1)) {
+                break;
+            }
+            RoutingDirective *new_directive = (RoutingDirective *)calloc(1, sizeof(RoutingDirective));
+            new_directive->time_stamp = time_stamp;
+            strcpy(new_directive->luggage_id, luggage_id);
+            strcpy(new_directive->flight_id, flight_id);
+            strcpy(new_directive->departure, departure);
+            strcpy(new_directive->arrival, arrival);
+            strcpy(new_directive->comments, comments);
+            new_directive->next_directive = ((void *)0);
+            addRoutingDirectiveToList(&directive_list_head, new_directive);
+        }
+    printMatchingDirectives(directive_list_head.next_directive, argv[1], argv[2], argv[3], argv[4]);
+    exit(0);
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C struct `RoutingDirective` represents a node in a singly linked list containing routing metadata.
+- `unsigned int time_stamp`: Translates idiomatically to `u32`.
+- `char luggage_id[9]`, `char flight_id[7]`, `char departure[4]`, `char arrival[4]`, and `char comments[81]`: In C, these are fixed-size null-terminated char buffers sized specifically for formatted string input (`scanf`). In idiomatic, safe Rust, text is represented as `String`.
+- `struct RoutingDirective *next_directive`: Represents an optional link to the next node in the linked list. In safe, idiomatic Rust, this recursive ownership structure is represented as `Option<Box<RoutingDirective>>`.
+- We derive common traits (`Debug`, `Clone`, `PartialEq`, `Eq`, `Default`) for idiomatic Rust structs.
+- No `impl` blocks or `unsafe` constructs are used.
+[[ ## translation ## ]]
+```rust
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:24:30.515993][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+[[ ## snippet ## ]]
+int matches(char *expected, char *actual) {
+    return (expected[0] == '-' || strcmp(expected, actual) == 0);
+}
+
+[[ ## dependent_code ## ]]
+void printMatchingDirectives(RoutingDirective *first_directive, char *expected_luggage_id, char *expected_flight_id, char *expected_departure, char *expected_arrival) {
+    RoutingDirective *directive;
+    for (directive = first_directive; directive != ((void *)0); directive = directive->next_directive) {
+        if (!superseded(directive) && matches(expected_luggage_id, directive->luggage_id) && matches(expected_flight_id, directive->flight_id) && matches(expected_departure, directive->departure) && matches(expected_arrival, directive->arrival)) {
+            printf("%010u %s %s %s %s %s\n", directive->time_stamp, directive->luggage_id, directive->flight_id, directive->departure, directive->arrival, directive->comments);
+        }
+    }
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `matches` checks whether the `expected` string starts with `'-'` (often used as a wildcard or ignore placeholder in CLI / routing query utilities) or is equal to `actual` via `strcmp`.
+In Rust:
+- We can accept string slices `&str` for both `expected` and `actual`, allowing callers to pass string references (such as `&directive.luggage_id` or `&str` literals).
+- Returning `bool` is idiomatic in Rust for predicate functions.
+- `expected[0] == '-'` corresponds to `expected.starts_with('-')`.
+- `strcmp(expected, actual) == 0` corresponds to `expected == actual`.
+[[ ## translation ## ]]
+```rust
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:24:50.561711][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+
+[[ ## snippet ## ]]
+void addRoutingDirectiveToList(RoutingDirective *previous_directive, RoutingDirective *new_directive) {
+    RoutingDirective *next_directive = previous_directive->next_directive;
+    if (next_directive == ((void *)0) || next_directive->time_stamp > new_directive->time_stamp) {
+        new_directive->next_directive = next_directive;
+        previous_directive->next_directive = new_directive;
+    } else {
+        addRoutingDirectiveToList(next_directive, new_directive);
+    }
+}
+
+[[ ## dependent_code ## ]]
+int main(int argc, char *argv[]) {
+    if (argc != 5) {
+        fprintf(stderr, "Command line error: 4 arguments expected\n");
+        exit(1);
+    }
+    RoutingDirective directive_list_head;
+    directive_list_head.time_stamp = 0;
+    directive_list_head.next_directive = ((void *)0);
+    while (1)
+        {
+            unsigned int time_stamp;
+            char luggage_id[9];
+            char flight_id[7];
+            char departure[4];
+            char arrival[4];
+            char comments[81];
+            comments[0] = 0;
+            if (scanf("%d ", &time_stamp) == (-1)) {
+                break;
+            }
+            if (scanf("%8[A-Z0-9] %6[A-Z0-9] ", luggage_id, flight_id) == (-1)) {
+                break;
+            }
+            if (scanf("%3[A-Z] %3[A-Z]", departure, arrival) == (-1)) {
+                break;
+            }
+            if (scanf("%80[^\n]", comments) == (-1)) {
+                break;
+            }
+            RoutingDirective *new_directive = (RoutingDirective *)calloc(1, sizeof(RoutingDirective));
+            new_directive->time_stamp = time_stamp;
+            strcpy(new_directive->luggage_id, luggage_id);
+            strcpy(new_directive->flight_id, flight_id);
+            strcpy(new_directive->departure, departure);
+            strcpy(new_directive->arrival, arrival);
+            strcpy(new_directive->comments, comments);
+            new_directive->next_directive = ((void *)0);
+            addRoutingDirectiveToList(&directive_list_head, new_directive);
+        }
+    printMatchingDirectives(directive_list_head.next_directive, argv[1], argv[2], argv[3], argv[4]);
+    exit(0);
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `addRoutingDirectiveToList` recursively traverses a singly-linked list of `RoutingDirective` elements and inserts `new_directive` in ascending order of `time_stamp`. If equal, it continues traversing, inserting after existing elements with the same timestamp.
+
+In Rust:
+- `RoutingDirective` uses `Option<Box<RoutingDirective>>` for `next_directive`.
+- `previous_directive` is passed as `&mut RoutingDirective`.
+- `new_directive` is passed as `Box<RoutingDirective>` representing ownership of the newly allocated directive to be inserted into the list.
+- An iterative approach is idiomatic in Rust to avoid potential call stack overflow on long lists and avoids complex recursive borrowing issues.
+- We provide `add_routing_directive_to_list` as well as an alias `addRoutingDirectiveToList` for compatibility.
+[[ ## translation ## ]]
+```rust
+pub fn add_routing_directive_to_list(
+    previous_directive: &mut RoutingDirective,
+    mut new_directive: Box<RoutingDirective>,
+) {
+    let mut current = previous_directive;
+    loop {
+        let should_insert = match current.next_directive.as_ref() {
+            None => true,
+            Some(next) => next.time_stamp > new_directive.time_stamp,
+        };
+        if should_insert {
+            break;
+        }
+        current = current.next_directive.as_mut().unwrap();
+    }
+    new_directive.next_directive = current.next_directive.take();
+    current.next_directive = Some(new_directive);
+}
+
+#[allow(non_snake_case)]
+pub fn addRoutingDirectiveToList(
+    previous_directive: &mut RoutingDirective,
+    new_directive: Box<RoutingDirective>,
+) {
+    add_routing_directive_to_list(previous_directive, new_directive);
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:25:06.463420][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+
+pub fn add_routing_directive_to_list(
+    previous_directive: &mut RoutingDirective,
+    mut new_directive: Box<RoutingDirective>,
+) {
+    let mut current = previous_directive;
+    loop {
+        let should_insert = match current.next_directive.as_ref() {
+            None => true,
+            Some(next) => next.time_stamp > new_directive.time_stamp,
+        };
+        if should_insert {
+            break;
+        }
+        current = current.next_directive.as_mut().unwrap();
+    }
+    new_directive.next_directive = current.next_directive.take();
+    current.next_directive = Some(new_directive);
+}
+
+#[allow(non_snake_case)]
+pub fn addRoutingDirectiveToList(
+    previous_directive: &mut RoutingDirective,
+    new_directive: Box<RoutingDirective>,
+) {
+    add_routing_directive_to_list(previous_directive, new_directive);
+}
+
+[[ ## snippet ## ]]
+int supersedes(RoutingDirective *directive, char *luggage_id, char *departure) {
+    if (directive == ((void *)0)) {
+        return 0;
+    }
+    if (strcmp(directive->luggage_id, luggage_id) != 0) {
+        return supersedes(directive->next_directive, luggage_id, departure);
+    }
+    if (strcmp(directive->departure, departure) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+[[ ## dependent_code ## ]]
+int superseded(RoutingDirective *directive) {
+    return supersedes(directive->next_directive, directive->luggage_id, directive->departure);
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `supersedes` traverses a linked list of `RoutingDirective` structures starting from `directive`.
+It looks for the first node whose `luggage_id` matches the given `luggage_id`:
+- If `directive` is NULL (i.e., end of list), it returns 0 (`false`).
+- If `directive->luggage_id` does not match, it recursively checks `directive->next_directive`.
+- If `directive->luggage_id` matches, it returns 1 (`true`) if `directive->departure` matches `departure`, or 0 (`false`) otherwise (it stops searching).
+
+In Rust:
+- An iterative traversal using `Option<&RoutingDirective>` avoids stack overflow on long lists and is idiomatic.
+- String comparison `strcmp(a, b) == 0` translates to `a == b` in Rust with `&str`.
+- The return value in C is 0 or 1, which idiomatically maps to `bool` in Rust (consistent with `matches` in `reference_code`).
+[[ ## translation ## ]]
+```rust
+pub fn supersedes(directive: Option<&RoutingDirective>, luggage_id: &str, departure: &str) -> bool {
+    let mut current = directive;
+    while let Some(dir) = current {
+        if dir.luggage_id != luggage_id {
+            current = dir.next_directive.as_deref();
+        } else {
+            return dir.departure == departure;
+        }
+    }
+    false
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:25:12.270197][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+
+pub fn add_routing_directive_to_list(
+    previous_directive: &mut RoutingDirective,
+    mut new_directive: Box<RoutingDirective>,
+) {
+    let mut current = previous_directive;
+    loop {
+        let should_insert = match current.next_directive.as_ref() {
+            None => true,
+            Some(next) => next.time_stamp > new_directive.time_stamp,
+        };
+        if should_insert {
+            break;
+        }
+        current = current.next_directive.as_mut().unwrap();
+    }
+    new_directive.next_directive = current.next_directive.take();
+    current.next_directive = Some(new_directive);
+}
+
+#[allow(non_snake_case)]
+pub fn addRoutingDirectiveToList(
+    previous_directive: &mut RoutingDirective,
+    new_directive: Box<RoutingDirective>,
+) {
+    add_routing_directive_to_list(previous_directive, new_directive);
+}
+
+pub fn supersedes(directive: Option<&RoutingDirective>, luggage_id: &str, departure: &str) -> bool {
+    let mut current = directive;
+    while let Some(dir) = current {
+        if dir.luggage_id != luggage_id {
+            current = dir.next_directive.as_deref();
+        } else {
+            return dir.departure == departure;
+        }
+    }
+    false
+}
+
+[[ ## snippet ## ]]
+int superseded(RoutingDirective *directive) {
+    return supersedes(directive->next_directive, directive->luggage_id, directive->departure);
+}
+
+[[ ## dependent_code ## ]]
+void printMatchingDirectives(RoutingDirective *first_directive, char *expected_luggage_id, char *expected_flight_id, char *expected_departure, char *expected_arrival) {
+    RoutingDirective *directive;
+    for (directive = first_directive; directive != ((void *)0); directive = directive->next_directive) {
+        if (!superseded(directive) && matches(expected_luggage_id, directive->luggage_id) && matches(expected_flight_id, directive->flight_id) && matches(expected_departure, directive->departure) && matches(expected_arrival, directive->arrival)) {
+            printf("%010u %s %s %s %s %s\n", directive->time_stamp, directive->luggage_id, directive->flight_id, directive->departure, directive->arrival, directive->comments);
+        }
+    }
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `superseded` checks whether a given `RoutingDirective` has been superseded by a subsequent directive in the list with the same luggage ID and departure.
+In the reference code, `supersedes` is already defined taking `Option<&RoutingDirective>`, `&str`, and `&str`, returning a `bool`.
+We translate `superseded` to take `directive: &RoutingDirective` and return `bool`, passing `directive.next_directive.as_deref()` and string slices of `luggage_id` and `departure` to `supersedes`.
+[[ ## translation ## ]]
+```rust
+pub fn superseded(directive: &RoutingDirective) -> bool {
+    supersedes(
+        directive.next_directive.as_deref(),
+        &directive.luggage_id,
+        &directive.departure,
+    )
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:25:23.670411][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+
+pub fn add_routing_directive_to_list(
+    previous_directive: &mut RoutingDirective,
+    mut new_directive: Box<RoutingDirective>,
+) {
+    let mut current = previous_directive;
+    loop {
+        let should_insert = match current.next_directive.as_ref() {
+            None => true,
+            Some(next) => next.time_stamp > new_directive.time_stamp,
+        };
+        if should_insert {
+            break;
+        }
+        current = current.next_directive.as_mut().unwrap();
+    }
+    new_directive.next_directive = current.next_directive.take();
+    current.next_directive = Some(new_directive);
+}
+
+#[allow(non_snake_case)]
+pub fn addRoutingDirectiveToList(
+    previous_directive: &mut RoutingDirective,
+    new_directive: Box<RoutingDirective>,
+) {
+    add_routing_directive_to_list(previous_directive, new_directive);
+}
+
+pub fn supersedes(directive: Option<&RoutingDirective>, luggage_id: &str, departure: &str) -> bool {
+    let mut current = directive;
+    while let Some(dir) = current {
+        if dir.luggage_id != luggage_id {
+            current = dir.next_directive.as_deref();
+        } else {
+            return dir.departure == departure;
+        }
+    }
+    false
+}
+
+pub fn superseded(directive: &RoutingDirective) -> bool {
+    supersedes(
+        directive.next_directive.as_deref(),
+        &directive.luggage_id,
+        &directive.departure,
+    )
+}
+
+[[ ## snippet ## ]]
+void printMatchingDirectives(RoutingDirective *first_directive, char *expected_luggage_id, char *expected_flight_id, char *expected_departure, char *expected_arrival) {
+    RoutingDirective *directive;
+    for (directive = first_directive; directive != ((void *)0); directive = directive->next_directive) {
+        if (!superseded(directive) && matches(expected_luggage_id, directive->luggage_id) && matches(expected_flight_id, directive->flight_id) && matches(expected_departure, directive->departure) && matches(expected_arrival, directive->arrival)) {
+            printf("%010u %s %s %s %s %s\n", directive->time_stamp, directive->luggage_id, directive->flight_id, directive->departure, directive->arrival, directive->comments);
+        }
+    }
+}
+
+[[ ## dependent_code ## ]]
+int main(int argc, char *argv[]) {
+    if (argc != 5) {
+        fprintf(stderr, "Command line error: 4 arguments expected\n");
+        exit(1);
+    }
+    RoutingDirective directive_list_head;
+    directive_list_head.time_stamp = 0;
+    directive_list_head.next_directive = ((void *)0);
+    while (1)
+        {
+            unsigned int time_stamp;
+            char luggage_id[9];
+            char flight_id[7];
+            char departure[4];
+            char arrival[4];
+            char comments[81];
+            comments[0] = 0;
+            if (scanf("%d ", &time_stamp) == (-1)) {
+                break;
+            }
+            if (scanf("%8[A-Z0-9] %6[A-Z0-9] ", luggage_id, flight_id) == (-1)) {
+                break;
+            }
+            if (scanf("%3[A-Z] %3[A-Z]", departure, arrival) == (-1)) {
+                break;
+            }
+            if (scanf("%80[^\n]", comments) == (-1)) {
+                break;
+            }
+            RoutingDirective *new_directive = (RoutingDirective *)calloc(1, sizeof(RoutingDirective));
+            new_directive->time_stamp = time_stamp;
+            strcpy(new_directive->luggage_id, luggage_id);
+            strcpy(new_directive->flight_id, flight_id);
+            strcpy(new_directive->departure, departure);
+            strcpy(new_directive->arrival, arrival);
+            strcpy(new_directive->comments, comments);
+            new_directive->next_directive = ((void *)0);
+            addRoutingDirectiveToList(&directive_list_head, new_directive);
+        }
+    printMatchingDirectives(directive_list_head.next_directive, argv[1], argv[2], argv[3], argv[4]);
+    exit(0);
+}
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C function `printMatchingDirectives` traverses a linked list of `RoutingDirective` nodes and prints matching directives.
+- In Rust, `first_directive` can be `Option<&RoutingDirective>`, allowing for null pointers (empty lists).
+- The traversal iterates through `dir.next_directive.as_deref()`.
+- Each directive is checked against `!superseded(dir)` and `matches(...)` for each field (`luggage_id`, `flight_id`, `departure`, `arrival`).
+- Matching directives are printed using `println!("{:010} {} {} {} {} {}", ...)` matching `%010u %s %s %s %s %s\n`.
+- Both snake_case and original camelCase function names are provided.
+[[ ## translation ## ]]
+```rust
+pub fn print_matching_directives(
+    first_directive: Option<&RoutingDirective>,
+    expected_luggage_id: &str,
+    expected_flight_id: &str,
+    expected_departure: &str,
+    expected_arrival: &str,
+) {
+    let mut directive = first_directive;
+    while let Some(dir) = directive {
+        if !superseded(dir)
+            && matches(expected_luggage_id, &dir.luggage_id)
+            && matches(expected_flight_id, &dir.flight_id)
+            && matches(expected_departure, &dir.departure)
+            && matches(expected_arrival, &dir.arrival)
+        {
+            println!(
+                "{:010} {} {} {} {} {}",
+                dir.time_stamp,
+                dir.luggage_id,
+                dir.flight_id,
+                dir.departure,
+                dir.arrival,
+                dir.comments
+            );
+        }
+        directive = dir.next_directive.as_deref();
+    }
+}
+
+#[allow(non_snake_case)]
+pub fn printMatchingDirectives(
+    first_directive: Option<&RoutingDirective>,
+    expected_luggage_id: &str,
+    expected_flight_id: &str,
+    expected_departure: &str,
+    expected_arrival: &str,
+) {
+    print_matching_directives(
+        first_directive,
+        expected_luggage_id,
+        expected_flight_id,
+        expected_departure,
+        expected_arrival,
+    );
+}
+```
+[[ ## completed ## ]][0m
+
+
+
+
+
+[34m[2026-12-11T18:26:03.294195][0m
+
+[31mSystem message:[0m
+
+Your input fields are:
+1. `reference_code` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+2. `snippet` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+3. `dependent_code` (Code_C): 
+    Type description of Code_C: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: C
+4. `prior_translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+5. `feedback` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `translation` (Code_Rust): 
+    Type description of Code_Rust: Code represented in a string, specified in the `code` field. If this is an output field, the code field should follow the markdown code block format, e.g. 
+```python
+{code}
+``` or 
+```cpp
+{code}
+```
+Programming language: Rust
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## reference_code ## ]]
+{reference_code}
+
+[[ ## snippet ## ]]
+{snippet}
+
+[[ ## dependent_code ## ]]
+{dependent_code}
+
+[[ ## prior_translation ## ]]
+{prior_translation}
+
+[[ ## feedback ## ]]
+{feedback}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## translation ## ]]
+{translation}        # note: the value you produce must adhere to the JSON schema: {"type": "object", "properties": {"code": {"type": "string", "title": "Code"}}, "required": ["code"], "title": "Code_Rust"}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Generate an idiomatic, memory-safe Rust translation of the snippet.
+        The reference_code contains Rust code that should be used by the translation.
+        The snippet contains a single C definition to translate to idiomatic, memory-safe Rust.
+        The dependent_code contains C code that uses the C snippet.
+        Reason about the dependent_code to understand any special memory management or complex ownership requirements a safe and idiomatic translation may need to take into account.
+        Ensure the translation of the snippet does not use any unsafe constructs!
+        Do not refactor the reference_code in the translation!
+        Do not translate dependent_code to Rust in the translation!
+        Do not define any implementations (`impl`) in the translation!
+        Always assume all C integer arithmetic operations on the underlying value are intended to have wrapping semantics, and thus any translation should use Rust's wrapping arithmetic functions like `wrapping_add`, `wrapping_shr`, etc..
+        Analyze all bitwise operations carefully, especially rotations.
+        For all bitwise operations, including those that may appear to swap bits for bytes, implement the behavior exactly as written in the C code, without making assumptions about intent.
+        Use the `cargo build` feedback about the prior_translation, if provided, when generating the Rust translation.
+
+
+[31mUser message:[0m
+
+[[ ## reference_code ## ]]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct RoutingDirective {
+    pub time_stamp: u32,
+    pub luggage_id: String,
+    pub flight_id: String,
+    pub departure: String,
+    pub arrival: String,
+    pub comments: String,
+    pub next_directive: Option<Box<RoutingDirective>>,
+}
+
+pub fn matches(expected: &str, actual: &str) -> bool {
+    expected.starts_with('-') || expected == actual
+}
+
+pub fn add_routing_directive_to_list(
+    previous_directive: &mut RoutingDirective,
+    mut new_directive: Box<RoutingDirective>,
+) {
+    let mut current = previous_directive;
+    loop {
+        let should_insert = match current.next_directive.as_ref() {
+            None => true,
+            Some(next) => next.time_stamp > new_directive.time_stamp,
+        };
+        if should_insert {
+            break;
+        }
+        current = current.next_directive.as_mut().unwrap();
+    }
+    new_directive.next_directive = current.next_directive.take();
+    current.next_directive = Some(new_directive);
+}
+
+#[allow(non_snake_case)]
+pub fn addRoutingDirectiveToList(
+    previous_directive: &mut RoutingDirective,
+    new_directive: Box<RoutingDirective>,
+) {
+    add_routing_directive_to_list(previous_directive, new_directive);
+}
+
+pub fn supersedes(directive: Option<&RoutingDirective>, luggage_id: &str, departure: &str) -> bool {
+    let mut current = directive;
+    while let Some(dir) = current {
+        if dir.luggage_id != luggage_id {
+            current = dir.next_directive.as_deref();
+        } else {
+            return dir.departure == departure;
+        }
+    }
+    false
+}
+
+pub fn superseded(directive: &RoutingDirective) -> bool {
+    supersedes(
+        directive.next_directive.as_deref(),
+        &directive.luggage_id,
+        &directive.departure,
+    )
+}
+
+pub fn print_matching_directives(
+    first_directive: Option<&RoutingDirective>,
+    expected_luggage_id: &str,
+    expected_flight_id: &str,
+    expected_departure: &str,
+    expected_arrival: &str,
+) {
+    let mut directive = first_directive;
+    while let Some(dir) = directive {
+        if !superseded(dir)
+            && matches(expected_luggage_id, &dir.luggage_id)
+            && matches(expected_flight_id, &dir.flight_id)
+            && matches(expected_departure, &dir.departure)
+            && matches(expected_arrival, &dir.arrival)
+        {
+            println!(
+                "{:010} {} {} {} {} {}",
+                dir.time_stamp,
+                dir.luggage_id,
+                dir.flight_id,
+                dir.departure,
+                dir.arrival,
+                dir.comments
+            );
+        }
+        directive = dir.next_directive.as_deref();
+    }
+}
+
+#[allow(non_snake_case)]
+pub fn printMatchingDirectives(
+    first_directive: Option<&RoutingDirective>,
+    expected_luggage_id: &str,
+    expected_flight_id: &str,
+    expected_departure: &str,
+    expected_arrival: &str,
+) {
+    print_matching_directives(
+        first_directive,
+        expected_luggage_id,
+        expected_flight_id,
+        expected_departure,
+        expected_arrival,
+    );
+}
+
+[[ ## snippet ## ]]
+int main(int argc, char *argv[]) {
+    if (argc != 5) {
+        fprintf(stderr, "Command line error: 4 arguments expected\n");
+        exit(1);
+    }
+    RoutingDirective directive_list_head;
+    directive_list_head.time_stamp = 0;
+    directive_list_head.next_directive = ((void *)0);
+    while (1)
+        {
+            unsigned int time_stamp;
+            char luggage_id[9];
+            char flight_id[7];
+            char departure[4];
+            char arrival[4];
+            char comments[81];
+            comments[0] = 0;
+            if (scanf("%d ", &time_stamp) == (-1)) {
+                break;
+            }
+            if (scanf("%8[A-Z0-9] %6[A-Z0-9] ", luggage_id, flight_id) == (-1)) {
+                break;
+            }
+            if (scanf("%3[A-Z] %3[A-Z]", departure, arrival) == (-1)) {
+                break;
+            }
+            if (scanf("%80[^\n]", comments) == (-1)) {
+                break;
+            }
+            RoutingDirective *new_directive = (RoutingDirective *)calloc(1, sizeof(RoutingDirective));
+            new_directive->time_stamp = time_stamp;
+            strcpy(new_directive->luggage_id, luggage_id);
+            strcpy(new_directive->flight_id, flight_id);
+            strcpy(new_directive->departure, departure);
+            strcpy(new_directive->arrival, arrival);
+            strcpy(new_directive->comments, comments);
+            new_directive->next_directive = ((void *)0);
+            addRoutingDirectiveToList(&directive_list_head, new_directive);
+        }
+    printMatchingDirectives(directive_list_head.next_directive, argv[1], argv[2], argv[3], argv[4]);
+    exit(0);
+}
+
+[[ ## dependent_code ## ]]
+
+
+[[ ## prior_translation ## ]]
+
+
+[[ ## feedback ## ]]
+
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## translation ## ]]` (must be formatted as a valid Python Code_Rust), and then ending with the marker for `[[ ## completed ## ]]`.
+
+
+[31mResponse:[0m
+
+[32m[[ ## reasoning ## ]]
+The C snippet implements `main`, which:
+1. Validates `argc == 5` (expecting 4 arguments). If not, prints `"Command line error: 4 arguments expected\n"` to stderr and exits with status 1.
+2. Initializes a dummy head `directive_list_head`.
+3. In a loop, reads directives from stdin using `scanf`:
+   - `time_stamp` with `"%d "`
+   - `luggage_id` and `flight_id` with `"%8[A-Z0-9] %6[A-Z0-9] "`
+   - `departure` and `arrival` with `"%3[A-Z] %3[A-Z]"`
+   - `comments` with `"%80[^\n]"`
+   If any `scanf` returns EOF (-1), the loop terminates.
+4. Each parsed directive is allocated and inserted into the linked list using `addRoutingDirectiveToList` (or `add_routing_directive_to_list`).
+5. Finally, prints the matching directives using `printMatchingDirectives` (or `print_matching_directives`) and exits with 0.
+
+In Rust:
+- We can inspect `std::env::args()`. If `args.len() != 5`, output the error message to stderr via `eprintln!` and call `std::process::exit(1)`.
+- Read standard input and parse the fields according to the format specifiers in the C code.
+- Construct `Box<RoutingDirective>` and insert it into `directive_list_head` via `add_routing_directive_to_list`.
+- Call `print_matching_directives` with `directive_list_head.next_directive.as_deref()` and the 4 command line arguments.
+- Exit with status 0.
+[[ ## translation ## ]]
+```rust
+use std::io::{self, Read};
+
+pub fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() != 5 {
+        eprintln!("Command line error: 4 arguments expected");
+        std::process::exit(1);
+    }
+
+    let mut directive_list_head = RoutingDirective {
+        time_stamp: 0,
+        next_directive: None,
+        ..Default::default()
+    };
+
+    let mut input = String::new();
+    let _ = io::stdin().read_to_string(&mut input);
+
+    let bytes = input.as_bytes();
+    let mut pos = 0;
+
+    let skip_whitespace = |pos: &mut usize| {
+        while *pos < bytes.len() && bytes[*pos].is_ascii_whitespace() {
+            *pos += 1;
+        }
+    };
+
+    while pos < bytes.len() {
+        skip_whitespace(&mut pos);
+        if pos >= bytes.len() {
+            break;
+        }
+
+        let start = pos;
+        if bytes[pos] == b'+' || bytes[pos] == b'-' {
+            pos += 1;
+        }
+        let digit_start = pos;
+        while pos < bytes.len() && bytes[pos].is_ascii_digit() {
+            pos += 1;
+        }
+        if pos == digit_start {
+            break;
+        }
+        let int_str = std::str::from_utf8(&bytes[start..pos]).unwrap_or("0");
+        let time_stamp = int_str.parse::<i32>().unwrap_or(0) as u32;
+
+        skip_whitespace(&mut pos);
+
+        if pos >= bytes.len() {
+            break;
+        }
+        let mut luggage_id = String::new();
+        while pos < bytes.len()
+            && luggage_id.len() < 8
+            && (bytes[pos].is_ascii_uppercase() || bytes[pos].is_ascii_digit())
+        {
+            luggage_id.push(bytes[pos] as char);
+            pos += 1;
+        }
+        skip_whitespace(&mut pos);
+
+        let mut flight_id = String::new();
+        while pos < bytes.len()
+            && flight_id.len() < 6
+            && (bytes[pos].is_ascii_uppercase() || bytes[pos].is_ascii_digit())
+        {
+            flight_id.push(bytes[pos] as char);
+            pos += 1;
+        }
+        skip_whitespace(&mut pos);
+
+        if pos >= bytes.len() {
+            break;
+        }
+        let mut departure = String::new();
+        while pos < bytes.len() && departure.len() < 3 && bytes[pos].is_ascii_uppercase() {
+            departure.push(bytes[pos] as char);
+            pos += 1;
+        }
+        skip_whitespace(&mut pos);
+
+        let mut arrival = String::new();
+        while pos < bytes.len() && arrival.len() < 3 && bytes[pos].is_ascii_uppercase() {
+            arrival.push(bytes[pos] as char);
+            pos += 1;
+        }
+
+        if pos >= bytes.len() {
+            break;
+        }
+        let mut comments = String::new();
+        while pos < bytes.len() && comments.len() < 80 && bytes[pos] != b'\n' {
+            comments.push(bytes[pos] as char);
+            pos += 1;
+        }
+
+        let new_directive = Box::new(RoutingDirective {
+            time_stamp,
+            luggage_id,
+            flight_id,
+            departure,
+            arrival,
+            comments,
+            next_directive: None,
+        });
+
+        add_routing_directive_to_list(&mut directive_list_head, new_directive);
+    }
+
+    print_matching_directives(
+        directive_list_head.next_directive.as_deref(),
+        &args[1],
+        &args[2],
+        &args[3],
+        &args[4],
+    );
+    std::process::exit(0);
+}
+```
+[[ ## completed ## ]][0m

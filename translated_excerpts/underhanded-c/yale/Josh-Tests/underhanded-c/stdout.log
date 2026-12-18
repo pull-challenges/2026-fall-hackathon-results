@@ -1,0 +1,60 @@
+$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -S /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c -B /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c/build -G Ninja
+-- The C compiler identification is GNU 9.4.0
+-- The CXX compiler identification is GNU 9.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c/build
+
+$ c2rust-transpile -o /tmp/tmp-5bhcu493-underhanded-c/rust/driver -e /tmp/tmp-5bhcu493-underhanded-c/underhanded-c/c/build/compile_commands.json
+Transpiling luggage.c
+
+$ crat -o /tmp/tmp-0b77_qy4/expand --config /tmp/tmp-0b77_qy4/c2rust/underhanded-c/config.toml --pass expand /tmp/tmp-0b77_qy4/c2rust/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/extern --config /tmp/tmp-0b77_qy4/expand/underhanded-c/config.toml --pass extern --extern-ignore-return-type --extern-ignore-param-type /tmp/tmp-0b77_qy4/expand/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/preprocess --config /tmp/tmp-0b77_qy4/extern/underhanded-c/config.toml --pass preprocess /tmp/tmp-0b77_qy4/extern/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/outparam --config /tmp/tmp-0b77_qy4/preprocess/underhanded-c/config.toml --pass outparam --outparam-simplify /tmp/tmp-0b77_qy4/preprocess/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/punning --config /tmp/tmp-0b77_qy4/outparam/underhanded-c/config.toml --pass punning /tmp/tmp-0b77_qy4/outparam/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/enum --config /tmp/tmp-0b77_qy4/punning/underhanded-c/config.toml --pass enum /tmp/tmp-0b77_qy4/punning/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/pointer --config /tmp/tmp-0b77_qy4/enum/underhanded-c/config.toml --pass pointer /tmp/tmp-0b77_qy4/enum/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/io --config /tmp/tmp-0b77_qy4/pointer/underhanded-c/config.toml --pass io --io-assume-to-str-ok /tmp/tmp-0b77_qy4/pointer/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/libc --config /tmp/tmp-0b77_qy4/io/underhanded-c/config.toml --pass libc /tmp/tmp-0b77_qy4/io/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/static --config /tmp/tmp-0b77_qy4/libc/underhanded-c/config.toml --pass static /tmp/tmp-0b77_qy4/libc/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/simpl --config /tmp/tmp-0b77_qy4/static/underhanded-c/config.toml --pass simpl /tmp/tmp-0b77_qy4/static/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/interface --config /tmp/tmp-0b77_qy4/simpl/underhanded-c/config.toml --pass interface /tmp/tmp-0b77_qy4/simpl/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/unsafe --config /tmp/tmp-0b77_qy4/interface/underhanded-c/config.toml --pass unsafe --unsafe-remove-unused --unsafe-remove-no-mangle --unsafe-replace-pub --unsafe-remove-extern-c /tmp/tmp-0b77_qy4/interface/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/unexpand --config /tmp/tmp-0b77_qy4/unsafe/underhanded-c/config.toml --pass unexpand --unexpand-use-print /tmp/tmp-0b77_qy4/unsafe/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/split --config /tmp/tmp-0b77_qy4/unexpand/underhanded-c/config.toml --pass split /tmp/tmp-0b77_qy4/unexpand/underhanded-c
+
+$ crat -o /tmp/tmp-0b77_qy4/bin --config /tmp/tmp-0b77_qy4/split/underhanded-c/config.toml --pass bin /tmp/tmp-0b77_qy4/split/underhanded-c
+
+$ cargo fix --workspace --all-targets --allow-no-vcs --allow-dirty
+
+$ cargo check --workspace --all-targets
+
+$ cargo clippy --fix --workspace --all-targets --allow-no-vcs --allow-dirty
+
+$ cargo fmt
+
