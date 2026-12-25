@@ -1,0 +1,379 @@
++ set -u
++ set -o pipefail
++ id
++ '[' -z http://litellm-proxy:4000/v1 ']'
++ echo CRISP_API_BASE=http://litellm-proxy:4000/v1
++ echo CRISP_API_MODEL=
++++ dirname /usr/c2rust_execution/c2rust_commands.sh
+++ cd /usr/c2rust_execution
+++ pwd
++ local_upload_py=/usr/c2rust_execution/local_upload.py
+++ cd /tmp/tmpymj0ugt6
+++ pwd
++ export CRISP_LOG_DIR=/tmp/tmpymj0ugt6
++ CRISP_LOG_DIR=/tmp/tmpymj0ugt6
++ uv run --project /opt/tractor-crisp /opt/tractor-crisp/scripts/test_eval.py --no-git --relax-implicit-none /tmp/tmpbznpwckj/cesmoak_convert_josh/test_case -- --on-accept /usr/c2rust_execution/local_upload.py
+   Building crisp @ file:///opt/tractor-crisp
+      Built crisp @ file:///opt/tractor-crisp
+Uninstalled 1 package in 3ms
+Installed 1 package in 2ms
+error: transpile of driver failed
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 00:24:19 +0000] [99] [INFO] Running on http://0.0.0.0:44041 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 00:41:19 +0000] [99] [INFO] Running on http://0.0.0.0:53501 (CTRL + C to quit)
+[2026-12-24 00:55:07 +0000] [99] [INFO] Running on http://0.0.0.0:40679 (CTRL + C to quit)
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 89039ae09eba4211b3dccfe509b6add2915cb82573e651b28133b52b38ff00d2
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: dfdba9fb498eb3181e8894cdacd21774ae2f2899d59639cdd02580a2df2987ea
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 01:05:01 +0000] [99] [INFO] Running on http://0.0.0.0:36091 (CTRL + C to quit)
+[2026-12-24 01:14:04 +0000] [99] [INFO] Running on http://0.0.0.0:58755 (CTRL + C to quit)
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 6b017f258dacad99a829d84f9511b0ae332fda27f36a9a8755e8d5bc06b948d7
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: c622a4215ba8dc0599d98e5aed7de4b5d2492865e49b704f1b460ec9ef3043b8
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 5a681f47ec7ee9377e82d90f7a8a34df764ecfd68ec08ff08f984988b8b5bd4b
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 53db9c5ee9cd473498d85d6a6043e5a48820d7f8b95d92f893dca32dfbe8d325
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 84403bd21d766b0fc160879189627bcfd9a5fb9cdab01adfcb254fc7c5b6aab3
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: 183b3a1726306299137766772e60b3b0b44de79851fdef933a63876911ae143b
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1344, in ffi_review
+    op = self.ffi_review_op(n_code, new_code)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 207, in g
+    result = f(self, *args, **kwargs)
+  File "/opt/tractor-crisp/crisp/workflow.py", line 1386, in ffi_review_op
+    return analysis.ffi_review(cfg, mvir,
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+            n_old_code, n_new_code, prompt)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/analysis.py", line 155, in g
+    n = f(*args, **kwargs)
+  File "/opt/tractor-crisp/crisp/analysis.py", line 933, in ffi_review
+    op_agent = agent.run_review_op(cfg, mvir, prompt.body_str(),
+        cfg.models.agent_review, old_code, new_code)
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 636, in run_review_op
+    n_op, outputs = run_agent(
+                    ~~~~~~~~~^
+        cfg, mvir,
+        ^^^^^^^^^^
+    ...<10 lines>...
+        env = env,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/opt/tractor-crisp/crisp/agent/__init__.py", line 451, in run_agent
+    raise CrispError(
+        f'agent invocation failed: exit code {exit_code}', n_op)
+crisp.error.CrispError: agent invocation failed: exit code 1
+node_id: ff70624ebbc1454c0a4216d8698742ee320d49f9d85dddd60e9f7e4ea352e16a
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 01:27:49 +0000] [99] [INFO] Running on http://0.0.0.0:47445 (CTRL + C to quit)
+[2026-12-24 01:35:47 +0000] [99] [INFO] Running on http://0.0.0.0:55573 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 01:44:07 +0000] [99] [INFO] Running on http://0.0.0.0:54245 (CTRL + C to quit)
+[2026-12-24 01:52:00 +0000] [99] [INFO] Running on http://0.0.0.0:50247 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 01:57:22 +0000] [99] [INFO] Running on http://0.0.0.0:56617 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)
+[2026-12-24 02:10:14 +0000] [99] [INFO] Running on http://0.0.0.0:48263 (CTRL + C to quit)
+[2026-12-24 02:18:01 +0000] [99] [INFO] Running on http://0.0.0.0:53079 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+    Updating crates.io index
+     Locking 6 packages to latest compatible versions
+      Adding proc-macro2 v1.0.103 (available: v1.0.107)
+      Adding quote v1.0.40 (available: v1.0.47)
+      Adding syn v2.0.106 (available: v2.0.119)
+      Adding unicode-ident v1.0.22 (available: v1.0.27)

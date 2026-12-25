@@ -1,0 +1,253 @@
++ mkdir build
++ pushd build
++ TENJIN=/local_wrapper/tenjin/cli/10j
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ /local_wrapper/tenjin/cli/10j exec cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case
+++ python3 /usr/c2rust_execution/get_target.py . name
++ target_name=driver
+++ python3 /usr/c2rust_execution/get_target.py . type
++ target_type=EXECUTABLE
++ RESULTSDIR=/tmp/xj-res
++ mkdir /tmp/xj-res
++ mv compile_commands.json /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case
++ ulimit -Hs
++ ulimit -s
++ ulimit -s 31000
++ ulimit -s
++ '[' -f /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/CMakePresets.json ']'
++ '[' -f /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/test_case/configuration.json ']'
++ '[' -f /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/configuration.json ']'
++ /local_wrapper/tenjin/cli/10j translate --resultsdir /tmp/xj-res --codebase /tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case --guidance '' --cratename driver
+   Compiling c2rust-ast-exporter v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-ast-exporter)
+   Compiling c2rust-transpile v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-transpile)
+   Compiling c2rust v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.23s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+    Finished `release` profile [optimized] target(s) in 0.80s
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:81:5: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 | if(U=o
+      |    ~^~
+   82 | 27){     
+      | ~~
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:81:5: note: place parentheses around the assignment to silence this warning
+   81 | if(U=o
+      |     ^
+      |    (
+   82 | 27){     
+      |   
+      |   )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:81:5: note: use '==' to turn this assignment into an equality comparison
+   81 | if(U=o
+      |     ^
+      |     ==
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:111:19: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                ~^~~~~~~~~~~
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:111:19: note: place parentheses around the assignment to silence this warning
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^          
+      |                                (           )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:111:19: note: use '==' to turn this assignment into an equality comparison
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^
+      |                                 ==
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:114:10: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |      ~~~~^
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:114:10: note: place parentheses around the '==' expression to silence this warning
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^
+      |      (   )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:114:10: note: place parentheses around the & expression to evaluate it first
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^  
+      |         (   )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:120:19: warning: operator '<<' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                          ~~~^~
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:120:19: note: place parentheses around the '-' expression to silence this warning
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                             ^ 
+      |                            (  )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:122:18: warning: & has lower precedence than <; < will be evaluated first [-Wparentheses]
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^~~~~
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:122:18: note: place parentheses around the '<' expression to silence this warning
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^    
+      |                          (   )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:122:18: note: place parentheses around the & expression to evaluate it first
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^ 
+      |                       (   )
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:153:25: warning: while loop has empty body [-Wempty-body]
+  153 |         V:l=n-1; while(t<E||a);<U+000C>H=q; l=n-1;<U+000B>    <U+000C>t; if(H-60){<U+000B>O=e();<U+000C>if(o 11){
+      |                               ^
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:153:25: note: put the semicolon on a separate line to silence this warning
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:279:3: warning: operator '>>' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                               ~~              ~
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^~~~~~~~~~
+/tmp/tmpp3k_ukqu/cesmoak_prog_josh/test_case/src/prog.c:279:3: note: place parentheses around the '-' expression to silence this warning
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                                               
+      |                                               (
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^         
+      |                           )
+7 warnings generated.
+/tmp/xj-res/c_02_build_coverage/src/prog.c:81:5: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 | if(U=o
+      |    ~^~
+   82 | 27){     
+      | ~~
+/tmp/xj-res/c_02_build_coverage/src/prog.c:81:5: note: place parentheses around the assignment to silence this warning
+   81 | if(U=o
+      |     ^
+      |    (
+   82 | 27){     
+      |   
+      |   )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:81:5: note: use '==' to turn this assignment into an equality comparison
+   81 | if(U=o
+      |     ^
+      |     ==
+/tmp/xj-res/c_02_build_coverage/src/prog.c:111:19: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                ~^~~~~~~~~~~
+/tmp/xj-res/c_02_build_coverage/src/prog.c:111:19: note: place parentheses around the assignment to silence this warning
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^          
+      |                                (           )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:111:19: note: use '==' to turn this assignment into an equality comparison
+  111 | <U+000B>} }<U+000B>r(72-R*6)if(P=j[K+R*6]*H){
+      |                                 ^
+      |                                 ==
+/tmp/xj-res/c_02_build_coverage/src/prog.c:114:10: warning: & has lower precedence than ==; == will be evaluated first [-Wparentheses]
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |      ~~~~^
+/tmp/xj-res/c_02_build_coverage/src/prog.c:114:10: note: place parentheses around the '==' expression to silence this warning
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^
+      |      (   )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:114:10: note: place parentheses around the & expression to evaluate it first
+  114 | } if(K==4&!R){          l=n;<U+000B> <U+000B> t; <U+000C>
+      |          ^  
+      |         (   )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:120:19: warning: operator '<<' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                          ~~~^~
+/tmp/xj-res/c_02_build_coverage/src/prog.c:120:19: note: place parentheses around the '-' expression to silence this warning
+  120 | O=2;            j[P-5]|=1<<m-1;
+      |                             ^ 
+      |                            (  )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:122:18: warning: & has lower precedence than <; < will be evaluated first [-Wparentheses]
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^~~~~
+/tmp/xj-res/c_02_build_coverage/src/prog.c:122:18: note: place parentheses around the '<' expression to silence this warning
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^    
+      |                          (   )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:122:18: note: place parentheses around the & expression to evaluate it first
+  122 | <U+000B> P+=--O<0; if(!D&r<33&S>465&y<603){<U+000C>C++;<U+000B>
+      |                         ^ 
+      |                       (   )
+/tmp/xj-res/c_02_build_coverage/src/prog.c:153:25: warning: while loop has empty body [-Wempty-body]
+  153 |         V:l=n-1; while(t<E||a);<U+000C>H=q; l=n-1;<U+000B>    <U+000C>t; if(H-60){<U+000B>O=e();<U+000C>if(o 11){
+      |                               ^
+/tmp/xj-res/c_02_build_coverage/src/prog.c:153:25: note: put the semicolon on a separate line to silence this warning
+/tmp/xj-res/c_02_build_coverage/src/prog.c:279:3: warning: operator '>>' has lower precedence than '-'; '-' will be evaluated first [-Wshift-op-parentheses]
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                               ~~              ~
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^~~~~~~~~~
+/tmp/xj-res/c_02_build_coverage/src/prog.c:279:3: note: place parentheses around the '-' expression to silence this warning
+  277 | &&       <U+000B>c(O)<U+000C> >>      <U+000C>N
+      |                                               
+      |                                               (
+  278 | 
+  279 |                 -<U+000C>2<U+000C> <U+000C>& <U+000C><U+000C> 1
+      |                 ^         
+      |                           )
+7 warnings generated.
+Traceback (most recent call last):
+  File "/local_wrapper/tenjin/cli/main.py", line 700, in <module>
+    cli()
+    ~~~^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/local_wrapper/tenjin/cli/main.py", line 244, in translate
+    translation.do_translate(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation.py", line 228, in do_translate
+    do_translate_with_tracker(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+        tracker,
+        ^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation.py", line 255, in do_translate_with_tracker
+    final_prepared_codebase, build_info = run_preparation_passes(
+                                          ~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+        tracker,
+        ^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation_preparation.py", line 2660, in run_preparation_passes
+    cp_or_None: CompletedProcess | None = func(prev, newdir, store)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/translation_preparation.py", line 1786, in prep_split_joined_decls
+    j = c_refact.run_xj_locate_joined_decls(current_codebase, store.build_info)
+  File "/local_wrapper/tenjin/cli/c_refact.py", line 973, in run_xj_locate_joined_decls
+    raw: XjLocateJoinedDeclsOutput = json.load(
+                                     ~~~~~~~~~^
+        (current_codebase / "xj-joined-decls.json").open()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/_local/uv_python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/local_wrapper/tenjin/_local/uv_python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/local_wrapper/tenjin/_local/uv_python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/_local/uv_python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Invalid control character at: line 4 column 128 (char 301)

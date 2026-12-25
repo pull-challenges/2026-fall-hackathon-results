@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "src/convert.c::build_table": "crate::f_src_convert_c_all::build_table",
+    "src/convert.c::char_to_idx": "crate::f_src_convert_c_all::char_to_idx",
+    "src/convert.c::deck_to_fortran": "crate::f_src_convert_c_all::deck_to_fortran",
+    "src/convert.c::fortran_to_deck": "crate::f_src_convert_c_all::fortran_to_deck",
+    "src/convert.c::output_card": "crate::f_src_convert_c_all::output_card",
+    "src/convert.c::to12": "crate::f_src_convert_c_all::to12"
+  },
+  "types": {},
+  "types_not_needed": {}
+}

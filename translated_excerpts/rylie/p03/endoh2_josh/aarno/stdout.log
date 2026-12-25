@@ -1,0 +1,442 @@
+/tmp/tmp4ixkalqk/endoh2_josh/test_case/build /tmp/tmp4ixkalqk/endoh2_josh/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp4ixkalqk/endoh2_josh/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 21 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/src/prog.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 959 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 114 ms
+Preparation pass 3 (uniquify_built) took 22 ms
+Preparation pass 4 (demote_overridden_weak_fns) took 22 ms
+xj-hoist-embedded-tag-defs completed in 0.0 seconds
+xj-hoist-embedded-tag-defs stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/src/prog.c
+
+==========================
+xj-hoist-embedded-tag-defs stdout:
+==========================
+
+==========================
+Preparation pass 5 (hoist_embedded_tag_definitions) took 76 ms
+xj-locate-joined-decls completed in 0.0 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_06_split_joined_decls/src/prog.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 347
+Number of multi-declarator decl locs at user scope: 2
+Number of multi-declarator decl locations with global storage: 1
+Number of decl locations not yet handled: 0
+  Curious decl splits for reason 'prefix_ends_with_nonspace': 1
+
+==========================
+Preparation pass 6 (split_joined_decls) took 70 ms
+Collected declarations after preprocessing: 1 TUs
+Preparation pass 7 (expand_preprocessor) took 183 ms
+K&R elimination: rewrote 1 site(s)
+        1  unprototyped definition
+Preparation pass 8 (eliminate_knr) took 74 ms
+Redirected 0 nexttoward calls to nextafter
+Preparation pass 9 (redirect_nexttoward) took 34 ms
+TENJIN: WARNING: xj-prepare-unionbitcasts failed with return code 1; restored previous contents.
+xj-prepare-unionbitcasts failed in 0.1 seconds; restored previous contents
+xj-prepare-unionbitcasts stderr:
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:729:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  729 | ints[1<<20];
+      | ^
+      | int
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:730:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  730 | intj;
+      | ^
+      | int
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:731:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  731 | intx;
+      | ^
+      | int
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:732:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  732 | inty;
+      | ^
+      | int
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:733:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  733 | intz
+      | ^
+      | int
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:737:26: error: use of undeclared identifier 's'
+  737 |               getpid();p=s+T*02;for
+      |                          ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:738:15: error: use of undeclared identifier 's'
+  738 |              (s[*p=i+i%(W+W-3)/(W
+      |               ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:740:15: error: use of undeclared identifier 'z'
+  740 |            =7;z;){for(x=p[i=(
+      |               ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:740:23: error: use of undeclared identifier 'x'
+  740 |            =7;z;){for(x=p[i=(
+      |                       ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:742:13: error: use of undeclared identifier 'z'
+  742 |          ))%z--],p[i]=*p,
+      |             ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:743:14: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |              ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:743:23: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                       ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:743:26: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                          ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:743:33: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                 ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:743:40: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                        ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:744:22: error: use of undeclared identifier 's'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                      ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:744:24: error: use of undeclared identifier 'y'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                        ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:744:26: error: use of undeclared identifier 'x'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                          ^
+/tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i:745:14: error: use of undeclared identifier 's'
+  745 |       2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+      |              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+20 errors generated.
+Error while processing /tmp/xj-res/c_10_convert_union_bitcasts/src/prog.nolines.i.
+
+Preparation pass 10 (convert_union_bitcasts) took 94 ms
+TENJIN: WARNING: xj-prepare-atomics failed with return code 1; restored previous contents.
+xj-prepare-atomics failed in 0.1 seconds; restored previous contents
+xj-prepare-atomics stderr:
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:729:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  729 | ints[1<<20];
+      | ^
+      | int
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:730:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  730 | intj;
+      | ^
+      | int
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:731:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  731 | intx;
+      | ^
+      | int
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:732:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  732 | inty;
+      | ^
+      | int
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:733:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  733 | intz
+      | ^
+      | int
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:737:26: error: use of undeclared identifier 's'
+  737 |               getpid();p=s+T*02;for
+      |                          ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:738:15: error: use of undeclared identifier 's'
+  738 |              (s[*p=i+i%(W+W-3)/(W
+      |               ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:740:15: error: use of undeclared identifier 'z'
+  740 |            =7;z;){for(x=p[i=(
+      |               ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:740:23: error: use of undeclared identifier 'x'
+  740 |            =7;z;){for(x=p[i=(
+      |                       ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:742:13: error: use of undeclared identifier 'z'
+  742 |          ))%z--],p[i]=*p,
+      |             ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:743:14: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |              ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:743:23: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                       ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:743:26: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                          ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:743:33: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                 ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:743:40: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                        ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:744:22: error: use of undeclared identifier 's'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                      ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:744:24: error: use of undeclared identifier 'y'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                        ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:744:26: error: use of undeclared identifier 'x'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                          ^
+/tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i:745:14: error: use of undeclared identifier 's'
+  745 |       2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+      |              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i: promoted 0 global(s) to C11 atomics
+20 errors generated.
+Error while processing /tmp/xj-res/c_11_promote_atomics/src/prog.nolines.i.
+
+Preparation pass 11 (promote_atomics) took 88 ms
+TENJIN: WARNING: xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform failed with return code 1; restored previous contents.
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform failed in 0.1 seconds; restored previous contents
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform stderr:
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:729:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  729 | ints[1<<20];
+      | ^
+      | int
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:730:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  730 | intj;
+      | ^
+      | int
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:731:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  731 | intx;
+      | ^
+      | int
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:732:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  732 | inty;
+      | ^
+      | int
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:733:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  733 | intz
+      | ^
+      | int
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:737:26: error: use of undeclared identifier 's'
+  737 |               getpid();p=s+T*02;for
+      |                          ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:738:15: error: use of undeclared identifier 's'
+  738 |              (s[*p=i+i%(W+W-3)/(W
+      |               ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:740:15: error: use of undeclared identifier 'z'
+  740 |            =7;z;){for(x=p[i=(
+      |               ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:740:23: error: use of undeclared identifier 'x'
+  740 |            =7;z;){for(x=p[i=(
+      |                       ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:742:13: error: use of undeclared identifier 'z'
+  742 |          ))%z--],p[i]=*p,
+      |             ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:743:14: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |              ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:743:23: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                       ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:743:26: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                          ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:743:33: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                 ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:743:40: error: use of undeclared identifier 'x'
+  743 |         *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+      |                                        ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:744:22: error: use of undeclared identifier 's'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                      ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:744:24: error: use of undeclared identifier 'y'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                        ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:744:26: error: use of undeclared identifier 'x'
+  744 |        M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+      |                          ^
+/tmp/xj-res/c_12_pointertransform/src/prog.nolines.i:745:14: error: use of undeclared identifier 's'
+  745 |       2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+      |              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/src/prog.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[FAILED] prog.nolines.i line 727:6 pointer var 'p': file-scope pointer has external linkage (visible to other translation units)
+[FAILED] prog.nolines.i line 728:5 pointer var 'q': file-scope pointer has external linkage (visible to other translation units)
+20 errors generated.
+Error while processing /tmp/xj-res/c_12_pointertransform/src/prog.nolines.i.
+
+Preparation pass 12 (pointertransform) took 88 ms
+Preparation pass 13 (uniquify_statics) took 56 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Dh=24', '-Dw=80', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i'], output='CMakeFiles/driver.dir/src/prog.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Dh=24',
+                                         '-Dw=80',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/src/prog.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/src/prog.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/src/prog.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/src/prog.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Dh=24',
+                                                        '-Dw=80',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/src/prog.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/src/prog.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/src/prog.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/src/prog.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/src/prog.c.o',
+                                         '-o',
+                                         'driver'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/src/prog.c.o'],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+Failed to compile /tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i to bitcode
+Command: /local_wrapper/tenjin/_local/xj-llvm-14/bin/clang -Dh=24 -Dw=80 -MD -MT /tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o -MF /tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o.d -c /tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i -emit-llvm -g -O0 -Xclang -disable-O0-optnone -c -o /tmp/tmprq2zv5v7/unit_0_prog.nolines.bc --config /local_wrapper/tenjin/_local/xj-llvm-14/bin/clang.cfg
+Stderr: clang-14: warning: argument unused during compilation: '-MD' [-Wunused-command-line-argument]
+clang-14: warning: argument unused during compilation: '-MT /tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o' [-Wunused-command-line-argument]
+clang-14: warning: argument unused during compilation: '-MF /tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o.d' [-Wunused-command-line-argument]
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:729:1: warning: type specifier missing, defaults to 'int' [-Wimplicit-int]
+ints[1<<20];
+^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:730:1: warning: type specifier missing, defaults to 'int' [-Wimplicit-int]
+intj;
+^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:731:1: warning: type specifier missing, defaults to 'int' [-Wimplicit-int]
+intx;
+^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:732:1: warning: type specifier missing, defaults to 'int' [-Wimplicit-int]
+inty;
+^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:733:1: warning: type specifier missing, defaults to 'int' [-Wimplicit-int]
+intz
+^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:737:26: error: use of undeclared identifier 's'
+              getpid();p=s+T*02;for
+                         ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:738:15: error: use of undeclared identifier 's'
+             (s[*p=i+i%(W+W-3)/(W
+              ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:740:15: error: use of undeclared identifier 'z'
+           =7;z;){for(x=p[i=(
+              ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:742:13: error: use of undeclared identifier 'z'
+         ))%z--],p[i]=*p,
+            ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:740:23: error: use of undeclared identifier 'x'
+           =7;z;){for(x=p[i=(
+                      ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:743:14: error: use of undeclared identifier 'x'
+        *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+             ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:743:23: error: use of undeclared identifier 'x'
+        *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+                      ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:743:26: error: use of undeclared identifier 'x'
+        *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+                         ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:743:33: error: use of undeclared identifier 'x'
+        *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+                                ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:743:40: error: use of undeclared identifier 'x'
+        *p++=x,i=7;W<=x&&x<M*H&&x%M%W&&x%
+                                       ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:744:22: error: use of undeclared identifier 's'
+       M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+                     ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:744:24: error: use of undeclared identifier 'y'
+       M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+                       ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:744:26: error: use of undeclared identifier 'x'
+       M-W+1&&--i;){!s[y=x+~-i/2*W-W-i%
+                         ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:18: error: use of undeclared identifier 'z'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+                 ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:23: error: use of undeclared identifier 'y'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+                      ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:14: error: use of undeclared identifier 's'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+             ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:28: error: use of undeclared identifier 's'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+                           ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:30: error: use of undeclared identifier 'y'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+                             ^
+/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i:745:35: error: use of undeclared identifier 'x'
+      2+i/4]?s[p[z++]=y]=i,s[y+T]=x:0
+                                  ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+5 warnings and 20 errors generated.
+

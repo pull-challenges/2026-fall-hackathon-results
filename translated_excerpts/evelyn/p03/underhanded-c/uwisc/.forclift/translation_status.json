@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "case_name": "underhanded-c",
+  "status": "timed_out",
+  "exit_code": 0,
+  "pipeline_exit_code": 124,
+  "export_source": "live",
+  "export_build_check": {
+    "chosen_because": "builds with the evaluator's command",
+    "results": {
+      "live": "built"
+    }
+  },
+  "scorecard_status": null,
+  "resume_supported": false
+}

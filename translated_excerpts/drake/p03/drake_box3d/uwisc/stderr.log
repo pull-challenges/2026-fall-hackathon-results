@@ -1,0 +1,233 @@
+task sizing: {"agent_bounds": {"cpu": 16, "disk": 370.27, "memory": 2.09}, "args": ["--dag-workers", "2", "--repair-workers", "2", "--integration-workers", "1"], "capacity": {"cpus": 16, "disk_gb": 723.7, "memory_mb": 11781, "sources": {"cpus": "affinity", "disk": "free on /work/job-o91n8erf", "memory": "MemTotal"}}, "case_scale": 0.25, "env": {"FORCLIFT_AGENT_UID_COUNT": "128", "FORCLIFT_AGENT_WORK_ALERT_GB": "279", "FORCLIFT_DISK_FLOOR_GB": "108.6", "FORCLIFT_DISK_PRUNE_LIVE": "1", "FORCLIFT_EFFECTIVE_CPUS": "16", "FORCLIFT_EFFECTIVE_MEMORY_MB": "10757", "FORCLIFT_LANDING_GAP_SLOTS": "1", "FORCLIFT_LANDING_OWNERS": "2", "FORCLIFT_LANDING_SNAPSHOT_CPUS": "8", "FORCLIFT_RUN_AGENT_CAP": "1", "FORCLIFT_TASK_MEMORY_MB": "11781"}, "horizon_days": 0.0083, "light_agent_bounds": {"cpu": 32, "disk": 370.27, "memory": 2.09}, "light_agents": 2}
+shared build admission: 16 slot(s), private target caches; one job per worker build
+sandbox: ladder -> landlock (Landlock ABI 7; bwrap: cannot create its namespaces; no user namespaces; attested)
+[2026-12-24T10:37:14Z +0.0m] parallelism: checks_ceiling width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T10:37:14Z +0.0m] stalls:    reported after 600s without progress; 1200s with no agent and no check or measurement progress to stall.jsonl and stall-reports/
+[2026-12-24T10:37:18Z +0.1m] parallelism: parse width=5 (items=5, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T10:37:21Z +0.1m] parallelism: parse width=14 (items=14, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T10:37:26Z +0.2m] parallelism: build_jobs width=16 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy, 16 shared slot(s) free)
+[2026-12-24T10:37:35Z +0.4m] defn_graph: extractor revision 2 pinned for this run (first graph of the run)
+[2026-12-24T10:37:37Z +0.4m] parallelism: cslicer_tu width=5 (items=5, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T10:37:40Z +0.4m] defn_graph: cslicer 5 TU(s), one parse/TU, completed=5 cache_hits=0 elapsed=2.5s worker_peak_rss_mb=[131.0, 132.7, 137.7, 137.3, 142.1]
+[2026-12-24T10:37:40Z +0.5m] integration helpers: floor 4, ceiling 1 (max=16, dag_workers-1=1, run_cap=1, cpu=16); one helper per 8 Rust files or 96 symbols of a single-owner node
+[2026-12-24T10:37:41Z +0.5m] parallelism: agent.fill width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T10:37:41Z +0.5m] parallelism: agent.repair width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T10:37:41Z +0.5m] parallelism: agent.integration width=1 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T10:37:41Z +0.5m] environment census: measuring to env_census.jsonl
+[2026-12-24T10:37:41Z +0.5m] resources: sampling every 30s to resource.jsonl (16 cpus, 2 dag workers)
+[2026-12-24T10:37:41Z +0.5m] elastic agents: base 2, ceiling 4 (x2), step 1; gate none (every width stays at its base)
+[2026-12-24T10:37:41Z +0.5m] FORCLIFT_WAKE_RESUME: a woken finished owner resumes its own provider session when it finished at most 900 s ago and its context fits 0.5 of the model window; otherwise a fresh repair with a handoff
+[2026-12-24T10:37:41Z +0.5m] agent checkpoints: every provider call's session checkpoint is kept under results/agent_sessions/ (cap 2 GiB, a task's latest never pruned); an interrupted task resumes its own session on --resume
+[2026-12-24T10:37:41Z +0.5m] provider rate limits: up to 4 retries per call, 20s base doubling with jitter, at most 300s waited per call (FORCLIFT_RATE_LIMIT_RETRIES / FORCLIFT_RATE_LIMIT_BASE_S / FORCLIFT_RATE_LIMIT_MAX_WAIT_S)
+[2026-12-24T10:37:41Z +0.5m] parallelism: 16 effective CPU(s) of 16 host (cgroup quota none), memory 10757 MiB; in-case widths follow the quota
+[2026-12-24T10:37:41Z +0.5m] CPU budget: 16 slot(s) shared by checks (one per CPU of the 16-CPU cgroup quota; Miri/native ASan hold 2, an audit replay 1, an ordinary case/sequence 0.5); past one unit, admission holds while CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20% (FORCLIFT_CPU_PRESSURE_PSI; now 0.14%)
+[2026-12-24T10:37:41Z +0.5m] case memory: ceiling 1024 MiB (boundary 11781 MiB / 16 slot(s)); at most 16 case program(s) at once, and past one only while the memory headroom holds one more at its reservation (recent peak RSS, at most the ceiling) (FORCLIFT_CASE_SLOTS)
+[2026-12-24T10:37:41Z +0.5m] env profile: forclift-env-v1
+[2026-12-24T10:37:41Z +0.5m] fuzz stop rules: after the minimum, at round end, a 180 s coverage plateau (running time); paused while CPU needed (2 consecutive polls; a CPU-slot waiter or CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20%); backstop 14400 s
+[2026-12-24T10:37:41Z +0.5m] reference observations: memory 262144 entries / 672 MiB (FORCLIFT_REFERENCE_OBS_MEMORY_ENTRIES, FORCLIFT_REFERENCE_OBS_MEMORY_MB); signed store results/reference_observations/ up to 2048 MiB (or a twentieth of the free disk, at most 32768) (FORCLIFT_REFERENCE_OBS_DISK_MB), reused on --resume; translated-side entries apart, up to 1024 MiB (FORCLIFT_REFERENCE_OBS_TRANSLATED_DISK_MB)
+[2026-12-24T10:37:41Z +0.5m] reference observations: C observation keys: 17 allowlisted setting(s) (FORCLIFT_REFERENCE_OBS_SETTINGS_ALLOWLIST); no frozen record (FORCLIFT_REFERENCE_OBS_FROZEN_ENVIRONMENT): a store written under the blanket rule is not served
+[2026-12-24T10:37:42Z +0.5m] dagplan: shared split (driver_core): 2 declaration units embed each other's types by value and together exceed the bound (264 > 78): their slices share a level and form a recursive component
+[2026-12-24T10:37:42Z +0.5m] dagplan: shared split (driver_core): merged 1 forced chain(s) of 2 slice(s) into 1 (shared__driver_core__2 + shared__driver_core__3): 4 -> 3 slice(s).
+[2026-12-24T10:37:42Z +0.5m] dagplan: shared slices split on the by-value type graph: 6 piece(s) (driver_core: 6), at most 39 type(s) each (bound 39), by-value depth 3; 8 single-owner families (8 type(s)) declared by 4 module task(s).
+[2026-12-24T10:37:44Z +0.5m] dagplan: shared type ordering: incomplete evidence; local conservative ordering. approximate_declarations_scoped=3 (['b3Pos'], ['b3WorldCastOutput'], ['b3WorldTransform']); conservative_cycle_edges=1 (shared__driver_core -> shared__driver_core__3); identity_coverage_gaps=3 (['b3Pos']: declaration identity unavailable, ['b3WorldCastOutput']: declaration identity unavailable, ['b3WorldTransform']: declaration identity unavailable). 6 slice(s), critical path 3, up to 4 in parallel (per depth: 1, 4, 1). No recursive component.
+[2026-12-24T10:37:44Z +0.5m] dagplan: shared slices, whole plan: 6 slice(s) in 1 crate(s), critical path 3 (per depth: 1, 4, 1); weighted by owned C types 76 of 163, up to 4 at once, mean 2.14 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 3.6, 4.0, 4.0, 3.7, 1.2).
+[2026-12-24T10:37:48Z +0.6m] defn_graph: cslicer 5 TU(s), one parse/TU, completed=5 cache_hits=0 elapsed=2.5s worker_peak_rss_mb=[130.0, 131.6, 136.7, 138.6, 140.0]
+[2026-12-24T10:37:48Z +0.6m] ownership: bound the record's decomposition: module.plan entry 4279171ef9d02035183f6164 (pinned); this runtime's own derivation is not used
+[2026-12-24T10:37:48Z +0.6m] dagplan: shared split (driver_core): 2 declaration units embed each other's types by value and together exceed the bound (264 > 78): their slices share a level and form a recursive component
+[2026-12-24T10:37:48Z +0.6m] dagplan: shared split (driver_core): merged 1 forced chain(s) of 2 slice(s) into 1 (shared__driver_core__2 + shared__driver_core__3): 4 -> 3 slice(s).
+[2026-12-24T10:37:48Z +0.6m] dagplan: shared slices split on the by-value type graph: 6 piece(s) (driver_core: 6), at most 39 type(s) each (bound 39), by-value depth 3; 8 single-owner families (8 type(s)) declared by 4 module task(s).
+[2026-12-24T10:37:48Z +0.6m] dagplan: shared type ordering: incomplete evidence; local conservative ordering. approximate_declarations_scoped=3 (['b3Pos'], ['b3WorldCastOutput'], ['b3WorldTransform']); conservative_cycle_edges=1 (shared__driver_core -> shared__driver_core__3); identity_coverage_gaps=3 (['b3Pos']: declaration identity unavailable, ['b3WorldCastOutput']: declaration identity unavailable, ['b3WorldTransform']: declaration identity unavailable). 6 slice(s), critical path 3, up to 4 in parallel (per depth: 1, 4, 1). No recursive component.
+[2026-12-24T10:37:48Z +0.6m] dagplan: shared slices, whole plan: 6 slice(s) in 1 crate(s), critical path 3 (per depth: 1, 4, 1); weighted by owned C types 76 of 163, up to 4 at once, mean 2.14 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 3.6, 4.0, 4.0, 3.7, 1.2).
+[2026-12-24T10:37:48Z +0.6m] parallelism: checks width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T10:38:08Z +0.9m] coordinator memory: VmRSS 400 MiB (peak 437 MiB), Python blocks 1594295 (~263 B of RSS per block), 27 threads, collector on, 18 collection(s) so far freed 9686 object(s), 597068 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+[2026-12-24T10:39:55Z +2.7m] [pool-width] forclift-produce: queued 6 queued at width 2 (2 active)
+[2026-12-24T10:40:01Z +2.8m] [pool-width] forclift-cli-grammar: queued 9 queued at width 6 (6 active)
+[2026-12-24T10:46:28Z +9.2m] disk guard: sweep (periodic): freed orphan-leaves 0.01 GiB
+[2026-12-24T10:46:37Z +9.4m] validation scratch: interface-shared__driver_core: unlinked 2 staged target(s), collected 2 leaf(s), removed 0 harness target(s), freed 0 MiB of native copies and 0 MiB in 0 build tree(s); removed 24 file(s) of 2 label working tree(s) (0 cited kept); 0 MiB remain (largest: {'candidate/scratch': 63536, 'baseline/scratch': 48379, 'baseline/signals': 5640, 'candidate/signals': 5335})
+[2026-12-24T10:46:37Z +9.4m] dag: ratchet skipped for 1 rejected attempt(s): no candidate to assemble
+[2026-12-24T10:46:37Z +9.4m] dag: retrying dependency 'shared__driver_core' after gate denial (1/2): floor 'interface_shape' DIVERGE — merge denied until fixed: 1 status type(s) this task owns cannot carry the C's codes: translated_rust/crates/driver_core/src/shared.rs:1: `B3Status2` is not declared; this task declares the status type `B3Status2` with one value per C code (1: B3_MAX_MANIFOLD_POINT…
+[2026-12-24T10:47:22Z +10.2m] coordinator memory: VmRSS 540 MiB (peak 560 MiB), Python blocks 1499530 (~377 B of RSS per block), 39 threads, collector on, 19 collection(s) so far freed 491378 object(s), 11496 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+[2026-12-24T10:48:06Z +10.9m] publication turnstile: the turn's CPU priority (nice -10) was refused ([Errno 13] Permission denied); turns run at the default priority (the container needs an RLIMIT_NICE ceiling: run_case_container.sh --ulimit nice, FORCLIFT_CONTAINER_NICE_LIMIT)
+[2026-12-24T10:48:06Z +10.9m] validation scratch: interface-shared__driver_core: unlinked 2 staged target(s), collected 2 leaf(s), removed 0 harness target(s), freed 0 MiB of native copies and 0 MiB in 0 build tree(s); removed 24 file(s) of 2 label working tree(s) (0 cited kept); 0 MiB remain (largest: {'candidate/scratch': 63807, 'baseline/scratch': 48379, 'baseline/signals': 5640, 'candidate/signals': 4871})
+pause: SIGTERM received; stopping 2 live agent process(es), in-flight work is retained for resume (join budget 25s); pause grace 45s (FORCLIFT_PAUSE_GRACE_SECONDS): the run records `paused` by then if its unwind has not; the container's stop timeout ends it
+[2026-12-24T10:48:08Z +10.9m] [pool-width] forclift-cli-grammar: drained 0 queued at width 6 (5 active, peak 9, 531.8s queued)
+[2026-12-24T10:48:08Z +10.9m] background producer world.spec: cancelled; the build of cli.grammar this waited for was interrupted by the run shutdown
+background producer corpus.exec.stage?campaign=growth-f8bd505d1930-round-0: cancelled; agent invocation cancelled: run shutdown requested
+[2026-12-24T10:48:08Z +10.9m] background producer cli.grammar: cancelled; the build of cli.grammar this waited for was interrupted by the run shutdown
+[2026-12-24T10:48:08Z +10.9m] [pool-width] forclift-produce: drained 0 queued at width 2 (2 active, peak 6, 537.8s queued)
+[2026-12-24T10:48:09Z +10.9m] agent phase interface-shared__driver_core__1 raised:
+Traceback (most recent call last):
+  File "/opt/forclift/forclift/core/plan.py", line 2284, in agent_phase_invocation
+    yield
+  File "/opt/forclift/forclift/core/plan.py", line 2276, in _run_agent_phase
+    node.fn(ctx, state)  # raises on failure; the plan author wraps if optional
+    ~~~~~~~^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/dag/module_body.py", line 1291, in _fn
+    _execute(_prepare(ctx, state), ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/dag/module_body.py", line 1285, in _execute
+    return execute_prepared_module_attempt(
+        prepared, ctx, state, contributions=contributions,
+        source_mode=source_mode if stocked else 'ordinary',
+        capture_diagnostics=capture_diagnostics if stocked else False)
+  File "/opt/forclift/forclift/core/dag/module_body.py", line 197, in execute_prepared_module_attempt
+    result = runner(
+        task, call_ctx, local_agent,
+        signals=signals.prompt_signals(state),
+        on_prompt=module_runtime.module_prompt_hook(ctx, state, module.id),
+        **({"_source_entry": _source_entry} if _source_entry is not None else {}))
+  File "/opt/forclift/forclift/core/agent_task/run.py", line 134, in run_task
+    return _run_task(task, ctx, agent, **kwargs)
+  File "/opt/forclift/forclift/core/agent_task/run.py", line 201, in _run_task
+    result = _run_task_with_activity(task, ctx, agent,
+        _staging=staging,
+        **({"_source_entry": _source_entry} if _source_entry is not None else {}), **kwargs)
+  File "/opt/forclift/forclift/core/agent_task/run.py", line 1537, in _run_task_with_activity
+    rc = invoke_private(prompt)
+  File "/opt/forclift/forclift/core/agent_task/run.py", line 1258, in invoke_private
+    result = invoke_agent(call_prompt, **resume)
+  File "/opt/forclift/forclift/core/agent_task/run.py", line 1181, in invoke_agent
+    return agent.run(call_prompt, cwd=iso.root, env=env)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 185, in call
+    return _budgeted(lambda: retry_rate_limited(self, once, args, kwargs), self)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 196, in _budgeted
+    with budget.lease(slots):
+         ~~~~~~~~~~~~^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 55, in lease
+    grant = self.allocator.grant(Demand(kind='provider', agents=slots))
+  File "/opt/forclift/forclift/core/hostexec/allocator.py", line 3148, in grant
+    self._sleep(ticket, None if deadline is None
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                else grant.requested + deadline)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/hostexec/allocator.py", line 3240, in _sleep
+    _check_cancelled()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/hostexec/allocator.py", line 4018, in _check_cancelled
+    cancellation.check()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/cancellation.py", line 147, in check
+    raise Cancelled(stop_reason(control))
+forclift.core.cancellation.Cancelled: flow scope exit
+
+[2026-12-24T10:48:09Z +10.9m] elastic agents: {"base": 2, "ceiling": 4, "gate_failures": 0, "gate_source": null, "grant": 2, "grows": 0, "mean": 2.0, "peak": 2, "reason": "model_ungated", "reason_seconds": {"model_ungated": 679.7, "no_ready_work": 2.0}, "seconds": 681.7, "settings": {"cpu_margin": 0.25, "model_margin": 0.1, "multiplier": 2.0}, "shrinks": 0}
+[2026-12-24T10:48:09Z +10.9m] allocation: {"admitted_by_deadline": {"count": 0, "kinds": {}}, "capacity": {"agents": 2, "cores": 16, "headroom_mb": 9177, "pools": {"case_agents": 2, "case_programs": 16}}, "classes": {"background": {"by_reason": {"agents": 2900.474}, "grants": 341, "wait_max_s": 521.257, "wait_s": 2900.474, "waited": 11}, "critical": {"by_reason": {"agents": 158.926}, "grants": 107, "wait_max_s": 129.634, "wait_s": 158.925, "waited": 3}, "normal": {"by_reason": {}, "grants": 102, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}}, "in_use": {"agents": 0, "cores": 1.0, "cores_declared": 1.0, "grants": 1, "leaf_holders": 1, "memory_holders": 0, "pools": {}, "waiting": 0}, "kinds": {"bounded_probe": {"children": 54, "core_grants": 54, "core_s": 1.382, "cpu_s": 1.143, "exceeded": 0, "grants": 54, "held_s": 1.382, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.006, "waited": 0}, "build": {"children": 22, "core_grants": 10, "core_s": 18.933, "cpu_s": 5.762, "exceeded": 0, "grants": 10, "held_s": 7.417, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.002, "waited": 0}, "c_facts.backend": {"children": 0, "core_grants": 1, "core_s": 0.153, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.153, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.driver_completeness": {"children": 1, "core_grants": 1, "core_s": 0.444, "cpu_s": 0.405, "exceeded": 0, "grants": 1, "held_s": 0.444, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.parse": {"children": 11, "core_grants": 18, "core_s": 72.055, "cpu_s": 4.087, "exceeded": 0, "grants": 18, "held_s": 24.487, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}, "c_facts.spelling": {"children": 0, "core_grants": 1, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.unit": {"children": 39, "core_grants": 39, "core_s": 64.47, "cpu_s": 54.263, "exceeded": 0, "grants": 39, "held_s": 64.47, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.011, "waited": 0}, "call": {"children": 0, "core_grants": 49, "core_s": 69.704, "cpu_s": 0.0, "exceeded": 0, "grants": 49, "held_s": 69.704, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}, "cargo_lockfile": {"children": 1, "core_grants": 1, "core_s": 0.128, "cpu_s": 0.101, "exceeded": 0, "grants": 1, "held_s": 0.128, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "case": {"children": 0, "core_grants": 66, "core_s": 0.793, "cpu_s": 0.0, "exceeded": 0, "grants": 120, "held_s": 3.04, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.019, "waited": 0}, "case_agents": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 4, "held_s": 539.078, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "check": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 17, "held_s": 3.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.004, "waited": 0}, "checker_preflight": {"children": 4, "core_grants": 4, "core_s": 1.017, "cpu_s": 0.922, "exceeded": 0, "grants": 4, "held_s": 1.017, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "cli_probe": {"children": 50, "core_grants": 50, "core_s": 1.507, "cpu_s": 1.285, "exceeded": 0, "grants": 50, "held_s": 1.507, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.019, "waited": 0}, "cmake_configure": {"children": 3, "core_grants": 3, "core_s": 7.022, "cpu_s": 4.968, "exceeded": 0, "grants": 3, "held_s": 7.022, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.001, "waited": 0}, "cslicer.function_graph": {"children": 0, "core_grants": 2, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.graph": {"children": 0, "core_grants": 2, "core_s": 0.233, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.233, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.map_graph": {"children": 0, "core_grants": 2, "core_s": 0.025, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.025, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.parse_inputs": {"children": 12, "core_grants": 6, "core_s": 1.106, "cpu_s": 1.002, "exceeded": 0, "grants": 6, "held_s": 1.106, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "cslicer_tu": {"children": 10, "core_grants": 10, "core_s": 13.578, "cpu_s": 12.454, "exceeded": 0, "grants": 10, "held_s": 13.578, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.006, "waited": 0}, "defn_graph.clang_identity": {"children": 0, "core_grants": 10, "core_s": 0.004, "cpu_s": 0.0, "exceeded": 0, "grants": 10, "held_s": 0.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.002, "waited": 0}, "harness_compile": {"children": 16, "core_grants": 12, "core_s": 2.89, "cpu_s": 2.384, "exceeded": 0, "grants": 12, "held_s": 2.89, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.005, "waited": 0}, "harness_link": {"children": 2, "core_grants": 2, "core_s": 0.701, "cpu_s": 0.466, "exceeded": 0, "grants": 2, "held_s": 0.701, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "harness_probe": {"children": 1, "core_grants": 1, "core_s": 0.524, "cpu_s": 0.368, "exceeded": 0, "grants": 1, "held_s": 0.524, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "headers.direct_includes": {"children": 4, "core_grants": 4, "core_s": 1.499, "cpu_s": 1.281, "exceeded": 0, "grants": 4, "held_s": 1.499, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "native": {"children": 201, "core_grants": 67, "core_s": 0.964, "cpu_s": 0.22, "exceeded": 0, "grants": 67, "held_s": 0.964, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.009, "waited": 0}, "phase": {"children": 169, "core_grants": 12, "core_s": 681.449, "cpu_s": 0.739, "exceeded": 0, "grants": 12, "held_s": 681.449, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "provider": {"children": 53, "core_grants": 0, "core_s": 0.0, "cpu_s": 63.481, "exceeded": 0, "grants": 18, "held_s": 1288.666, "nested_free": 0, "reasons": {"agents": 14}, "wait_max_s": 521.257, "wait_s": 3059.4, "waited": 14}, "rust_syntax_probe": {"children": 1, "core_grants": 1, "core_s": 0.007, "cpu_s": 0.003, "exceeded": 0, "grants": 1, "held_s": 0.007, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.include_units": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.includes": {"children": 5, "core_grants": 6, "core_s": 4.991, "cpu_s": 2.305, "exceeded": 0, "grants": 6, "held_s": 3.034, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "workspace.recheck": {"children": 48, "core_grants": 21, "core_s": 0.538, "cpu_s": 0.221, "exceeded": 0, "grants": 21, "held_s": 0.538, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}}, "label": "case", "launch_wall": {"?": {"launches": 210, "max_s": 0.306, "mean_s": 0.0196, "wall_s": 4.12}, "nm": {"launches": 69, "max_s": 0.005, "mean_s": 0.0028, "wall_s": 0.195}, "worker_handback": {"launches": 99, "max_s": 0.028, "mean_s": 0.0057, "wall_s": 0.56}, "worker_reap": {"launches": 90, "max_s": 0.044, "mean_s": 0.0072, "wall_s": 0.646}}, "launches": {"admitted": 269, "admitted_by_deadline": 0, "attributed_only": 20, "launched": 835, "live": 4, "nested": 214, "trivial": 473, "unattributed": 5}, "parked": {"count": 0, "forced": 0, "seconds": 0.0, "waited": 0}, "provider": {"admission_wait_seconds": 3059.3999315880064, "capacity": 2, "peak_reserved": 2, "reserved": 0}, "sum_repairs": 0, "unattributed_children": 5, "watch": {"claims": 5, "passes": 2022}}
+[2026-12-24T10:48:09Z +10.9m] resources: {'samples': 22, 'cpus': 16, 'load1_p50': 0.49, 'load1_p90': 0.85, 'load1_max': 1.25, 'mem_used_pct_p90': 25.6, 'cg_mem_current_mb_max': 2941, 'cg_anon_mb_max': 964, 'cg_mem_peak_mb_max': 2970, 'cg_oom_kill_max': 0, 'cg_working_set_mb_max': 972}
+[2026-12-24T10:48:09Z +10.9m] workspace lock: {'acquisitions': 21, 'contended': 0, 'wait_seconds': 0.049, 'wait_max_seconds': 0.043, 'held_seconds': 0.537, 'held_max_seconds': 0.109}; longest-held sites: {'core/workspace/isolation:isolate:3198': {'holdings': 4, 'held_seconds': 0.198, 'held_max_seconds': 0.058, 'wait_seconds': 0.044, 'wait_max_seconds': 0.043}, 'core/agent_task/transaction:_install_packet:2798': {'holdings': 2, 'held_seconds': 0.115, 'held_max_seconds': 0.109, 'wait_seconds': 0.001, 'wait_max_seconds': 0.0}, 'core/dag/plans:derive_module_plan.<locals>.derive_planning.<locals>.publish_shared_split:1287': {'holdings': 2, 'held_seconds': 0.082, 'held_max_seconds': 0.081, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/safety/safety_obligations:update:1609': {'holdings': 1, 'held_seconds': 0.059, 'held_max_seconds': 0.059, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/source_publication:recover:100': {'holdings': 2, 'held_seconds': 0.047, 'held_max_seconds': 0.047, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/ownership/ownership_record:bind_plan:860': {'holdings': 1, 'held_seconds': 0.018, 'held_max_seconds': 0.018, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/orchestration_rewrite:_rehearse:484': {'holdings': 1, 'held_seconds': 0.01, 'held_max_seconds': 0.01, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/isolation:_advance_workspace_generation:570': {'holdings': 1, 'held_seconds': 0.005, 'held_max_seconds': 0.005, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}}
+Traceback (most recent call last):
+  File "/opt/forclift/scripts/aws_translate.py", line 404, in <module>
+    main()
+    ~~~~^^
+  File "/opt/forclift/scripts/aws_translate.py", line 400, in main
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 292, in run_path
+  File "<frozen runpy>", line 97, in _run_module_code
+  File "<frozen runpy>", line 87, in _run_code
+  File "/opt/forclift/scripts/run_project.py", line 12, in <module>
+    cli()
+    ~~~^^
+  File "/opt/forclift/forclift/pipelines/project/cli.py", line 421, in cli
+    raise SystemExit(_project_pipelines_project_run.main(_project_core_run_project_identity.Path(ns.project), **options))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/contextlib.py", line 116, in inner
+    return func(*args, **kwds)
+  File "/opt/forclift/forclift/pipelines/project/run.py", line 1117, in main
+    state = run_plan(plan, ctx, state)
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/review/review_overlap.py", line 174, in _run_overlap_plan
+    plan_handler(ResumableSeq(()))(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/run/plan_progress.py", line 3497, in _run_resumable
+    run_plan(tracker.stage_entry(index, child), ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/phases/interface/assemble.py", line 138, in _run_interface
+    module_assembly.run(owner)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/forclift/forclift/core/assembly/module_assembly.py", line 750, in run
+    execute(owner)
+    ~~~~~~~^^^^^^^
+  File "/opt/forclift/forclift/core/assembly/module_assembly.py", line 869, in execute
+    raise primary
+  File "/opt/forclift/forclift/core/assembly/module_assembly.py", line 835, in execute
+    outcome = executor.run(graph)
+  File "/opt/forclift/forclift/core/flow/executor.py", line 1021, in run
+    outcome = self.control.run(super().run, root)
+  File "/opt/forclift/forclift/core/cancellation.py", line 102, in run
+    return fn(*args)
+  File "/opt/forclift/forclift/core/flow/reference.py", line 407, in run
+    return self._run(root)
+           ~~~~~~~~~^^^^^^
+  File "/opt/forclift/forclift/core/flow/reference.py", line 485, in _run
+    self._pop_events()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/flow/executor.py", line 1484, in _pop_events
+    self._wake.wait(timeout)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 665, in wait
+    signaled = self._cond.wait(timeout)
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 370, in wait
+    gotit = waiter.acquire(True, timeout)
+  File "/opt/forclift/forclift/core/run/run_pause.py", line 452, in _handle
+    raise KeyboardInterrupt(f"run paused by {self.signal_name}")
+[2026-12-24T10:48:09Z +10.9m] KeyboardInterrupt: run paused by SIGTERM
+background producer nondeterminism.policy?campaign=15fc99d816a6-0-0,reference_preparation=%7B%22direct%22%3A%20true%2C%20%22kinds%22%3A%20%5B%22reference.trajectories%22%5D%2C%20%22sequence_readings%22%3A%20~d0be03453b65: failed; producer raised Cancelled: optional producer stopped: the run is stopping
+Traceback (most recent call last):
+  File "/opt/forclift/forclift/core/artifact.py", line 1120, in _produce
+    result = self._build_outside_fingerprint(ref, ctx, slot)
+  File "/opt/forclift/forclift/core/artifact.py", line 1760, in _build_outside_fingerprint
+    result = self._build(ref, ctx, slot=slot, outer_roots=outer_roots)
+  File "/opt/forclift/forclift/core/artifact.py", line 1833, in _build
+    deps[dep] = self.produce(dep, ctx)  # ArtifactError propagates as-is
+                ~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/forclift/forclift/core/artifact.py", line 1006, in produce
+    result = self._produce(ref, ctx)
+  File "/opt/forclift/forclift/core/artifact.py", line 1067, in _produce
+    _wait_for_slot(slot, ref)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/artifact.py", line 761, in _wait_for_slot
+    cancellation.check()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/cancellation.py", line 147, in check
+    raise Cancelled(stop_reason(control))
+forclift.core.cancellation.Cancelled: optional producer stopped: the run is stopping
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/forclift/forclift/core/plan.py", line 1909, in _record_background_producer
+    resolved = future.result()
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/flow/lib/jobs.py", line 145, in call
+    value = run_fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/cancellation.py", line 102, in run
+    return fn(*args)
+  File "/opt/forclift/forclift/core/plan.py", line 1807, in produce_with_dispatch
+    return producer_ctx.store.produce(ref, producer_ctx)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/artifact.py", line 1006, in produce
+    result = self._produce(ref, ctx)
+  File "/opt/forclift/forclift/core/artifact.py", line 1120, in _produce
+    result = self._build_outside_fingerprint(ref, ctx, slot)
+  File "/opt/forclift/forclift/core/artifact.py", line 1760, in _build_outside_fingerprint
+    result = self._build(ref, ctx, slot=slot, outer_roots=outer_roots)
+  File "/opt/forclift/forclift/core/artifact.py", line 1833, in _build
+    deps[dep] = self.produce(dep, ctx)  # ArtifactError propagates as-is
+                ~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/forclift/forclift/core/artifact.py", line 1006, in produce
+    result = self._produce(ref, ctx)
+  File "/opt/forclift/forclift/core/artifact.py", line 1135, in _produce
+    raise err
+forclift.core.artifact.ArtifactError: reference.trajectories?campaign=15fc99d816a6-0-0: producer raised Cancelled: optional producer stopped: the run is stopping

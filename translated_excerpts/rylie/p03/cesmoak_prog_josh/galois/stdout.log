@@ -1,0 +1,240 @@
+uid=0(root) gid=0(root) groups=0(root)
+CRISP_API_BASE=http://litellm-proxy:4000/v1
+CRISP_API_MODEL=
+['cmake', PosixPath('/tmp/tmp7o34_xk4/cesmoak_prog_josh/test_case/CMakeLists.txt')]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpog9aqr5p
+src/prog.c: c37e161220624cdaf8af6d03f0e440a5d0cf6cf117ca3bcd62310e51c15da78e
+CMakeLists.txt: 90f89c203ae802510e69b08a6f4d8d5e6a02b34d7ea3bc53f84d1a99ee8569a8
+committed c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+ ** transpile
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+src_loc_annotations = True
+hayroll = True
+  * cc_custom
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+   * cc_custom_op
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+run <function _cc_impl at 0x775fbe884250>
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 sh -c 'cd /tmp/crisp_sandbox_1000/. && cmake -B build .'
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 sh -c 'cd /tmp/crisp_sandbox_1000/. && bear --output /tmp/crisp_sandbox_1000/compile_commands.json -- sh -c '"'"'cmake --build build'"'"''
+cc_custom_op result = 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom result = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+  * transpile_cc_op
+n_c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+n_cc = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+artifact = 0
+subdir = .
+src_loc_annotations = True
+hayroll = True
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 hayroll /tmp/crisp_sandbox_1000/compile_commands.json /tmp/crisp_sandbox_1000/translated_rust --project-dir .
+[2026-12-24 03:46:45.625] [info] [Pipeline.hpp:314] Number of tasks: 1
+[2026-12-24 03:46:45.625] [info] [Pipeline.hpp:317] /tmp/crisp_sandbox_1000/src/prog.c
+[2026-12-24 03:46:45.625] [info] [Pipeline.hpp:345] Using 1 worker thread(s)
+[2026-12-24 03:46:45.627] [info] [Pipeline.hpp:214] Source file for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.c
+[2026-12-24 03:46:46.142] [info] [Pipeline.hpp:214] Raw premise tree for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.premise_tree.raw.txt
+[2026-12-24 03:46:46.142] [info] [Pipeline.hpp:214] Premise tree for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.premise_tree.txt
+[2026-12-24 03:47:01.321] [error] [RustRefactorWrapper.hpp:178] Reaper exited with code 101
+[2026-12-24 03:47:01.321] [warning] [Pipeline.hpp:740] Skipping DefineSet  due to failure at stage Reaper: Reaper failed (exit code 101): [2m2026-12-24T03:47:00.863457Z[0m [32m INFO[0m main ThreadId(01) Using sysroot [3mworkspace[0m[2m=[0m/tmp/hayroll_1798084020851243862_8698/Cargo.toml [3msrc_root[0m[2m=[0mNone [3mroot[0m[2m=[0mNone
+[2m2026-12-24T03:47:01.315789Z[0m [32m INFO[0m main ThreadId(01) Failed to start proc-macro server [3me[0m[2m=[0mproc macro server disabled
+[2m2026-12-24T03:47:01.319026Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: invoked at R19
+[2m2026-12-24T03:47:01.319060Z[0m [32m INFO[0m main ThreadId(01) base_db::ParseQuery::parse(EditionedFileId(FileId(0), Edition2021)): executing query
+[2m2026-12-24T03:47:01.319072Z[0m [32m INFO[0m main ThreadId(01) [1mparse[0m[1m{[0m[3mfile_id[0m[2m=[0mEditionedFileId(FileId(0), Edition2021)[1m}[0m[2m:[0m FileTextQuery: invoked at R19
+[2m2026-12-24T03:47:01.319077Z[0m [32m INFO[0m main ThreadId(01) [1mparse[0m[1m{[0m[3mfile_id[0m[2m=[0mEditionedFileId(FileId(0), Edition2021)[1m}[0m[2m:[0m base_db::FileTextQuery::file_text(FileId(0)): executing query
+[2m2026-12-24T03:47:01.319515Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: invoked at R19
+[2m2026-12-24T03:47:01.319542Z[0m [32m INFO[0m main ThreadId(01) base_db::ParseQuery::parse(EditionedFileId(FileId(1), Edition2021)): executing query
+[2m2026-12-24T03:47:01.319551Z[0m [32m INFO[0m main ThreadId(01) [1mparse[0m[1m{[0m[3mfile_id[0m[2m=[0mEditionedFileId(FileId(1), Edition2021)[1m}[0m[2m:[0m FileTextQuery: invoked at R19
+[2m2026-12-24T03:47:01.319553Z[0m [32m INFO[0m main ThreadId(01) [1mparse[0m[1m{[0m[3mfile_id[0m[2m=[0mEditionedFileId(FileId(1), Edition2021)[1m}[0m[2m:[0m base_db::FileTextQuery::file_text(FileId(1)): executing query
+[2m2026-12-24T03:47:01.319799Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: invoked at R20
+[2m2026-12-24T03:47:01.319823Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: validated old memoized value
+[2m2026-12-24T03:47:01.319828Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: invoked at R20
+[2m2026-12-24T03:47:01.319830Z[0m [32m INFO[0m main ThreadId(01) ParseQuery: validated old memoized value
+[2m2026-12-24T03:47:01.319833Z[0m [32m INFO[0m main ThreadId(01) Found Rust files in the workspace [3mfound_files[0m[2m=[0m2
+
+
+thread 'main' (920) panicked at src/hayroll_ds.rs:338:22:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+[2026-12-24 03:47:01.328] [error] [Pipeline.hpp:840] Task 1/1 /tmp/crisp_sandbox_1000/src/prog.c failed: No reaped outputs generated for /tmp/crisp_sandbox_1000/src/prog.c
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:214] Hayroll performance profile for src/prog.c saved to: /tmp/crisp_sandbox_1000/translated_rust/src/src/prog.perf.json
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:898] Collected 0 Cargo.toml snippet(s) from subtasks
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:920] Build file build.rs saved to: /tmp/crisp_sandbox_1000/translated_rust/build.rs
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:920] Build file Cargo.toml saved to: /tmp/crisp_sandbox_1000/translated_rust/Cargo.toml
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:920] Build file lib.rs saved to: /tmp/crisp_sandbox_1000/translated_rust/lib.rs
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:920] Build file rust-toolchain.toml saved to: /tmp/crisp_sandbox_1000/translated_rust/rust-toolchain.toml
+[2026-12-24 03:47:01.329] [info] [Pipeline.hpp:957] Statistics saved to: /tmp/crisp_sandbox_1000/translated_rust/statistics.json
+[2026-12-24 03:47:01.330] [info] [Pipeline.hpp:980] Performance statistics saved to: /tmp/crisp_sandbox_1000/translated_rust/performance.json
+[2026-12-24 03:47:01.330] [info] [Pipeline.hpp:987] Successful splits: 0 total; 0.00 per completed task (0 completed task(s))
+[2026-12-24 03:47:01.330] [error] [Pipeline.hpp:997] 1 task(s) failed:
+[2026-12-24 03:47:01.330] [error] [Pipeline.hpp:1000]   /tmp/crisp_sandbox_1000/src/prog.c -> No reaped outputs generated for /tmp/crisp_sandbox_1000/src/prog.c
+
+c2rust process failed with code 1:
+['hayroll', '/tmp/crisp_sandbox_1000/compile_commands.json', '/tmp/crisp_sandbox_1000/translated_rust', '--project-dir', '.']
+transpile_cc_op result = 35f4113370524437331a5e26e1edfe6a7a6ef8661bb8a574313237cac25ae32a
+ ** transpile
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+  * cc_custom
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+   * cc_custom_op
+c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+artifact = driver
+found 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom_op result = 16943bfaad7053128f690bb8601cc70e8494fe72231a2b8590c3cac9c7ea5f16
+cc_custom result = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+  * transpile_cc_op
+n_c_code = 82e0a6c44b3782200bed15467c953e9a6e0c55ac2b4a44688eb57a399b282d7b
+n_cc = 3ef5acb087d39ac7bf082294c4e042285a12d0684a54b2e4fb951c898cb9cc7e
+artifact = 0
+subdir = .
+src_loc_annotations = False
+hayroll = False
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 mkdir -p build
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 mkdir -p translated_rust
+cd /tmp/crisp_sandbox_1000/. && timeout --kill-after=1 1800 c2rust transpile /tmp/crisp_sandbox_1000/compile_commands.json --output-dir /tmp/crisp_sandbox_1000/translated_rust --emit-build-files
+cd /tmp/crisp_sandbox_1000/translated_rust && timeout --kill-after=1 1800 cargo clean
+c2rust process succeeded with code 0:
+['c2rust', 'transpile', '/tmp/crisp_sandbox_1000/compile_commands.json', '--output-dir', '/tmp/crisp_sandbox_1000/translated_rust', '--emit-build-files']
+transpile_cc_op result = e482bb5831f4188d5c728aea8c2c4f444d66391c0650e2ee60e57e5fb9499c0a
+  * patch_cargo_toml
+code = 56577e5179b53d40383f55659da4d72150de8d4d77e762fb7e24833518208a73
+name = driver
+   * patch_cargo_toml_op
+code = 56577e5179b53d40383f55659da4d72150de8d4d77e762fb7e24833518208a73
+name = driver
+patch_cargo_toml_op result = e27256da0b41c9c0724bbbd7cb2f0e558627ec0db98d573ee0488d74dfc7c9ec
+patch_cargo_toml result = 7f4155e25cf0cad2a2980ef44beaf83348c415535f9ad0b19e3011f25cbe12d9
+  * patch_build_rs
+code = 7f4155e25cf0cad2a2980ef44beaf83348c415535f9ad0b19e3011f25cbe12d9
+libs[0] = m
+   * patch_build_rs_op
+code = 7f4155e25cf0cad2a2980ef44beaf83348c415535f9ad0b19e3011f25cbe12d9
+libs[0] = m
+patch_build_rs_op result = 75c8078262546210555935c94f7b3aa33aec7a3be7c0409e351518aed029fcad
+patch_build_rs result = 95e944ca6c05317000d58c2a92137d83615d9fbcf73078849a3a9cf465e8879b
+  * patch_cargo_toml_workspace
+code = 95e944ca6c05317000d58c2a92137d83615d9fbcf73078849a3a9cf465e8879b
+   * patch_cargo_toml_workspace_op
+code = 95e944ca6c05317000d58c2a92137d83615d9fbcf73078849a3a9cf465e8879b
+patch_cargo_toml_workspace_op result = 301e990696cdc357281ab2912b23e481996979a5d094c0c3ba8843906be0513f
+patch_cargo_toml_workspace result = ee2956efbc104a985f3741ea8f5ba0a8e023017174a0aaa0bec3a235d04151fa
+  * patch_upgrade_toolchain
+code = ee2956efbc104a985f3741ea8f5ba0a8e023017174a0aaa0bec3a235d04151fa
+   * patch_upgrade_toolchain_op
+code = ee2956efbc104a985f3741ea8f5ba0a8e023017174a0aaa0bec3a235d04151fa
+patch_upgrade_toolchain_op result = 564bf67ce5c1a610762669303619d3c1089c252cb79ea2c4e3f23dec22c9aba2
+patch_upgrade_toolchain result = 8709d7fd70046aaa213f9a99b0e76f93582aea7385c8ec53413d384d717a3d1f
+  * cargo_check_json_op
+code = 8709d7fd70046aaa213f9a99b0e76f93582aea7385c8ec53413d384d717a3d1f
+run <function cargo_check_json at 0x775fbe883b60>
+cd /tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/. && timeout --kill-after=1 1800 sh -c 'cd translated_rust && cargo check --message-format=json 2>/dev/null'
+[03:47:02     0] {"reason":"compiler-artifact","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/build.rs","edition":"2021","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/target/debug/build/driver/0645f2577e170fc1/out/build_script_build"],"executable":null,"fresh":false}
+[03:47:02     0] {"reason":"build-script-executed","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","linked_libs":["m"],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/target/debug/build/driver/9bf639292fa21ae0/out"}
+[03:47:02     0] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find type `p` in this scope\n  --> src/prog.rs:83:24\n   |\n83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };\n   |                        ^ not found in this scope\n\n","$message_type":"diagnostic","children":[],"level":"error","message":"cannot find type `p` in this scope","spans":[{"byte_end":3486,"byte_start":3485,"column_end":25,"column_start":24,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":"not found in this scope","line_end":83,"line_start":83,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":25,"highlight_start":24,"text":"pub static mut U: *mut p = unsafe { &raw const T as *mut p };"}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     0] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find value `T` in this scope\n  --> src/prog.rs:83:48\n   |\n66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];\n   | --------------------------------------------------------------- similarly named static `A` defined here\n...\n83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };\n   |                                                ^\n   |\nhelp: a static with a similar name exists\n   |\n83 - pub static mut U: *mut p = unsafe { &raw const T as *mut p };\n83 + pub static mut U: *mut p = unsafe { &raw const A as *mut p };\n   |\n\n","$message_type":"diagnostic","children":[{"children":[],"code":null,"level":"help","message":"a static with a similar name exists","rendered":null,"spans":[{"byte_end":3510,"byte_start":3509,"column_end":49,"column_start":48,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":83,"line_start":83,"suggested_replacement":"A","suggestion_applicability":"MaybeIncorrect","text":[{"highlight_end":49,"highlight_start":48,"text":"pub static mut U: *mut p = unsafe { &raw const T as *mut p };"}]}]}],"level":"error","message":"cannot find value `T` in this scope","spans":[{"byte_end":2832,"byte_start":2769,"column_end":64,"column_start":1,"expansion":null,"file_name":"src/prog.rs","is_primary":false,"label":"similarly named static `A` defined here","line_end":66,"line_start":66,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":64,"highlight_start":1,"text":"pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];"}]},{"byte_end":3510,"byte_start":3509,"column_end":49,"column_start":48,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":83,"line_start":83,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":49,"highlight_start":48,"text":"pub static mut U: *mut p = unsafe { &raw const T as *mut p };"}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     1] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find type `p` in this scope\n  --> src/prog.rs:83:58\n   |\n83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };\n   |                                                          ^ not found in this scope\n\n","$message_type":"diagnostic","children":[],"level":"error","message":"cannot find type `p` in this scope","spans":[{"byte_end":3520,"byte_start":3519,"column_end":59,"column_start":58,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":"not found in this scope","line_end":83,"line_start":83,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":59,"highlight_start":58,"text":"pub static mut U: *mut p = unsafe { &raw const T as *mut p };"}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     2] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find value `S` in this scope\n   --> src/prog.rs:134:45\n    |\n 66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];\n    | --------------------------------------------------------------- similarly named static `A` defined here\n...\n134 |         let mut N: ::core::ffi::c_int = K / S;\n    |                                             ^\n    |\nhelp: a static with a similar name exists\n    |\n134 -         let mut N: ::core::ffi::c_int = K / S;\n134 +         let mut N: ::core::ffi::c_int = K / A;\n    |\nhelp: you might be missing a const parameter\n    |\n130 | pub unsafe extern \"C\" fn f<const S: /* Type */>() -> ::core::ffi::c_float {\n    |                           +++++++++++++++++++++\n\n","$message_type":"diagnostic","children":[{"children":[],"code":null,"level":"help","message":"a static with a similar name exists","rendered":null,"spans":[{"byte_end":5646,"byte_start":5645,"column_end":46,"column_start":45,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":134,"line_start":134,"suggested_replacement":"A","suggestion_applicability":"MaybeIncorrect","text":[{"highlight_end":46,"highlight_start":45,"text":"        let mut N: ::core::ffi::c_int = K / S;"}]}]},{"children":[],"code":null,"level":"help","message":"you might be missing a const parameter","rendered":null,"spans":[{"byte_end":5380,"byte_start":5380,"column_end":27,"column_start":27,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":130,"line_start":130,"suggested_replacement":"<const S: /* Type */>","suggestion_applicability":"MaybeIncorrect","text":[{"highlight_end":27,"highlight_start":27,"text":"pub unsafe extern \"C\" fn f() -> ::core::ffi::c_float {"}]}]}],"level":"error","message":"cannot find value `S` in this scope","spans":[{"byte_end":2832,"byte_start":2769,"column_end":64,"column_start":1,"expansion":null,"file_name":"src/prog.rs","is_primary":false,"label":"similarly named static `A` defined here","line_end":66,"line_start":66,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":64,"highlight_start":1,"text":"pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];"}]},{"byte_end":5646,"byte_start":5645,"column_end":46,"column_start":45,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":134,"line_start":134,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":46,"highlight_start":45,"text":"        let mut N: ::core::ffi::c_int = K / S;"}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     3] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find value `S` in this scope\n   --> src/prog.rs:135:45\n    |\n 66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];\n    | --------------------------------------------------------------- similarly named static `A` defined here\n...\n135 |         let mut r: ::core::ffi::c_int = K % S;\n    |                                             ^\n    |\nhelp: a static with a similar name exists\n    |\n135 -         let mut r: ::core::ffi::c_int = K % S;\n135 +         let mut r: ::core::ffi::c_int = K % A;\n    |\nhelp: you might be missing a const parameter\n    |\n130 | pub unsafe extern \"C\" fn f<const S: /* Type */>() -> ::core::ffi::c_float {\n    |                           +++++++++++++++++++++\n\n","$message_type":"diagnostic","children":[{"children":[],"code":null,"level":"help","message":"a static with a similar name exists","rendered":null,"spans":[{"byte_end":5693,"byte_start":5692,"column_end":46,"column_start":45,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":135,"line_start":135,"suggested_replacement":"A","suggestion_applicability":"MaybeIncorrect","text":[{"highlight_end":46,"highlight_start":45,"text":"        let mut r: ::core::ffi::c_int = K % S;"}]}]},{"children":[],"code":null,"level":"help","message":"you might be missing a const parameter","rendered":null,"spans":[{"byte_end":5380,"byte_start":5380,"column_end":27,"column_start":27,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":130,"line_start":130,"suggested_replacement":"<const S: /* Type */>","suggestion_applicability":"MaybeIncorrect","text":[{"highlight_end":27,"highlight_start":27,"text":"pub unsafe extern \"C\" fn f() -> ::core::ffi::c_float {"}]}]}],"level":"error","message":"cannot find value `S` in this scope","spans":[{"byte_end":2832,"byte_start":2769,"column_end":64,"column_start":1,"expansion":null,"file_name":"src/prog.rs","is_primary":false,"label":"similarly named static `A` defined here","line_end":66,"line_start":66,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":64,"highlight_start":1,"text":"pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];"}]},{"byte_end":5693,"byte_start":5692,"column_end":46,"column_start":45,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":null,"line_end":135,"line_start":135,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":46,"highlight_start":45,"text":"        let mut r: ::core::ffi::c_int = K % S;"}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     4] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"error[E0425]: cannot find function `main_0` in this scope\n   --> src/prog.rs:178:30\n    |\n178 |         ::std::process::exit(main_0(\n    |                              ^^^^^^ not found in this scope\n\n","$message_type":"diagnostic","children":[],"level":"error","message":"cannot find function `main_0` in this scope","spans":[{"byte_end":7507,"byte_start":7501,"column_end":36,"column_start":30,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":"not found in this scope","line_end":178,"line_start":178,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":36,"highlight_start":30,"text":"        ::std::process::exit(main_0("}]}],"code":{"code":"E0425","explanation":"An unresolved name was used.\n\nErroneous code examples:\n\n```compile_fail,E0425\nsomething_that_doesnt_exist::foo;\n// error: unresolved name `something_that_doesnt_exist::foo`\n\n// or:\n\ntrait Foo {\n    fn bar() {\n        Self; // error: unresolved name `Self`\n    }\n}\n\n// or:\n\nlet x = unknown_variable;  // error: unresolved name `unknown_variable`\n```\n\nPlease verify that the name wasn't misspelled and ensure that the\nidentifier being referred to is valid for the given situation. Example:\n\n```\nenum something_that_does_exist {\n    Foo,\n}\n```\n\nOr:\n\n```\nmod something_that_does_exist {\n    pub static foo : i32 = 0i32;\n}\n\nsomething_that_does_exist::foo; // ok!\n```\n\nOr:\n\n```\nlet unknown_variable = 12u32;\nlet x = unknown_variable; // ok!\n```\n\nIf the item is not defined in the current module, it must be imported using a\n`use` statement, like so:\n\n```\n# mod foo { pub fn bar() {} }\n# fn main() {\nuse foo::bar;\nbar();\n# }\n```\n\nIf the item you are importing is not defined in some super-module of the\ncurrent module, then it must also be declared as public (e.g., `pub fn`).\n"}}}
+[03:47:02     4] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"warning: unnecessary `unsafe` block\n  --> src/prog.rs:76:46\n   |\n76 | pub static mut n: *mut ::core::ffi::c_char = unsafe { &raw const B as *mut ::core::ffi::c_char };\n   |                                              ^^^^^^ unnecessary `unsafe` block\n   |\n   = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default\n\n","$message_type":"diagnostic","children":[{"children":[],"code":null,"level":"note","message":"`#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default","rendered":null,"spans":[]}],"level":"warning","message":"unnecessary `unsafe` block","spans":[{"byte_end":3192,"byte_start":3186,"column_end":52,"column_start":46,"expansion":null,"file_name":"src/prog.rs","is_primary":true,"label":"unnecessary `unsafe` block","line_end":76,"line_start":76,"suggested_replacement":null,"suggestion_applicability":null,"text":[{"highlight_end":52,"highlight_start":46,"text":"pub static mut n: *mut ::core::ffi::c_char = unsafe { &raw const B as *mut ::core::ffi::c_char };"}]}],"code":{"code":"unused_unsafe","explanation":null}}}
+[03:47:02     5] {"reason":"compiler-message","package_id":"path+file:///tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust#driver@0.0.0","manifest_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/Cargo.toml","target":{"kind":["cdylib"],"crate_types":["cdylib"],"name":"driver","src_path":"/tmp/crisp_sandbox_1000.sb.1opqQ9Ilu9s/translated_rust/lib.rs","edition":"2021","doc":true,"doctest":false,"test":true},"message":{"rendered":"For more information about this error, try `rustc --explain E0425`.\n","$message_type":"diagnostic","children":[],"level":"failure-note","message":"For more information about this error, try `rustc --explain E0425`.","spans":[],"code":null}}
+[03:47:02     5] {"reason":"build-finished","success":false}
+error[E0425]: cannot find type `p` in this scope
+  --> src/prog.rs:83:24
+   |
+83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };
+   |                        ^ not found in this scope
+
+error[E0425]: cannot find value `T` in this scope
+  --> src/prog.rs:83:48
+   |
+66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];
+   | --------------------------------------------------------------- similarly named static `A` defined here
+...
+83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };
+   |                                                ^
+   |
+help: a static with a similar name exists
+   |
+83 - pub static mut U: *mut p = unsafe { &raw const T as *mut p };
+83 + pub static mut U: *mut p = unsafe { &raw const A as *mut p };
+   |
+
+error[E0425]: cannot find type `p` in this scope
+  --> src/prog.rs:83:58
+   |
+83 | pub static mut U: *mut p = unsafe { &raw const T as *mut p };
+   |                                                          ^ not found in this scope
+
+error[E0425]: cannot find value `S` in this scope
+   --> src/prog.rs:134:45
+    |
+ 66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];
+    | --------------------------------------------------------------- similarly named static `A` defined here
+...
+134 |         let mut N: ::core::ffi::c_int = K / S;
+    |                                             ^
+    |
+help: a static with a similar name exists
+    |
+134 -         let mut N: ::core::ffi::c_int = K / S;
+134 +         let mut N: ::core::ffi::c_int = K / A;
+    |
+help: you might be missing a const parameter
+    |
+130 | pub unsafe extern "C" fn f<const S: /* Type */>() -> ::core::ffi::c_float {
+    |                           +++++++++++++++++++++
+
+error[E0425]: cannot find value `S` in this scope
+   --> src/prog.rs:135:45
+    |
+ 66 | pub static mut A: [::core::ffi::c_int; 8388608] = [0; 8388608];
+    | --------------------------------------------------------------- similarly named static `A` defined here
+...
+135 |         let mut r: ::core::ffi::c_int = K % S;
+    |                                             ^
+    |
+help: a static with a similar name exists
+    |
+135 -         let mut r: ::core::ffi::c_int = K % S;
+135 +         let mut r: ::core::ffi::c_int = K % A;
+    |
+help: you might be missing a const parameter
+    |
+130 | pub unsafe extern "C" fn f<const S: /* Type */>() -> ::core::ffi::c_float {
+    |                           +++++++++++++++++++++
+
+error[E0425]: cannot find function `main_0` in this scope
+   --> src/prog.rs:178:30
+    |
+178 |         ::std::process::exit(main_0(
+    |                              ^^^^^^ not found in this scope
+
+warning: unnecessary `unsafe` block
+  --> src/prog.rs:76:46
+   |
+76 | pub static mut n: *mut ::core::ffi::c_char = unsafe { &raw const B as *mut ::core::ffi::c_char };
+   |                                              ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0425`.
+cargo_check_json_op result = 9a464016fe53cd38931a7b0f2ca3de06ca84a0d9c176612d63c187f9fb825589
+error: build failed after transpile

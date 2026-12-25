@@ -1,0 +1,314 @@
+/tmp/tmp7ut6gnjs/cesmoak_convert_josh/test_case/build /tmp/tmp7ut6gnjs/cesmoak_convert_josh/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp7ut6gnjs/cesmoak_convert_josh/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 12 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/src/convert.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 883 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 101 ms
+Preparation pass 3 (uniquify_built) took 14 ms
+Preparation pass 4 (demote_overridden_weak_fns) took 15 ms
+xj-hoist-embedded-tag-defs completed in 0.0 seconds
+xj-hoist-embedded-tag-defs stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/src/convert.c
+
+==========================
+xj-hoist-embedded-tag-defs stdout:
+==========================
+
+==========================
+Preparation pass 5 (hoist_embedded_tag_definitions) took 68 ms
+xj-locate-joined-decls completed in 0.0 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_06_split_joined_decls/src/convert.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 395
+Number of multi-declarator decl locs at user scope: 1
+Number of multi-declarator decl locations with global storage: 0
+Number of decl locations not yet handled: 0
+
+==========================
+Preparation pass 6 (split_joined_decls) took 65 ms
+Collected declarations after preprocessing: 1 TUs
+Preparation pass 7 (expand_preprocessor) took 211 ms
+K&R elimination: rewrote 0 site(s)
+Preparation pass 8 (eliminate_knr) took 77 ms
+Redirected 0 nexttoward calls to nextafter
+Preparation pass 9 (redirect_nexttoward) took 46 ms
+xj-prepare-unionbitcasts completed in 0.0 seconds
+xj-prepare-unionbitcasts stderr:
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/src/convert.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+
+Preparation pass 10 (convert_union_bitcasts) took 74 ms
+xj-prepare-atomics completed in 0.0 seconds
+xj-prepare-atomics stderr:
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/src/convert.nolines.i: promoted 0 global(s) to C11 atomics
+
+Preparation pass 11 (promote_atomics) took 66 ms
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform completed in 0.1 seconds
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform stderr:
+--- xj-prepare-pointertransform stderr ---
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/src/convert.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+--- xj-prepare-baserewrite stderr ---
+[SUMMARY] xj-prepare-baserewrite: considered 0 pointers, reconstructed 0 (param 0, local 0, lvalue 0); 0 unresolved, 0 declined, 0 functions not analyzable
+
+Preparation pass 12 (pointertransform) took 153 ms
+Preparation pass 13 (uniquify_statics) took 56 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/src/convert.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/src/convert.nolines.i'], output='CMakeFiles/driver.dir/src/convert.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/src/convert.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/src/convert.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/src/convert.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/src/convert.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/src/convert.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/src/convert.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/src/convert.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/src/convert.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/src/convert.c.o',
+                                         '-o',
+                                         'driver'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/src/convert.c.o'],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+Running PANGS disposition analysis; this can take a while for larger programs...
+. (0.30 s)
+Preparation pass 14 (run_pangs_disposition) took 485 ms
+Applying PANGS source edits...
+... PANGS source edits applied, elapsed: 0.0
+
+================================================================================
+STEP 2b: Finding struct/union dependencies
+================================================================================
+
+================================================================================
+SUMMARY
+================================================================================
+
+Found 1 localized global definitions:
+  - h12_to_char: char[4096] at /tmp/xj-res/pangs-materialize-d87vl005/stage/src/convert.nolines.i:459
+================================================================================
+
+================================================================================
+STEPS 5 & 6: Modifying function signatures and call sites
+================================================================================
+
+Context functions to modify: {'build_table', 'deck_to_fortran'}
+
+  --- Step 8: Replacing global variable accesses ---
+
+  --- Step 3: Creating xj_globals.h ---
+  Creating full definition header at /tmp/xj-res/pangs-materialize-d87vl005/stage/xj_globals.h
+
+  --- Step 4: Initializing xjgv in main() ---
+
+  Globals to copy into main before xjgv: set()
+  Found main() at /tmp/xj-res/pangs-materialize-d87vl005/stage/src/convert.nolines.i:566
+  Added xjgv initialization in main()
+
+  --- Step 7: Blanking original global definitions ---
+
+  --- Step 9: Adding includes and type definitions ---
+================================================================================
+Preparation pass 15 (localize_mutable_globals) took 288 ms
+Preparation pass 16 (prep_un_uniquify_static_inline_fns) took 35 ms
+Preparation pass 17 (context_guidance) took 49 ms
+Preparation pass 18 (pre_refold_consolidation) took 36 ms
+Refolding /tmp/xj-res/c_19_refold_preprocessor/src/convert.nolines.i to /tmp/xj-res/c_19_refold_preprocessor/src/convert.c
+['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/convert.c.o', '-c', '/tmp/xj-res/c_19_refold_preprocessor/src/convert.nolines.i']
+[    0.000][info ][log..................]  log level set to info
+[    0.301][info ][json.................]  refold JSON file '/tmp/xj-res/c_07_expand_preprocessor/src/convert.nolines.refoldmap.json' validated
+[    0.330][info ][plan.................]  starting refold [production attempt 0]: tu=/tmp/xj-res/c_07_expand_preprocessor/src/convert.c ppBytes=27627 ppModBytes=27916 ppTokens=6269 ppModTokens=6311
+[    1.137][info ][fallback.............]  attempt 0 is limited by alignment ambiguity, and 1 of 2 certified window(s) carry it; probing resolution, which replans this translation unit once and then realizes each window's enumerated candidate maps as a complete refold apiece
+[    1.144][info ][plan.................]  starting refold [alignment resolution probe]: tu=/tmp/xj-res/c_07_expand_preprocessor/src/convert.c ppBytes=27627 ppModBytes=27916 ppTokens=6269 ppModTokens=6311
+[    1.155][info ][plan.................]  starting refold [alignment candidate map simulation 1]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 1 of 18
+[    1.172][info ][plan.................]  starting refold [alignment candidate map simulation 2]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 2 of 18
+[    1.189][info ][plan.................]  starting refold [alignment candidate map simulation 3]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 3 of 18
+[    1.207][info ][plan.................]  starting refold [alignment candidate map simulation 4]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 4 of 18
+[    1.223][info ][plan.................]  starting refold [alignment candidate map simulation 5]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 5 of 18
+[    1.239][info ][plan.................]  starting refold [alignment candidate map simulation 6]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 6 of 18
+[    1.255][info ][plan.................]  starting refold [alignment candidate map simulation 7]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 7 of 18
+[    1.269][info ][plan.................]  starting refold [alignment candidate map simulation 8]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 8 of 18
+[    1.284][info ][plan.................]  starting refold [alignment candidate map simulation 9]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 9 of 18
+[    1.299][info ][plan.................]  starting refold [alignment candidate map simulation 10]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 10 of 18
+[    1.314][info ][plan.................]  starting refold [alignment candidate map simulation 11]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 11 of 18
+[    1.331][info ][plan.................]  starting refold [alignment candidate map simulation 12]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 12 of 18
+[    1.348][info ][plan.................]  starting refold [alignment candidate map simulation 13]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 13 of 18
+[    1.364][info ][plan.................]  starting refold [alignment candidate map simulation 14]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 14 of 18
+[    1.381][info ][plan.................]  starting refold [alignment candidate map simulation 15]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 15 of 18
+[    1.398][info ][plan.................]  starting refold [alignment candidate map simulation 16]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 16 of 18
+[    1.415][info ][plan.................]  starting refold [alignment candidate map simulation 17]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 17 of 18
+[    1.432][info ][plan.................]  starting refold [alignment candidate map simulation 18]: window 1 A=[3134,6269) B=[3137,6311): enumerated map 18 of 18
+[    1.449][info ][plan.................]  starting refold [alignment candidate map simulation 19]: window 1 A=[3134,6269) B=[3137,6311): structure-repair candidate map 1 of 1
+[    1.464][info ][plan.................]  starting refold [alignment candidate map simulation 20]: window 1 A=[3134,6269) B=[3137,6311): core-forced alignment, to test whether declining is admissible
+[    1.475][info ][fallback.............]  alignment resolution probe finished: realized 20 candidate map(s) as complete refolds
+[    1.475][info ][fallback.............]  attempt 0 is limited by alignment ambiguity, but every ambiguous certification window kept its core-forced anchors; re-planning would reproduce this attempt, so this result stands
+[    1.491][info ][finished.............]  wrote refolded C source: /tmp/xj-res/c_19_refold_preprocessor/src/convert.c
+[    1.491][info ][finished.............]  wrote materialized edit map: /tmp/xj-res/c_19_refold_preprocessor/src/convert.nolines.editmap.json
+Preparation pass 19 (refold_preprocessor) took 1566 ms
+Found build target: BuildTarget(key='driver', type=<TargetType.EXECUTABLE: 'executable'>, stem_not_unique='driver')
+@@@@@@@@@@@@@@@@@@@@ targets.py Link info for driver : {'inputs': ['CMakeFiles/driver.dir/src/convert_c.o'], 'c_files': [], 'libs': [], 'lib_dirs': [], 'type': 'exe'}
+Running Tenjin's c2rust translation...
+Improvement pass 1 synsub took 151 ms (then cleanup took another 0 ms)
+
+
+
+Improvement pass 2 lift-call-args took 9495 ms (then cleanup took another 340 ms)
+
+
+
+Improvement pass 3 fmt took 159 ms (then cleanup took another 301 ms)
+
+
+
+Improvement pass 4 fix took 254 ms (then cleanup took another 131 ms)
+
+
+
+Improvement pass 5 trimdead took 3011 ms (then cleanup took another 310 ms)
+
+
+
+Improvement pass 6 ununsafe took 3160 ms (then cleanup took another 173 ms)
+
+
+
+Improvement pass 7 fix took 276 ms (then cleanup took another 142 ms)
+
+
+
+TENJIN: Trivial numeric cast removal: Ran cargo clippy+build 2+1 times, with 0 failures.
+TENJIN: Trivial numeric cast removal: Removed 41 casts.
+Improvement pass 8 trivial-numeric-casts took 2193 ms (then cleanup took another 249 ms)
+
+
+
+Improvement pass 9 clippy-fix took 560 ms (then cleanup took another 317 ms)
+
+
+
+Improvement pass 10 clippy-whiteout-no-effect-paths took 2784 ms (then cleanup took another 340 ms)
+
+
+
+TENJIN WARNING: cargo check failed after trimming b'  unused_mut' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![feature(extern_types)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(dead_code)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(unused_mut)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(mutable_transmutes)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(unused_assignments)]' in /tmp/xj-res/11_trim-allows restoring original content.
+Improvement pass 11 trim-allows took 2323 ms (then cleanup took another 217 ms)
+
+
+
+Improvement pass 12 fmt took 148 ms (then cleanup took another 307 ms)
+
+
+
+Translation finished.
+Collecting static code quality measurements...
+Tenjin's initial, un-improved Rust output:
+{'clippy_lints': 13,
+ 'files_count': 3,
+ 'nonempty_lines_count': 641,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 12,
+ 'total_unsafe_fns_count': 7,
+ 'total_unsafe_fns_ratio': 0.583}
+Tenjin's final, improved Rust output:
+{'clippy_lints': 6,
+ 'files_count': 3,
+ 'nonempty_lines_count': 520,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 12,
+ 'total_unsafe_fns_count': 5,
+ 'total_unsafe_fns_ratio': 0.417}
+/tmp/driver /tmp/tmp7ut6gnjs/cesmoak_convert_josh/test_case/build /tmp/tmp7ut6gnjs/cesmoak_convert_josh/test_case

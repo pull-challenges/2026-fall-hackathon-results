@@ -1,0 +1,63 @@
+[IDEAS] Project: drake_box3d
+[IDEAS] Input: /tmp/tmp30_h2bzo/drake_box3d
+[IDEAS] Output: /tmp/tmp0wyqcac6
+kernel                   exit 0
+status                   exit 0
+lsm                      exit 1
+codex                    exit 0
+landlock-abi             exit 0
+seccomp-install          exit 0
+sandbox-policy           exit 0
+sandbox-step             exit 0
+curl -fsSL --retry 3 -o src/ideas/model_prices.json.tmp https://raw.githubusercontent.com/BerriAI/litellm/f2118fc7670ba3fa736d9b8f4deef9077a45a720/model_prices_and_context_window.json
+echo "91da1a98e194e0d7c436aaf970800c8e734d70cc78027cfe314d5b27dfaf9a4c  src/ideas/model_prices.json.tmp" | sha256sum --check --quiet
+mv src/ideas/model_prices.json.tmp src/ideas/model_prices.json
+Re-run cmake no build system arguments
+-- The C compiler identification is Clang 23.1.9
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/IDEAS/examples/drake_box3d/build-ninja
+--- Bear ---
+      1 SUCCEEDED
+
+[2026-12-24 10:37:00,756][ideas.consolidate][INFO] - Parsing /home/user/IDEAS/examples/drake_box3d/test_case/main.c ...
+[2026-12-24 10:37:00,756][ideas.consolidate][INFO] - Parsing /home/user/IDEAS/examples/drake_box3d/test_case/types.c ...
+[2026-12-24 10:37:00,756][ideas.consolidate][INFO] - Parsing /home/user/IDEAS/examples/drake_box3d/test_case/core.c ...
+[2026-12-24 10:37:00,757][ideas.consolidate][INFO] - Parsing /home/user/IDEAS/examples/drake_box3d/test_case/arena_allocator.c ...
+[2026-12-24 10:37:00,757][ideas.consolidate][INFO] - Parsing /home/user/IDEAS/examples/drake_box3d/test_case/math_functions.c ...
+[2026-12-24 10:37:04,430][ideas.consolidate][INFO] - Found 199 symbols and 199 groups in build-ninja/driver.d/compile_commands.json!
+[2026-12-24 10:37:04,512][ideas.consolidate][ERROR] - Consolidated C in /home/user/IDEAS/examples/drake_box3d/test_crates/driver-sys/src/lib.c does not compile!
+/home/user/IDEAS/examples/drake_box3d/test_case/core.h:135:18: error: expected ';' at end of declaration list
+  135 |     int64_t value _Alignas(8);
+      |                  ^
+      |                  ;
+1 error generated.
+Traceback (most recent call last):
+  File "/home/user/IDEAS/src/ideas/consolidate.py", line 745, in main
+    _main(cast(ConsolidateConfig, OmegaConf.to_object(cfg)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/IDEAS/src/ideas/consolidate.py", line 689, in _main
+    raise ValueError(f"Consolidated C in {c_src_path} does not compile!\n{error}")
+ValueError: Consolidated C in /home/user/IDEAS/examples/drake_box3d/test_crates/driver-sys/src/lib.c does not compile!
+/home/user/IDEAS/examples/drake_box3d/test_case/core.h:135:18: error: expected ';' at end of declaration list
+  135 |     int64_t value _Alignas(8);
+      |                  ^
+      |                  ;
+1 error generated.
+
+--- Project Completion Count for test_crates/testgen_io.jsonl ---
+
+--- Aggregated Test Count for test_crates/testgen_io.jsonl ---
+
+--- Branch Coverage for test_crates/testgen_io.tsv ---
+  no coverage data
+--- Translation Count for translation.intel ---
+--- Minify Outcomes for translation.intel/*-ffi/minify.log ---
+
+--- Lines Deleted for translation.intel/*-ffi/minify.json ---
+  0 crate(s): 0/0 line(s) (0.0%)

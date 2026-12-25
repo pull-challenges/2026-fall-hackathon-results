@@ -1,0 +1,22 @@
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+Makefile:38: No projects found in examples/Test-Corpus/Public-Tests. You may need to re-run commands!
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+[LANDLOCK] env CC=clang CFLAGS=-w CARGO_NET_OFFLINE=true DEBUGINFOD_URLS= GIT_AUTHOR_NAME=openai/gpt-6-luna/medium GIT_AUTHOR_EMAIL=ideas@openrouter GIT_COMMITTER_NAME=openai/gpt-6-luna/medium GIT_COMMITTER_EMAIL=ideas@openrouter RUSTUP_TOOLCHAIN=1.99.0 RUNNER_TOOLCHAIN=1.94.1 HOME=/tmp/landlock.5tri0xvl/home TMPDIR=/tmp/landlock.5tri0xvl/tmp CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup UV_PYTHON_INSTALL_DIR=/home/user/.local/share/uv/python UV_CACHE_DIR=/tmp/landlock.5tri0xvl/uv-cache UV_NO_SYNC=1 cmake -S test_case -B build-ninja -G Ninja -DCMAKE_C_COMPILER=clang
+[LANDLOCK] env CC=clang CFLAGS=-w CARGO_NET_OFFLINE=true DEBUGINFOD_URLS= GIT_AUTHOR_NAME=openai/gpt-6-luna/medium GIT_AUTHOR_EMAIL=ideas@openrouter GIT_COMMITTER_NAME=openai/gpt-6-luna/medium GIT_COMMITTER_EMAIL=ideas@openrouter RUSTUP_TOOLCHAIN=1.99.0 RUNNER_TOOLCHAIN=1.94.1 HOME=/tmp/landlock.ugliyxg8/home TMPDIR=/tmp/landlock.ugliyxg8/tmp CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup UV_PYTHON_INSTALL_DIR=/home/user/.local/share/uv/python UV_CACHE_DIR=/tmp/landlock.ugliyxg8/uv-cache UV_NO_SYNC=1 uv run python -m ideas.bear --output-dir build-ninja -- cmake --build build-ninja --target all
+warning: `VIRTUAL_ENV=/home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df` does not match the project environment path `/home/user/IDEAS/.venv` and will be ignored; use `--active` to target the active environment instead
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+Makefile:38: No projects found in examples/Test-Corpus/Public-Tests. You may need to re-run commands!
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+[LANDLOCK] env CC=clang CFLAGS=-w CARGO_NET_OFFLINE=true DEBUGINFOD_URLS= GIT_AUTHOR_NAME=openai/gpt-6-luna/medium GIT_AUTHOR_EMAIL=ideas@openrouter GIT_COMMITTER_NAME=openai/gpt-6-luna/medium GIT_COMMITTER_EMAIL=ideas@openrouter RUSTUP_TOOLCHAIN=1.99.0 RUNNER_TOOLCHAIN=1.94.1 HOME=/tmp/landlock.bsqvjyhb/home TMPDIR=/tmp/landlock.bsqvjyhb/tmp CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup UV_PYTHON_INSTALL_DIR=/home/user/.local/share/uv/python UV_CACHE_DIR=/tmp/landlock.bsqvjyhb/uv-cache UV_NO_SYNC=1 uv run python -m ideas.consolidate cargo_toml=test_crates/driver-sys/Cargo.toml compile_commands=build-ninja/driver.d/compile_commands.json links=build-ninja/driver.d/links.json vcs=git hydra.output_subdir=.consolidate hydra.job.name=consolidate hydra.run.dir=test_crates/driver-sys
+warning: `VIRTUAL_ENV=/home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df` does not match the project environment path `/home/user/IDEAS/.venv` and will be ignored; use `--active` to target the active environment instead
+make[2]: *** [/home/user/IDEAS/IDEAS.mk:113: test_crates/driver-sys/Cargo.toml] Error 1
+make[1]: [Makefile:133: examples/drake_box3d/.testgen] Error 2 (ignored)
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+Makefile:38: No projects found in examples/Test-Corpus/Public-Tests. You may need to re-run commands!
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+make[2]: *** No rule to make target 'translation.intel/driver-rs/Cargo.toml', needed by 'translate'.  Stop.
+make[1]: [Makefile:163: examples/drake_box3d/.translate] Error 2 (ignored)
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+Makefile:38: No projects found in examples/Test-Corpus/Public-Tests. You may need to re-run commands!
+find: ‘examples/Test-Corpus/Public-Tests’: No such file or directory
+error: manifest path `examples/drake_box3d/translation.intel/Cargo.toml` does not exist

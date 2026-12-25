@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "luggage.c::matches": "crate::f_luggage_c_all::matches",
+    "luggage.c::addRoutingDirectiveToList": "crate::f_luggage_c_all::addRoutingDirectiveToList",
+    "luggage.c::supersedes": "crate::f_luggage_c_all::supersedes",
+    "luggage.c::superseded": "crate::f_luggage_c_all::superseded",
+    "luggage.c::printMatchingDirectives": "crate::f_luggage_c_all::printMatchingDirectives"
+  },
+  "types": {
+    "RoutingDirective": "RoutingDirective"
+  },
+  "types_not_needed": {}
+}

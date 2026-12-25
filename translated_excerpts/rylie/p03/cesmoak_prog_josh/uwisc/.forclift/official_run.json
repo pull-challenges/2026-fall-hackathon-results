@@ -1,0 +1,124 @@
+{
+  "build_scratch": "/work/job-ytx20ogc/results/builds",
+  "case_name": "cesmoak_prog_josh",
+  "container_runtime": null,
+  "deadline": {
+    "deadline_unix": "1798103461",
+    "delivery_reserve_s": null,
+    "finish_s": "360",
+    "from_transport": true
+  },
+  "host_suite": {
+    "requested": null,
+    "staged": false
+  },
+  "inputs": {
+    "configurations": {
+      "presets": [],
+      "source": "derived in-pipeline"
+    },
+    "link_closure": false,
+    "suite": {
+      "staged": false
+    }
+  },
+  "model": {
+    "agent": "claude",
+    "notes": []
+  },
+  "notes": [],
+  "result": {
+    "exit_code": 0,
+    "export": {
+      "build_check": {
+        "candidates": [
+          {
+            "built": true,
+            "rc": 0,
+            "result": "built",
+            "seconds": 10.0,
+            "source": "live"
+          }
+        ],
+        "chosen_because": "builds with the evaluator's command"
+      },
+      "files": 14,
+      "source": "live"
+    },
+    "export_skipped": [],
+    "pipeline_exit_code": 124,
+    "pipeline_status": "timed_out"
+  },
+  "runner_args": [
+    "/work/job-ytx20ogc/cesmoak_prog_josh",
+    "--results",
+    "/work/job-ytx20ogc/results",
+    "--case-name",
+    "cesmoak_prog_josh",
+    "--dag-workers",
+    "2",
+    "--repair-workers",
+    "2",
+    "--integration-workers",
+    "1",
+    "--agent-self-check"
+  ],
+  "sandbox": {
+    "attestation": "run_state.json",
+    "setting": "ladder",
+    "unattested_ok": "1"
+  },
+  "schema": 1,
+  "signed": true,
+  "sizing": {
+    "capacity": {
+      "cpus": 16,
+      "disk_gb": 723.7,
+      "memory_mb": 11781,
+      "sources": {
+        "cpus": "affinity",
+        "disk": "free on /work/job-ytx20ogc",
+        "memory": "MemTotal"
+      }
+    },
+    "env": {
+      "FORCLIFT_AGENT_UID_COUNT": "128",
+      "FORCLIFT_AGENT_WORK_ALERT_GB": "279",
+      "FORCLIFT_DISK_FLOOR_GB": "108.6",
+      "FORCLIFT_DISK_PRUNE_LIVE": "1",
+      "FORCLIFT_EFFECTIVE_CPUS": "16",
+      "FORCLIFT_EFFECTIVE_MEMORY_MB": "10757",
+      "FORCLIFT_LANDING_GAP_SLOTS": "1",
+      "FORCLIFT_LANDING_OWNERS": "2",
+      "FORCLIFT_LANDING_SNAPSHOT_CPUS": "8",
+      "FORCLIFT_RUN_AGENT_CAP": "1",
+      "FORCLIFT_TASK_MEMORY_MB": "11781"
+    },
+    "light_agent_bounds": {
+      "cpu": 32,
+      "disk": 370.27,
+      "memory": 2.09
+    },
+    "light_agents": 2,
+    "runner_args": [
+      "--dag-workers",
+      "2",
+      "--repair-workers",
+      "2",
+      "--integration-workers",
+      "1"
+    ]
+  },
+  "support_catalogue": {
+    "files": 5012,
+    "manifest_sha256": "80098e91ac67899973b08c0d98ea64b6b7338cb5705e4942b639bfdddf5562a8",
+    "mode": "commit",
+    "pipeline_commit": "cffb638c8d3260982d07091c4e2e97b10963cb6f38933ecb2fee8e38d2b62821",
+    "pipeline_commit_source": "runtime_content"
+  },
+  "task_cpus": 16,
+  "worker_uids": {
+    "base": 10001,
+    "count": 128
+  }
+}

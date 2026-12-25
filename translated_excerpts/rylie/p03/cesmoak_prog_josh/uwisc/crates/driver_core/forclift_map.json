@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "src/prog.c::c": "crate::f_src_prog_c_all::c",
+    "src/prog.c::e": "crate::f_src_prog_c_all::e",
+    "src/prog.c::f": "crate::f_src_prog_c_all::f",
+    "src/prog.c::g": "crate::f_src_prog_c_all::g"
+  },
+  "types": {
+    "p": "P"
+  },
+  "types_not_needed": {}
+}

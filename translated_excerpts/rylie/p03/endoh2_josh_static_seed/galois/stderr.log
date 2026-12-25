@@ -1,0 +1,29 @@
++ set -u
++ set -o pipefail
++ id
++ '[' -z http://litellm-proxy:4000/v1 ']'
++ echo CRISP_API_BASE=http://litellm-proxy:4000/v1
++ echo CRISP_API_MODEL=
++++ dirname /usr/c2rust_execution/c2rust_commands.sh
+++ cd /usr/c2rust_execution
+++ pwd
++ local_upload_py=/usr/c2rust_execution/local_upload.py
+++ cd /tmp/tmpr4so4yxu
+++ pwd
++ export CRISP_LOG_DIR=/tmp/tmpr4so4yxu
++ CRISP_LOG_DIR=/tmp/tmpr4so4yxu
++ uv run --project /opt/tractor-crisp /opt/tractor-crisp/scripts/test_eval.py --no-git --relax-implicit-none /tmp/tmpihcclxqh/endoh2_josh_static_seed/test_case -- --on-accept /usr/c2rust_execution/local_upload.py
+   Building crisp @ file:///opt/tractor-crisp
+      Built crisp @ file:///opt/tractor-crisp
+Uninstalled 1 package in 3ms
+Installed 1 package in 2ms
+error: transpile of driver failed
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+[2026-12-24 13:47:57 +0000] [99] [INFO] Running on http://0.0.0.0:33911 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`
+[2026-12-24 13:58:55 +0000] [99] [INFO] Running on http://0.0.0.0:43271 (CTRL + C to quit)
+[2026-12-24 14:05:58 +0000] [99] [INFO] Running on http://0.0.0.0:54711 (CTRL + C to quit)
+warning: unused config key `unstable.sparse-registry` in `/usr/local/cargo/config.toml`

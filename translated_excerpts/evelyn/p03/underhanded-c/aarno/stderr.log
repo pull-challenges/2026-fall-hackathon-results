@@ -1,0 +1,45 @@
++ mkdir build
++ pushd build
++ TENJIN=/local_wrapper/tenjin/cli/10j
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ /local_wrapper/tenjin/cli/10j exec cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmpboxr9q98/underhanded-c/test_case
+++ python3 /usr/c2rust_execution/get_target.py . name
++ target_name=driver
+++ python3 /usr/c2rust_execution/get_target.py . type
++ target_type=EXECUTABLE
++ RESULTSDIR=/tmp/xj-res
++ mkdir /tmp/xj-res
++ mv compile_commands.json /tmp/tmpboxr9q98/underhanded-c/test_case
++ ulimit -Hs
++ ulimit -s
++ ulimit -s 31000
++ ulimit -s
++ '[' -f /tmp/tmpboxr9q98/underhanded-c/test_case/CMakePresets.json ']'
++ '[' -f /tmp/tmpboxr9q98/underhanded-c/test_case/test_case/configuration.json ']'
++ '[' -f /tmp/tmpboxr9q98/underhanded-c/test_case/configuration.json ']'
++ /local_wrapper/tenjin/cli/10j translate --resultsdir /tmp/xj-res --codebase /tmp/tmpboxr9q98/underhanded-c/test_case --guidance '' --cratename driver
+   Compiling c2rust-ast-exporter v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-ast-exporter)
+   Compiling c2rust-transpile v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-transpile)
+   Compiling c2rust v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.47s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+    Finished `release` profile [optimized] target(s) in 0.84s
+synsub overwrote /tmp/xj-res/01_synsub/driver/lib.rs
+synsub overwrote /tmp/xj-res/01_synsub/driver/src/luggage.rs
+synsub overwrote /tmp/xj-res/01_synsub/driver/build.rs
++ python3 /usr/c2rust_execution/change_bin_name.py /tmp/xj-res/final driver
++ mv /tmp/xj-res/final /tmp/driver
++ mv /tmp/xj-res /tmp/driver/xj-res-all
++ pushd /tmp/driver
++ /local_wrapper/tenjin/cli/10j cargo generate-lockfile
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /tmp/driver/driver/Cargo.toml
+workspace: /tmp/driver/Cargo.toml
+    Updating crates.io index
+     Locking 26 packages to latest compatible versions
++ rm -rf ./target './xj-res-all/*/target/'
++ shopt -s dotglob
++ mv /tmp/driver/.cargo /tmp/driver/Cargo.lock /tmp/driver/Cargo.toml /tmp/driver/driver /tmp/driver/rust-toolchain.toml /tmp/driver/xj-res-all /tmp/tmpe2rty9kq
++ chown -R 1000:1000 /tmp/tmpe2rty9kq

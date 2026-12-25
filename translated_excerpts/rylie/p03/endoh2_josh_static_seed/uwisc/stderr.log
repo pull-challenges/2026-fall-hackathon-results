@@ -1,0 +1,316 @@
+task sizing: {"agent_bounds": {"cpu": 16, "disk": 370.06, "memory": 2.09}, "args": ["--dag-workers", "2", "--repair-workers", "2", "--integration-workers", "1"], "capacity": {"cpus": 16, "disk_gb": 723.3, "memory_mb": 11781, "sources": {"cpus": "affinity", "disk": "free on /work/job-ozc8ws9v", "memory": "MemTotal"}}, "case_scale": 0.25, "env": {"FORCLIFT_AGENT_UID_COUNT": "128", "FORCLIFT_AGENT_WORK_ALERT_GB": "279", "FORCLIFT_DISK_FLOOR_GB": "108.5", "FORCLIFT_DISK_PRUNE_LIVE": "1", "FORCLIFT_EFFECTIVE_CPUS": "16", "FORCLIFT_EFFECTIVE_MEMORY_MB": "10757", "FORCLIFT_LANDING_GAP_SLOTS": "1", "FORCLIFT_LANDING_OWNERS": "2", "FORCLIFT_LANDING_SNAPSHOT_CPUS": "8", "FORCLIFT_RUN_AGENT_CAP": "1", "FORCLIFT_TASK_MEMORY_MB": "11781"}, "horizon_days": 0.0083, "light_agent_bounds": {"cpu": 32, "disk": 370.06, "memory": 2.09}, "light_agents": 2}
+shared build admission: 16 slot(s), private target caches; one job per worker build
+sandbox: ladder -> landlock (Landlock ABI 7; bwrap: cannot create its namespaces; no user namespaces; attested)
+[2026-12-24T16:02:45Z +0.0m] parallelism: checks_ceiling width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T16:02:45Z +0.0m] stalls:    reported after 600s without progress; 1200s with no agent and no check or measurement progress to stall.jsonl and stall-reports/
+[2026-12-24T16:02:56Z +0.2m] parallelism: build_jobs width=16 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy, 16 shared slot(s) free)
+[2026-12-24T16:02:58Z +0.2m] defn_graph: extractor revision 2 pinned for this run (first graph of the run)
+[2026-12-24T16:03:01Z +0.3m] parallelism: cslicer_tu width=1 (items=1, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T16:03:02Z +0.3m] defn_graph: cslicer 1 TU(s), one parse/TU, completed=1 cache_hits=0 elapsed=0.4s worker_peak_rss_mb=[130.4]
+[2026-12-24T16:03:02Z +0.3m] integration helpers: floor 4, ceiling 1 (max=16, dag_workers-1=1, run_cap=1, cpu=16); one helper per 8 Rust files or 96 symbols of a single-owner node
+[2026-12-24T16:03:02Z +0.3m] parallelism: agent.fill width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T16:03:02Z +0.3m] parallelism: agent.repair width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T16:03:02Z +0.3m] parallelism: agent.integration width=1 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T16:03:02Z +0.3m] environment census: measuring to env_census.jsonl
+[2026-12-24T16:03:02Z +0.3m] resources: sampling every 30s to resource.jsonl (16 cpus, 2 dag workers)
+[2026-12-24T16:03:02Z +0.3m] elastic agents: base 2, ceiling 4 (x2), step 1; gate none (every width stays at its base)
+[2026-12-24T16:03:03Z +0.3m] FORCLIFT_WAKE_RESUME: a woken finished owner resumes its own provider session when it finished at most 900 s ago and its context fits 0.5 of the model window; otherwise a fresh repair with a handoff
+[2026-12-24T16:03:03Z +0.3m] agent checkpoints: every provider call's session checkpoint is kept under results/agent_sessions/ (cap 2 GiB, a task's latest never pruned); an interrupted task resumes its own session on --resume
+[2026-12-24T16:03:03Z +0.3m] provider rate limits: up to 4 retries per call, 20s base doubling with jitter, at most 300s waited per call (FORCLIFT_RATE_LIMIT_RETRIES / FORCLIFT_RATE_LIMIT_BASE_S / FORCLIFT_RATE_LIMIT_MAX_WAIT_S)
+[2026-12-24T16:03:03Z +0.3m] parallelism: 16 effective CPU(s) of 16 host (cgroup quota none), memory 10757 MiB; in-case widths follow the quota
+[2026-12-24T16:03:03Z +0.3m] CPU budget: 16 slot(s) shared by checks (one per CPU of the 16-CPU cgroup quota; Miri/native ASan hold 2, an audit replay 1, an ordinary case/sequence 0.5); past one unit, admission holds while CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20% (FORCLIFT_CPU_PRESSURE_PSI; now 0%)
+[2026-12-24T16:03:03Z +0.3m] case memory: ceiling 1024 MiB (boundary 11781 MiB / 16 slot(s)); at most 16 case program(s) at once, and past one only while the memory headroom holds one more at its reservation (recent peak RSS, at most the ceiling) (FORCLIFT_CASE_SLOTS)
+[2026-12-24T16:03:03Z +0.3m] env profile: forclift-env-v1
+[2026-12-24T16:03:03Z +0.3m] fuzz stop rules: after the minimum, at round end, a 180 s coverage plateau (running time); paused while CPU needed (2 consecutive polls; a CPU-slot waiter or CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20%); backstop 14400 s
+[2026-12-24T16:03:03Z +0.3m] reference observations: memory 262144 entries / 672 MiB (FORCLIFT_REFERENCE_OBS_MEMORY_ENTRIES, FORCLIFT_REFERENCE_OBS_MEMORY_MB); signed store results/reference_observations/ up to 2048 MiB (or a twentieth of the free disk, at most 32768) (FORCLIFT_REFERENCE_OBS_DISK_MB), reused on --resume; translated-side entries apart, up to 1024 MiB (FORCLIFT_REFERENCE_OBS_TRANSLATED_DISK_MB)
+[2026-12-24T16:03:03Z +0.3m] reference observations: C observation keys: 17 allowlisted setting(s) (FORCLIFT_REFERENCE_OBS_SETTINGS_ALLOWLIST); no frozen record (FORCLIFT_REFERENCE_OBS_FROZEN_ENVIRONMENT): a store written under the blanket rule is not served
+[2026-12-24T16:03:03Z +0.3m] parallelism: parse width=1 (items=1, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T16:03:04Z +0.3m] parallelism: checks width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T16:03:29Z +0.7m] coordinator memory: VmRSS 304 MiB (peak 308 MiB), Python blocks 890771 (~357 B of RSS per block), 23 threads, collector on, 18 collection(s) so far freed 9685 object(s), 229653 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+[2026-12-24T16:04:33Z +1.8m] [pool-width] forclift-produce: queued 6 queued at width 2 (2 active)
+[2026-12-24T16:04:33Z +1.8m] [pool-width] forclift-produce: drained 0 queued at width 2 (2 active, peak 6, 0.3s queued)
+[2026-12-24T16:04:35Z +1.8m] measure-compiled-interface: assembled interface passes
+[2026-12-24T16:04:37Z +1.9m] divergence issues: no cause clusters (no diverging whole-tree lane)
+[2026-12-24T16:04:37Z +1.9m] issue-assembly-interface-integrate-1: one agent — 2 batch(es), 2 issue(s), 0 file(s), limits 6 issue(s) / 4 file(s): small: 2 issue(s) <= 6 and 0 file(s) <= 4 over 2 batch(es)
+[2026-12-24T16:04:37Z +1.9m] issue-assembly-interface-integrate-1-i01: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T16:04:37Z +1.9m] issue-assembly-interface-integrate-1-i01: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T16:04:38Z +1.9m] parallelism: build_jobs width=15 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy, 15 shared slot(s) free)
+[2026-12-24T16:04:41Z +1.9m] coverage: 6 cases on 6 workers in 0.1s (serial sum 0.3s)
+[2026-12-24T16:04:41Z +1.9m] coverage: 6 cases on 6 workers in 0.1s (serial sum 0.4s)
+[2026-12-24T16:04:43Z +2.0m] corpus growth: campaign growth-e65a1693a7d9-round-0 stopped: afl_exited after 7.4 s of fuzzing (minimum 120 s, backstop 14400 s); edges 41, corpus 2, finds 1, instances 1
+[2026-12-24T16:04:43Z +2.0m] fuzz lift: executable campaign growth-e65a1693a7d9-round-0 [stdin] stopped: afl_exited after 7.4 s fuzzed; seeds [defaults 2/6]; execs 1689 (228.2/s), edges 41 of total 52 (+cov finds 0); kept 0, admitted 1, rejected [none]; not self-reproducing 0/2; dict 0, tree mutator off; jail landlock, worker uid
+issue-assembly-interface-integrate-1-root-70bf52f8f51048bfac80ce1a0c972413: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T16:06:24Z +3.6m] validation memory: issue-assembly-interface-integrate-1-root-70bf52f8f51048bfac80ce1a0c972413 admitted at once (used 2543 + outstanding 0 + estimate 2356 MiB <= 8835 MiB (85% of the 11781 MiB limit less 1178 MiB room for items), 0 admitted)
+[2026-12-24T16:06:24Z +3.7m] crate_compiles: parent reading not shared (input rust.check has no reuse identity: no fingerprint)
+[2026-12-24T16:06:26Z +3.7m] validation scratch: issue-assembly-interface-integrate-1-root-70bf52f8f51048bfac80ce1a0c972413: unlinked 1 staged target(s), collected 2 leaf(s), removed 0 harness target(s), freed 0 MiB of native copies and 0 MiB in 1 build tree(s); removed 0 file(s) of 2 label working tree(s) (0 cited kept); 0 MiB remain (largest: {'baseline/signals': 20739, 'candidate/signals': 19728, 'candidate/corpus': 0, 'candidate/scratch': 0, 'baseline/corpus': 0})
+[2026-12-24T16:06:26Z +3.7m] CAPI ratchet arming: not armed on published generation 2 -- stub or trap bodies remain on the published tree (traps=1) [basis: raw trap sites 1 (reached 1, unreached 0); reachability: resolved-path reachability from the C exports and binary entries]; CAPI growth is admitted and carried as core-first findings, not refused
+[2026-12-24T16:06:26Z +3.7m] validation memory: issue-assembly-interface-integrate-1-root-70bf52f8f51048bfac80ce1a0c972413 released after 3s: its share of the coordinator's growth 43 MiB (estimate 2356 MiB), VmRSS 413 MiB, Python blocks 1178764 (+44719 since its admission, process-wide), 0 still admitted
+assembly prune (FORCLIFT_ASSEMBLY_PRUNE_DECIDED): removed 0 file(s) and 2 director(ies) of report overlays and label working trees of 1 ended assembl(ies)
+[2026-12-24T16:06:27Z +3.7m] review-interface-contracts: dispatching units as they are packed at width 2
+[2026-12-24T16:06:27Z +3.7m] review-interface-contracts: packed 1 unit(s) in 0.0s; 0 resumed from checkpoints, 1 dispatched
+[2026-12-24T16:06:27Z +3.7m] review-interface-contracts: budget omissions function_limit=0, function_bytes=0, type_bytes=0, c_layouts=0, c_field_accesses=0, c_unknown=0, c_effects=0, c_static_reads=0, call_sites=0
+[2026-12-24T16:06:27Z +3.7m] coordinator memory: malloc_trim after issue-assembly-interface-integrate-1-root-70bf52f8f51048bfac80ce1a0c972413 returned 4 MiB (VmRSS 413 -> 409 MiB, 0.3s; FORCLIFT_JUDGMENT_MALLOC_TRIM)
+[2026-12-24T16:07:22Z +4.6m] review-interface-contracts: 1 function(s) reviewed (1 with a `C contract:` note), 0 major / 0 minor finding(s); 1 review unit(s), 0 additional split unit(s); 0 not reviewed; 0 not located; 0 unit(s) resumed from checkpoints at width 2
+[2026-12-24T16:07:23Z +4.6m] measure-compiled-interface: assembled interface passes
+[2026-12-24T16:07:24Z +4.7m] adopt-interface: compiled interface not re-measured — the validated reading of tree 49c7463ee55b stands (same invocation, Cargo workspace and lane inputs)
+[2026-12-24T16:07:24Z +4.7m] adopt-interface: interface scaffold ef0ed784a650 (tree 49c7463ee55b)
+observation key trace head 735d1208ff9b2957: {"argv0": "driver", "backend": "landlock", "binary": "9ff8caaac18cb946c009538abab2fff78e4fbdf42b34364f133bc01bc0760e9c", "binary_path": "/work/job-ozc8ws9v/results/builds/c/default-79e79e2b8b/driver", "capture": "canonical-effects-text-v2:forclift.engine.canonicalize.IdentityCanonicalizer:forclift.engine.canonicalize.IdentityCanonicalizer:identity", "env_profile_digest": "cb117b5f28157ea72e880e96fc4d4a9f7a0721351f3976a682e8caa9b7bd1a0a", "environment": {"HOME": "/<sandbox>", "LC_ALL": "C", "LD_PRELOAD": "/work/job-ozc8ws9v/results/shim/shim.so", "LOCALE_ARCHIVE": "/opt/forclift-env/locale/locale-archive", "PATH": "/usr/bin:/bin:/nix/store/833invqvsk7anqnqrki5hqncrcllj825-coreutils-9.11/bin:/nix/store/g6d53gb3cw6x1imfbw5v4088lkdkkc6i-findutils-4.10.0/bin:/nix/store/lyvqpqzwswx75vxy51n6h5w8wrmghk17-diffutils-3.12/bin:/nix/store/sazlbkll5x2dw1kkx0l2a8b74w6rgdxm-gnused-4.10/bin:/nix/store/2d2jxw071wai1hh6dj0shlgqmlz8zmy1-gnugrep-3.12/bin:/nix/store/s641c0qkw530l5mhqwa2ra7frjrwa13n-gawk-5.4.1/bin", "TMPDIR": "/<sandbox>", "TZ": "UTC", "TZDIR": "/opt/forclift-env/zoneinfo", "host:FORCLIFT_BUILD_SCRATCH_MOUNT": "/work/job-ozc8ws9v/results/builds", "host:FORCLIFT_SANDBOX": "ladder", "host:bwrap": "7934f3eecda174acd51962ddd3fd604499487ef6f274353591f1ded101ad02d9", "host:case_memory_ceiling_mb": "1024", "host:core_limit": "0", "host:jail": "template:1d303f74e41eb1ab"}, "execution": null, "libc": ["/nix/store/znb3q6g1ik34454j3vcjx824h1871asg-glibc-2.42-84/lib/ld-linux-x86-64.so.2", "363caad126d5d5ce50a84e44bfb9ab8301e077d9b70a20644b7ad49fc03c995f"], "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.42", "samples": 2, "shim_bytes": {"/work/job-ozc8ws9v/results/shim/shim.so": "9769414c7120c6dd3ed6932050167285f2300d548910b44faf9208accb43558c"}, "timeout": 30.0, "uid": 0, "version": 3}
+[2026-12-24T16:11:13Z +8.5m] fill-driver__driver: body bank: 1 new of 1 real bod(ies) in 1 changed file(s) banked (0 fn(s) unattributed; 0.0 s; FORCLIFT_BODY_BANK)
+[2026-12-24T16:11:13Z +8.5m] validation scratch: fill-driver__driver: unlinked 0 staged target(s), collected 0 leaf(s), removed 0 harness target(s), freed 0 MiB of native copies and 0 MiB in 0 build tree(s); removed 0 file(s) of 2 label working tree(s) (0 cited kept); 0 MiB remain (largest: {'baseline/signals': 4346, 'candidate/signals': 3222, 'candidate/scratch': 0, 'baseline/scratch': 0})
+[2026-12-24T16:11:13Z +8.5m] dag: 1/1 dispatched — 1 merged, 0 clean-skipped, 0 rejected, 0 crashed after 2 retry/ies, 0 code defect(s), 0 source/check-deferred, 0 dependency-blocked
+[2026-12-24T16:11:16Z +8.5m] adopted interface: fill barrier passed — provisional declarations are frozen
+[2026-12-24T16:11:17Z +8.5m] placeholder-fill: no trap body is left in a fill module's assignment
+[2026-12-24T16:11:18Z +8.5m] divergence issues: no cause clusters (no diverging whole-tree lane)
+[2026-12-24T16:11:18Z +8.6m] proposals-post-placeholder: no proposal filed since workspace-migrations-post-fill (0 pending, each offered before); nothing to do (FORCLIFT_POST_PLACEHOLDER_MIGRATIONS)
+[2026-12-24T16:11:18Z +8.6m] workspace-migrations-post-placeholder: no proposal filed since workspace-migrations-post-fill (0 pending, each offered before); nothing to do (FORCLIFT_POST_PLACEHOLDER_MIGRATIONS)
+[2026-12-24T16:11:19Z +8.6m] call-site contract candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] call-site contract candidates unavailable: the run has no ownership record mapping C functions to Rust counterpartsfor-loop step candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+
+[2026-12-24T16:11:19Z +8.6m] for-loop step candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] coverage: 7 cases on 7 workers in 0.1s (serial sum 0.4s)
+[2026-12-24T16:11:19Z +8.6m] call-site contract candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] for-loop step candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] call-site contract candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] for-loop step candidates unavailable: the run has no ownership record mapping C functions to Rust counterparts
+[2026-12-24T16:11:19Z +8.6m] coverage: 7 cases on 7 workers in 0.1s (serial sum 0.6s)
+observation key trace head f5c369fa57203003: {"argv0": "driver", "backend": "landlock", "binary": "9ff8caaac18cb946c009538abab2fff78e4fbdf42b34364f133bc01bc0760e9c", "binary_path": "/work/job-ozc8ws9v/results/artifacts/c.build/8ef4646ead68ac39607466c7/payload/driver", "capture": "canonical-effects-text-v2:forclift.engine.canonicalize.IdentityCanonicalizer:forclift.engine.canonicalize.IdentityCanonicalizer:identity", "env_profile_digest": "cb117b5f28157ea72e880e96fc4d4a9f7a0721351f3976a682e8caa9b7bd1a0a", "environment": {"HOME": "/<sandbox>", "LC_ALL": "C", "LD_PRELOAD": "/work/job-ozc8ws9v/results/artifacts/shim.preload/a02f4c642c4a9670d0a9d30d/payload.so", "LOCALE_ARCHIVE": "/opt/forclift-env/locale/locale-archive", "PATH": "/usr/bin:/bin:/nix/store/833invqvsk7anqnqrki5hqncrcllj825-coreutils-9.11/bin:/nix/store/g6d53gb3cw6x1imfbw5v4088lkdkkc6i-findutils-4.10.0/bin:/nix/store/lyvqpqzwswx75vxy51n6h5w8wrmghk17-diffutils-3.12/bin:/nix/store/sazlbkll5x2dw1kkx0l2a8b74w6rgdxm-gnused-4.10/bin:/nix/store/2d2jxw071wai1hh6dj0shlgqmlz8zmy1-gnugrep-3.12/bin:/nix/store/s641c0qkw530l5mhqwa2ra7frjrwa13n-gawk-5.4.1/bin", "TMPDIR": "/<sandbox>", "TZ": "UTC", "TZDIR": "/opt/forclift-env/zoneinfo", "host:FORCLIFT_BUILD_SCRATCH_MOUNT": "/work/job-ozc8ws9v/results/builds", "host:FORCLIFT_SANDBOX": "ladder", "host:bwrap": "7934f3eecda174acd51962ddd3fd604499487ef6f274353591f1ded101ad02d9", "host:case_memory_ceiling_mb": "1024", "host:core_limit": "0", "host:jail": "template:1d303f74e41eb1ab"}, "execution": null, "libc": ["/nix/store/znb3q6g1ik34454j3vcjx824h1871asg-glibc-2.42-84/lib/ld-linux-x86-64.so.2", "363caad126d5d5ce50a84e44bfb9ab8301e077d9b70a20644b7ad49fc03c995f"], "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.42", "samples": 2, "shim_bytes": {"/work/job-ozc8ws9v/results/artifacts/shim.preload/a02f4c642c4a9670d0a9d30d/payload.so": "9769414c7120c6dd3ed6932050167285f2300d548910b44faf9208accb43558c"}, "timeout": 30.0, "uid": 0, "version": 3}
+[2026-12-24T16:11:28Z +8.7m] parallelism: case_walk width=16 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+observation key trace head 6a6d345ab5f9c8de: {"argv0": "driver", "backend": "landlock", "binary": "9ff8caaac18cb946c009538abab2fff78e4fbdf42b34364f133bc01bc0760e9c", "binary_path": "/work/job-ozc8ws9v/results/artifacts/c.build/8ef4646ead68ac39607466c7/payload/driver", "capture": "canonical-effects-text-v2:forclift.engine.canonicalize.IdentityCanonicalizer:forclift.engine.canonicalize.IdentityCanonicalizer:identity", "env_profile_digest": "cb117b5f28157ea72e880e96fc4d4a9f7a0721351f3976a682e8caa9b7bd1a0a", "environment": {"HOME": "/<sandbox>", "LC_ALL": "C", "LD_PRELOAD": "/work/job-ozc8ws9v/results/artifacts/shim.preload/a02f4c642c4a9670d0a9d30d/payload.so", "LOCALE_ARCHIVE": "/opt/forclift-env/locale/locale-archive", "PATH": "/usr/bin:/bin:/nix/store/833invqvsk7anqnqrki5hqncrcllj825-coreutils-9.11/bin:/nix/store/g6d53gb3cw6x1imfbw5v4088lkdkkc6i-findutils-4.10.0/bin:/nix/store/lyvqpqzwswx75vxy51n6h5w8wrmghk17-diffutils-3.12/bin:/nix/store/sazlbkll5x2dw1kkx0l2a8b74w6rgdxm-gnused-4.10/bin:/nix/store/2d2jxw071wai1hh6dj0shlgqmlz8zmy1-gnugrep-3.12/bin:/nix/store/s641c0qkw530l5mhqwa2ra7frjrwa13n-gawk-5.4.1/bin", "TMPDIR": "/<sandbox>", "TZ": "UTC", "TZDIR": "/opt/forclift-env/zoneinfo", "host:FORCLIFT_BUILD_SCRATCH_MOUNT": "/work/job-ozc8ws9v/results/builds", "host:FORCLIFT_SANDBOX": "ladder", "host:bwrap": "7934f3eecda174acd51962ddd3fd604499487ef6f274353591f1ded101ad02d9", "host:case_memory_ceiling_mb": "1024", "host:core_limit": "0", "host:jail": "template:1d303f74e41eb1ab"}, "execution": null, "libc": ["/nix/store/znb3q6g1ik34454j3vcjx824h1871asg-glibc-2.42-84/lib/ld-linux-x86-64.so.2", "363caad126d5d5ce50a84e44bfb9ab8301e077d9b70a20644b7ad49fc03c995f"], "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.42", "samples": 5, "shim_bytes": {"/work/job-ozc8ws9v/results/artifacts/shim.preload/a02f4c642c4a9670d0a9d30d/payload.so": "9769414c7120c6dd3ed6932050167285f2300d548910b44faf9208accb43558c"}, "timeout": 30.0, "uid": 0, "version": 3}
+[2026-12-24T16:11:32Z +8.8m] defn_graph: cslicer 1 TU(s), one parse/TU, completed=1 cache_hits=0 elapsed=0.4s worker_peak_rss_mb=[131.2]
+[2026-12-24T16:11:32Z +8.8m] divergence triage: started round 1's triage of 1 case(s) beside this round's remaining lanes
+[2026-12-24T16:11:32Z +8.8m] success authoring: no success-shortfall entry has authoring attempts left
+[2026-12-24T16:11:34Z +8.8m] artifact: review.replays: declared inputs changed during the build; result is usable now but not reusable
+observation key trace head 6a53a7459cfff2f3: {"argv0": "", "backend": "landlock", "binary": "7e5913ca47e31a6f6b188485aaff12699cb72182834c9de36deabbd7d9e1f19d", "binary_path": "/work/job-ozc8ws9v/results/artifacts/c.build/9b3800f8b2ce38b470e4e44b/payload/driver", "capture": "case-c-qualification-v1", "env_profile_digest": "cb117b5f28157ea72e880e96fc4d4a9f7a0721351f3976a682e8caa9b7bd1a0a", "environment": {"HOME": "/<sandbox>", "LC_ALL": "C", "LOCALE_ARCHIVE": "/opt/forclift-env/locale/locale-archive", "PATH": "/run/forclift-build-admission-8da9b6228d19427e/bin:/opt/forclift/aws-bin:/nix/store/hkldf6z3rlgdrkza4avb5r4hplr4kfa0-cmake-4.1.6/bin:/nix/store/rzj6b0b2hfv41a08228l49afxcny6msv-ninja-1.13.2/bin:/nix/store/pc08q4ikl78wsnr8xqb5hgyw2fxz2v2v-pkg-config-wrapper-0.29.2/bin:/nix/store/cqkkaqcv84vp0nj7dk7c5zi406lpjmdh-tcl-8.6.16/bin:/nix/store/r0lkkfjkfr3g14lb1haa3pxfwdm4rg53-clang-wrapper-18.1.8/bin:/nix/store/5snd7nfqrlxx9jvryzbar6jhh4whqmpw-clang-18.1.8/bin:/nix/store/chh967hh4lc8z39gvhsfc29l8if11gnz-glibc-2.42-84-bin/bin:/nix/store/833invqvsk7anqnqrki5hqncrcllj825-coreutils-9.11/bin:/nix/store/q06i9nw2qdml8s5lvnlv01h5wqp0lfhd-binutils-wrapper-2.46/bin:/nix/store/bikkd0jwr8jkd3r6r5mcr28fm17yvb0z-binutils-2.46/bin:/nix/store/qj9i409gdrj02zp8s6316l8ap811xnc9-llvm-18.1.8-dev/bin:/nix/store/14k07qg38pq4j8ycs1d4k3alqgy0gcsi-ncurses-6.6-dev/bin:/nix/store/97xgq8dwpmcadv42038lkkrnrjfy180a-ncurses-6.6/bin:/nix/store/n2q2k273p9dfgslnn9anr3r8djkq0fhx-llvm-18.1.8/bin:/nix/store/hh3829qwangrmng1zwxalz2h6x96z20d-rust-bindgen-0.72.1/bin:/nix/store/zvdbpcaqqjmnzs2dpmgsszg3hh229cbp-uv-0.11.21/bin:/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin:/nix/store/dvg1mxw3w0pasall8wl0lzpzqm819gi7-claude-code-2.1.223/bin:/nix/store/938cs7afvdcb8f5rqz8k1a950v4i6js4-codex-0.156.1/bin:/nix/store/pzgj4jsg80dzsyfldhqbc9kz7dvniyq9-rust-analyzer-2026-06-01/bin:/nix/store/np0i6dxmvjzrkfdyqcqy19i3igkrspnk-opencode-1.15.10/bin:/nix/store/h543kp9iqwh0w2hrh3ckikhp8irgmp3a-dash-0.5.13.3/bin:/nix/store/2d2jxw071wai1hh6dj0shlgqmlz8zmy1-gnugrep-3.12/bin:/nix/store/sazlbkll5x2dw1kkx0l2a8b74w6rgdxm-gnused-4.10/bin:/nix/store/s641c0qkw530l5mhqwa2ra7frjrwa13n-gawk-5.4.1/bin:/nix/store/g6d53gb3cw6x1imfbw5v4088lkdkkc6i-findutils-4.10.0/bin:/nix/store/05si422r8jpysq89w68yrnx21zr0kiym-which-2.23/bin:/nix/store/vi98k7lyazj240xs82a8990gg5yqcq6g-jq-1.8.2-bin/bin:/nix/store/6jwbzg6fwjyla5y772iycsgriz4azgil-ripgrep-15.1.0/bin:/nix/store/b19sai9d3y3kdzrxmmr62qqdwsqb242k-fd-10.4.2/bin:/nix/store/lg1b9dczj904l4257fv9j6hbrcwzgwn8-file-5.47/bin:/nix/store/yszmk8fhcwal0azq0hkngwajknbv6bvj-tree-2.3.2/bin:/nix/store/lyvqpqzwswx75vxy51n6h5w8wrmghk17-diffutils-3.12/bin:/nix/store/8f4dzw7rgyf21hnmmfsgrhlk5vkdy9d2-patch-2.8/bin:/nix/store/rbf6bc8228dp8kaig5njshcws4p3g8w0-xxd-tinyxxd-1.3.15/bin:/nix/store/ki7qfdavpivsbcyi691hiaczqvd1iz80-procps-4.0.6/bin:/nix/store/aj425c90iyaqhplbzvhk56m5937nvy0h-gnutar-1.35/bin:/nix/store/s2jkhjpfbric98wrp6cwvd1p9b359rxn-gzip-1.14/bin:/nix/store/0vl0qkplqr2yrv8wpqf7ajvsml83fds2-libabigail-2.5-bin/bin:/nix/store/ndbmkm74k3y442r1d6yz3vv921pfnps0-elfutils-0.194-bin/bin:/nix/store/lydiw6nfl7g2mz09wkacic38bzhqhr1v-binutils-wrapper-2.46/bin:/nix/store/p5arwmvs1s1l19rhdimv7hm1x1343rfg-patchelf-0.15.2/bin:/nix/store/8i8lczpwr0lmdfwlzcgxkbp4gskj01g7-aflplusplus-4.35c/bin:/nix/store/ha27xq1d9yx79h6ni210x81v7mppcmy1-lldb-18.1.8/bin:/nix/store/lqwj4wwk2dhhbmypy3p7rkayp9md2dfl-gdb-17.2/bin:/nix/store/i4dgw3l0d60xg2101370lhyamlc155mq-valgrind-3.26.0/bin:/nix/store/lszpnn0wzjchclrpkpkh9xd4zp0y8ac8-rr-5.9.0/bin:/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin:/nix/store/bs0izr20qsssmygsg7qzis680ncifdil-bubblewrap-0.12.0/bin:/nix/store/24v4djpkzz8m9hmzr3n47i59xavwyhld-kani-0.68.0/bin:/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/bin:/nix/store/db1rwmbvqg67ddwg9anjz8ihj1wsvrwi-forclift-rust-analysis-0.1.0/bin:/nix/store/k2r3ajc2275w17sa3mvwx0r15l6gwn1l-forclift-rust-compiler-0.1.0/bin:/nix/store/plf88phich53rrjg5hkpz4snz4mrjjbn-measure_unsafety-0.1.0/bin:/nix/store/ck63xjz2xlv9iy7xb8ip4fd0pgxjipm8-rust-1.94.1-with-components-2026-03-26/bin:/nix/store/79mr0jw3qccq7hhf1hh62knxd88dwazc-gcc-wrapper-15.3.0/bin:/nix/store/w4910jj1pb63k12d3gbnl03n1ixcf1js-gcc-15.3.0/bin:/nix/store/qa9mkq1z5l5zl6g322ikk3m7s5h322kb-compiler-rt-libc-18.1.8/bin:/nix/store/rnbz3h9499a0bq33kkbars2mczqbfm4p-openssl-3.6.4-bin/bin:/nix/store/l3yxvwihgb82zwybbkc3q67pjgk2qgq4-pcre2-10.48-dev/bin:/nix/store/q7x003kccv0my03bmgf677lxya3xkgw1-pcre2-10.48-bin/bin:/nix/store/833invqvsk7anqnqrki5hqncrcllj825-coreutils-9.11/bin:/nix/store/g6d53gb3cw6x1imfbw5v4088lkdkkc6i-findutils-4.10.0/bin:/nix/store/lyvqpqzwswx75vxy51n6h5w8wrmghk17-diffutils-3.12/bin:/nix/store/sazlbkll5x2dw1kkx0l2a8b74w6rgdxm-gnused-4.10/bin:/nix/store/2d2jxw071wai1hh6dj0shlgqmlz8zmy1-gnugrep-3.12/bin:/nix/store/s641c0qkw530l5mhqwa2ra7frjrwa13n-gawk-5.4.1/bin:/nix/store/6f3xzrnzlpihpz12crcwr5c2x6n36g5y-gnutar-1.35/bin:/nix/store/s2jkhjpfbric98wrp6cwvd1p9b359rxn-gzip-1.14/bin:/nix/store/cll7x512bf4v8wlr3b6z7c6p3kjiz8bx-bzip2-1.0.8-bin/bin:/nix/store/55ylym2gk48chf1zdqh24c4irq79kw0v-gnumake-4.4.1/bin:/nix/store/7n1hai8jk6vgc967drgkqi6k7j6ff28q-bash-5.3p9/bin:/nix/store/8f4dzw7rgyf21hnmmfsgrhlk5vkdy9d2-patch-2.8/bin:/nix/store/rwfsvp3s43s2plm7j842h3wzm85z1jli-xz-5.8.4-bin/bin:/nix/store/ngiajjz5wwyxwxxlngnxwrhfbyhw2bwb-file-5.47/bin:/root/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin", "TMPDIR": "/<sandbox>", "TZ": "UTC", "TZDIR": "/opt/forclift-env/zoneinfo", "host:FORCLIFT_AGENT_HOME": "/work/job-ozc8ws9v/private/agent-seed", "host:FORCLIFT_AGENT_HOME_ROOT": "/work/job-ozc8ws9v/agent-homes", "host:FORCLIFT_AGENT_UID_COUNT": "128", "host:FORCLIFT_AGENT_WORK_ALERT_GB": "279", "host:FORCLIFT_ANALYSIS_BIN": "/nix/store/flic2qmy3d9spwrkgkdsmnh504bqnla2-rust-nightly-complete-with-components-2026-07-01/bin", "host:FORCLIFT_ANALYSIS_CARGO": "/nix/store/flic2qmy3d9spwrkgkdsmnh504bqnla2-rust-nightly-complete-with-components-2026-07-01/bin/cargo", "host:FORCLIFT_ANALYSIS_COLLECTOR": "/nix/store/ywb0p8gwmy0kdjy751fd9579vi5nnd99-forclift-rust-compiler-0.1.0/bin/forclift-rust-compiler", "host:FORCLIFT_ANALYSIS_RUSTC": "/nix/store/flic2qmy3d9spwrkgkdsmnh504bqnla2-rust-nightly-complete-with-components-2026-07-01/bin/rustc", "host:FORCLIFT_BUILD_SCRATCH_MOUNT": "/work/job-ozc8ws9v/results/builds", "host:FORCLIFT_BUILD_SLOTS": "16", "host:FORCLIFT_BUILD_SLOT_DIR": "/run/forclift-build-admission-8da9b6228d19427e/slots", "host:FORCLIFT_CASE_DEADLINE_FINISH_S": "360", "host:FORCLIFT_CASE_NAME": "endoh2_josh_static_seed", "host:FORCLIFT_DISK_FLOOR_GB": "108.5", "host:FORCLIFT_DISK_PRUNE_LIVE": "1", "host:FORCLIFT_EFFECTIVE_CPUS": "16", "host:FORCLIFT_EFFECTIVE_MEMORY_MB": "10757", "host:FORCLIFT_INTEGRATION_WORKERS": "1", "host:FORCLIFT_LANDING_GAP_SLOTS": "1", "host:FORCLIFT_LANDING_OWNERS": "2", "host:FORCLIFT_LANDING_SNAPSHOT_CPUS": "8", "host:FORCLIFT_NATIVE_RUST_CARGO": "/nix/store/j9fhf9nlafnf907j4gi7qqybw18452lz-rust-nightly-complete-with-components-2026-07-01/bin/cargo", "host:FORCLIFT_NATIVE_RUST_RUSTC": "/nix/store/j9fhf9nlafnf907j4gi7qqybw18452lz-rust-nightly-complete-with-components-2026-07-01/bin/rustc", "host:FORCLIFT_RUN_AGENT_CAP": "1", "host:FORCLIFT_SANDBOX": "ladder", "host:FORCLIFT_STAGED_COPY": "1", "host:FORCLIFT_SUPPORT_CATALOGUE": "commit", "host:FORCLIFT_TASK_MEMORY_MB": "11781", "host:FORCLIFT_UNATTESTED_OK": "1", "host:bwrap": "7934f3eecda174acd51962ddd3fd604499487ef6f274353591f1ded101ad02d9", "host:case_memory_ceiling_mb": "1024", "host:core_limit": "0", "host:jail": "template:1d303f74e41eb1ab"}, "execution": {"c_policy": {"execution": "c-aslr-v1", "probe": "no-ptrpair-v2+no-wrapv-v1+strict-flex-v1+zero-length-nonnull-v2"}, "code": "e0150d9dbcda4eae3420f6b847f69b261e8b0bf0f4007e9965422aa8b8bb3eb8", "family": "B"}, "libc": ["/nix/store/znb3q6g1ik34454j3vcjx824h1871asg-glibc-2.42-84/lib/ld-linux-x86-64.so.2", "363caad126d5d5ce50a84e44bfb9ab8301e077d9b70a20644b7ad49fc03c995f"], "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.42", "samples": 1, "shim_bytes": {}, "timeout": 120, "uid": 0, "version": 3}
+[2026-12-24T16:11:53Z +9.1m] disk guard: sweep (periodic): freed orphan-leaves 0.02 GiB
+[2026-12-24T16:12:27Z +9.7m] rust_sanitize: 9 cases on 9 workers in 0.1s (serial sum 1.0s)
+reference observations [measurement:round-0]: 0 hit(s) (memory 0, disk 0, shared 0), 6 miss(es), hit rate 0.0%; 38 C run(s) 1.8 s, ~0 s of C saved; since last: 0 hit(s), 6 miss(es); rejected 0 signature / 0 corrupt / 0 stale; bypassed 16; memory 6 entries 0.1 MiB (evicted 0), disk 6 entries 0.1 MiB (evicted 0); by lane: bineq -, case-c-qualification 0%, startup_smoke -
+[2026-12-24T16:12:29Z +9.7m] coverage: 7 cases on 7 workers in 0.1s (serial sum 0.3s)
+divergence routing round 0: COMMON MODE — 7 of 8 diverging cases fail identically on the Rust side: exit 0 printing the same output ('\x1b[2;33;33m \x1b[0m\x1b[2;33;33m \x1b[0m\x1b[2;33;33m \x1b[0m\x1b[2;33;33m \x1b[0m\x1b[2;33;33m \x1b[0m\x1b[2;3'), including the startup case(s) empty-stdin, fuzz:18e7b2bb45a41420, help, noargs; routed as one item to driver__driver (the executable's driver module, which owns the binary's `main`)
+divergence routing round 0: 1 attributed file(s), 0 cross-module case(s) to integration [common_mode 7, triage_pending 1] (PROVISIONAL: 1 case(s) pending triage)
+divergence routing round 0: 1 case(s) triaged beside the repair wave; located owners dispatch now
+[2026-12-24T16:12:35Z +9.8m] coordinator memory: VmRSS 546 MiB (peak 582 MiB), Python blocks 1558917 (~367 B of RSS per block), 44 threads, collector on, 18 collection(s) so far freed 9685 object(s), 587000 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+pause: SIGTERM received; stopping 2 live agent process(es), in-flight work is retained for resume (join budget 25s); pause grace 45s (FORCLIFT_PAUSE_GRACE_SECONDS): the run records `paused` by then if its unwind has not; the container's stop timeout ends it
+[2026-12-24T16:13:33Z +10.8m] background producer cases.authored: cancelled; allocation wait cancelled: run shutdown requested
+Exception in thread Exception in thread divergence-routing-0divergence-triage-speculation:
+:
+[2026-12-24T16:13:33Z +10.8m] submitted map scheduler-run-set closed: Cancelled: flow scope cancelled
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/phases/repair/routing_phase.py", line 588, in finish
+    final = compute(allow_defer=False)
+  File "/opt/forclift/forclift/phases/repair/routing_phase.py", line 498, in compute
+    record = (_dag_phases_repair_triage.compute_routing(ctx, view, plan, lanes,
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                               triage=triage, automatic=automatic,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               source_digests=digests,
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+                               defer=defer if allow_defer else None,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               common=common)
+                               ^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/issues/triage.py", line 1102, in compute_routing
+    result = triage(cases, keys, sites)
+  File "/opt/forclift/forclift/phases/repair/routing_phase.py", line 128, in triage
+    result = fresh(cases, leftover, sites, label=label)
+  File "/opt/forclift/forclift/phases/repair/routing_phase.py", line 447, in fresh
+    return _dag_phases_repair_triage.run_triage(ctx, plan, cases, unattributed, sites, agent,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       round_no=round_no, max_workers=max_workers,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       min_batch=min_batch, timeout=timeout, label=label,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       rust_source=snapshot.get("path"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/flow/lib/map.py", line 890, in shutdown
+    receipt.result()
+    ~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/issues/triage.py", line 828, in run_triage
+    results = list(pool.map(run_batch, enumerate(batches)))
+  File "/opt/forclift/forclift/core/flow/lib/map.py", line 780, in <genexpr>
+    return (receipt.result() for receipt in receipts)
+            ~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/flow/lib/jobs.py", line 145, in call
+    value = run_fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/agents/opencode_agent.py", line 641, in run
+    return fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/issues/triage.py", line 826, in <lambda>
+    run_batch = with_dispatch_priority(lambda pair: triage(*pair))
+                                                    ~~~~~~^^^^^^^
+  File "/opt/forclift/forclift/core/issues/triage.py", line 814, in triage
+    rc = run_metered(ctx, worker, prompt, cwd=workdir, phase="divergence.triage")
+  File "/opt/forclift/forclift/producers/agentic.py", line 407, in run_metered
+    raise failure
+  File "/opt/forclift/forclift/producers/agentic.py", line 378, in run_metered
+    rc = _run_metered_attempt(ctx, agent, prompt, cwd=cwd, phase=phase,
+                              attempt=attempt)
+  File "/opt/forclift/forclift/producers/agentic.py", line 467, in _run_metered_attempt
+    rc = agent.run(prompt, cwd=cwd, env=dispatch_env)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 185, in call
+    return _budgeted(lambda: retry_rate_limited(self, once, args, kwargs), self)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 197, in _budgeted
+    return fn()
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 185, in <lambda>
+    return _budgeted(lambda: retry_rate_limited(self, once, args, kwargs), self)
+                             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/agents/retry.py", line 310, in retry_rate_limited
+    rc = call_once(args, kwargs, keep)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 128, in once
+    rc = method(self, *call_args, **call_kwargs)
+  File "/opt/forclift/forclift/core/agents/providers/claude.py", line 170, in run
+    rc, events, transcript = _agent_agents_stream.stream_jsonl(
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        args, prompt, cwd=cwd, env=env, timeout=self.timeout, agent=self,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        first_action_timeout=self.first_action_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        idle_timeout=self.idle_timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/agents/stream.py", line 97, in stream_jsonl
+    raise _agent_hostexec_errors.AgentShutdownRequested(
+        "agent launch cancelled: run shutdown requested")
+[2026-12-24T16:13:33Z +10.8m] forclift.core.hostexec.errors.AgentShutdownRequested: agent launch cancelled: run shutdown requested
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/phases/repair/routing_phase.py", line 223, in work
+    result = _dag_phases_repair_triage.run_triage(ctx, plan, cases, keys, sites, agent,
+                         round_no=round_no, max_workers=max_workers,
+                         min_batch=min_batch, timeout=timeout,
+                         label="early-", rust_source=snapshot)
+  File "/opt/forclift/forclift/core/flow/lib/map.py", line 890, in shutdown
+    receipt.result()
+    ~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/issues/triage.py", line 828, in run_triage
+    results = list(pool.map(run_batch, enumerate(batches)))
+  File "/opt/forclift/forclift/core/flow/lib/map.py", line 780, in <genexpr>
+    return (receipt.result() for receipt in receipts)
+            ~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/flow/lib/jobs.py", line 145, in call
+    value = run_fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/agents/opencode_agent.py", line 641, in run
+    return fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/issues/triage.py", line 826, in <lambda>
+    run_batch = with_dispatch_priority(lambda pair: triage(*pair))
+                                                    ~~~~~~^^^^^^^
+  File "/opt/forclift/forclift/core/issues/triage.py", line 814, in triage
+    rc = run_metered(ctx, worker, prompt, cwd=workdir, phase="divergence.triage")
+  File "/opt/forclift/forclift/producers/agentic.py", line 407, in run_metered
+    raise failure
+  File "/opt/forclift/forclift/producers/agentic.py", line 378, in run_metered
+    rc = _run_metered_attempt(ctx, agent, prompt, cwd=cwd, phase=phase,
+                              attempt=attempt)
+  File "/opt/forclift/forclift/producers/agentic.py", line 467, in _run_metered_attempt
+    rc = agent.run(prompt, cwd=cwd, env=dispatch_env)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 185, in call
+    return _budgeted(lambda: retry_rate_limited(self, once, args, kwargs), self)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 197, in _budgeted
+    return fn()
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 185, in <lambda>
+    return _budgeted(lambda: retry_rate_limited(self, once, args, kwargs), self)
+                             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/agents/retry.py", line 310, in retry_rate_limited
+    rc = call_once(args, kwargs, keep)
+  File "/opt/forclift/forclift/core/hostexec/worker_budget.py", line 128, in once
+    rc = method(self, *call_args, **call_kwargs)
+  File "/opt/forclift/forclift/core/agents/providers/claude.py", line 170, in run
+    rc, events, transcript = _agent_agents_stream.stream_jsonl(
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        args, prompt, cwd=cwd, env=env, timeout=self.timeout, agent=self,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        first_action_timeout=self.first_action_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        idle_timeout=self.idle_timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/agents/stream.py", line 97, in stream_jsonl
+    raise _agent_hostexec_errors.AgentShutdownRequested(
+        "agent launch cancelled: run shutdown requested")
+[2026-12-24T16:13:33Z +10.8m] forclift.core.hostexec.errors.AgentShutdownRequested: agent launch cancelled: run shutdown requested
+[2026-12-24T16:13:33Z +10.8m] submitted map scheduler-run-set closed: Cancelled: flow scope cancelled
+[2026-12-24T16:13:33Z +10.8m] submitted map review_repair-run closed: Cancelled: flow scope cancelled
+[2026-12-24T16:13:33Z +10.8m] elastic agents: {"base": 2, "ceiling": 4, "gate_failures": 0, "gate_source": null, "grant": 2, "grows": 0, "mean": 2.0, "peak": 2, "reason": "model_ungated", "reason_seconds": {"model_ungated": 691.9, "no_ready_work": 2.0}, "seconds": 694.0, "settings": {"cpu_margin": 0.25, "model_margin": 0.1, "multiplier": 2.0}, "shrinks": 0}
+[2026-12-24T16:13:33Z +10.8m] allocation: {"admitted_by_deadline": {"count": 0, "kinds": {}}, "capacity": {"agents": 2, "cores": 16, "headroom_mb": 8987, "pools": {"case_agents": 2, "case_programs": 16}}, "classes": {"background": {"by_reason": {"agents": 202.273}, "grants": 515, "wait_max_s": 132.943, "wait_s": 202.273, "waited": 2}, "critical": {"by_reason": {}, "grants": 528, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "normal": {"by_reason": {}, "grants": 108, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}}, "in_use": {"agents": 0, "cores": 0.0, "cores_declared": 0.0, "grants": 0, "leaf_holders": 0, "memory_holders": 0, "pools": {}, "waiting": 0}, "kinds": {"afl_argv_build": {"children": 2, "core_grants": 2, "core_s": 0.707, "cpu_s": 0.447, "exceeded": 0, "grants": 2, "held_s": 0.707, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "afl_argv_probe": {"children": 1, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.001, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "afl_showmap": {"children": 1, "core_grants": 1, "core_s": 0.028, "cpu_s": 0.023, "exceeded": 0, "grants": 1, "held_s": 0.028, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "architecture_decisions:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "batches": {"children": 0, "core_grants": 8, "core_s": 55.177, "cpu_s": 0.0, "exceeded": 0, "grants": 8, "held_s": 55.185, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.002, "waited": 0}, "bounded_probe": {"children": 6, "core_grants": 6, "core_s": 0.214, "cpu_s": 0.163, "exceeded": 0, "grants": 6, "held_s": 0.214, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.002, "waited": 0}, "build": {"children": 235, "core_grants": 84, "core_s": 88.09, "cpu_s": 65.919, "exceeded": 0, "grants": 84, "held_s": 80.182, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.022, "waited": 0}, "c_contracts.units": {"children": 1, "core_grants": 5, "core_s": 0.36, "cpu_s": 0.321, "exceeded": 0, "grants": 5, "held_s": 0.36, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "c_facts.ast": {"children": 2, "core_grants": 2, "core_s": 0.817, "cpu_s": 0.733, "exceeded": 0, "grants": 2, "held_s": 0.817, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "c_facts.backend": {"children": 0, "core_grants": 1, "core_s": 0.152, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.152, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.parse": {"children": 3, "core_grants": 3, "core_s": 0.942, "cpu_s": 0.84, "exceeded": 0, "grants": 3, "held_s": 0.942, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "c_facts.unit": {"children": 5, "core_grants": 5, "core_s": 2.415, "cpu_s": 1.923, "exceeded": 0, "grants": 5, "held_s": 2.415, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "c_hazards": {"children": 1, "core_grants": 1, "core_s": 0.135, "cpu_s": 0.119, "exceeded": 0, "grants": 1, "held_s": 0.135, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "call": {"children": 0, "core_grants": 1, "core_s": 0.425, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.425, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "candidates": {"children": 4, "core_grants": 1, "core_s": 0.02, "cpu_s": 0.011, "exceeded": 0, "grants": 1, "held_s": 0.02, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "canonical_ownership:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cargo_lockfile": {"children": 1, "core_grants": 1, "core_s": 0.139, "cpu_s": 0.095, "exceeded": 0, "grants": 1, "held_s": 0.139, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "case": {"children": 10, "core_grants": 594, "core_s": 8.412, "cpu_s": 0.365, "exceeded": 0, "grants": 600, "held_s": 17.052, "nested_free": 37, "reasons": {}, "wait_max_s": 0.01, "wait_s": 0.172, "waited": 0}, "case_agents": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 3, "held_s": 373.038, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "case_program": {"children": 10, "core_grants": 10, "core_s": 1.953, "cpu_s": 1.738, "exceeded": 0, "grants": 10, "held_s": 1.953, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}, "check": {"children": 165, "core_grants": 0, "core_s": 0.0, "cpu_s": 50.797, "exceeded": 0, "grants": 116, "held_s": 440.264, "nested_free": 0, "reasons": {}, "wait_max_s": 0.004, "wait_s": 0.046, "waited": 0}, "checker_preflight": {"children": 2, "core_grants": 2, "core_s": 0.52, "cpu_s": 0.468, "exceeded": 0, "grants": 2, "held_s": 0.52, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cli_probe": {"children": 5, "core_grants": 5, "core_s": 0.18, "cpu_s": 0.13, "exceeded": 0, "grants": 5, "held_s": 0.18, "nested_free": 0, "reasons": {}, "wait_max_s": 0.008, "wait_s": 0.009, "waited": 0}, "cmake_configure": {"children": 8, "core_grants": 8, "core_s": 30.179, "cpu_s": 20.977, "exceeded": 0, "grants": 8, "held_s": 30.179, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}, "compile-base": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "composition-inputs": {"children": 0, "core_grants": 1, "core_s": 0.01, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.01, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "composition.git": {"children": 2, "core_grants": 1, "core_s": 0.009, "cpu_s": 0.006, "exceeded": 0, "grants": 1, "held_s": 0.009, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "context_borrows:record": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "context_parameters:record": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "core_boundary:record": {"children": 0, "core_grants": 1, "core_s": 0.004, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "corpus_run": {"children": 5, "core_grants": 5, "core_s": 0.121, "cpu_s": 0.101, "exceeded": 0, "grants": 5, "held_s": 0.121, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "coverage": {"children": 189, "core_grants": 33, "core_s": 2.003, "cpu_s": 0.488, "exceeded": 0, "grants": 33, "held_s": 2.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.016, "waited": 0}, "coverage_export": {"children": 16, "core_grants": 3, "core_s": 0.055, "cpu_s": 0.214, "exceeded": 0, "grants": 16, "held_s": 0.292, "nested_free": 0, "reasons": {}, "wait_max_s": 0.013, "wait_s": 0.021, "waited": 0}, "coverage_merge": {"children": 3, "core_grants": 3, "core_s": 0.138, "cpu_s": 0.085, "exceeded": 0, "grants": 3, "held_s": 0.138, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.001, "waited": 0}, "crate_compiles:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cross_slice_visibility:record": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.function_graph": {"children": 0, "core_grants": 2, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.graph": {"children": 0, "core_grants": 2, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.map_graph": {"children": 0, "core_grants": 2, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.parse_inputs": {"children": 12, "core_grants": 6, "core_s": 1.207, "cpu_s": 1.084, "exceeded": 0, "grants": 6, "held_s": 1.207, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "cslicer_tu": {"children": 2, "core_grants": 2, "core_s": 0.832, "cpu_s": 0.747, "exceeded": 0, "grants": 2, "held_s": 0.832, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "darpa_score": {"children": 2, "core_grants": 2, "core_s": 0.011, "cpu_s": 0.007, "exceeded": 0, "grants": 2, "held_s": 0.011, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "declaration-checks:ledger": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "defn_graph.clang_identity": {"children": 0, "core_grants": 17, "core_s": 0.008, "cpu_s": 0.0, "exceeded": 0, "grants": 17, "held_s": 0.008, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.003, "waited": 0}, "entry_visibility:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "generated-files": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_coverage:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_shape:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_traps:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "isolate": {"children": 10, "core_grants": 1, "core_s": 0.103, "cpu_s": 0.031, "exceeded": 0, "grants": 1, "held_s": 0.103, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "isolate.cleanup": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "join": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 6, "held_s": 0.011, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "native": {"children": 9, "core_grants": 3, "core_s": 1.34, "cpu_s": 0.722, "exceeded": 0, "grants": 3, "held_s": 1.34, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.002, "waited": 0}, "native_library:record": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "phase": {"children": 147, "core_grants": 81, "core_s": 692.004, "cpu_s": 0.746, "exceeded": 0, "grants": 81, "held_s": 692.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.009, "waited": 0}, "process": {"children": 0, "core_grants": 8, "core_s": 55.17, "cpu_s": 0.0, "exceeded": 0, "grants": 8, "held_s": 55.17, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "provider": {"children": 28, "core_grants": 0, "core_s": 0.0, "cpu_s": 50.078, "exceeded": 0, "grants": 9, "held_s": 840.451, "nested_free": 0, "reasons": {"agents": 2}, "wait_max_s": 132.943, "wait_s": 202.274, "waited": 2}, "root-judgment-key": {"children": 1, "core_grants": 1, "core_s": 0.004, "cpu_s": 0.002, "exceeded": 0, "grants": 1, "held_s": 0.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "root-judgment-recall": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "root-task": {"children": 2, "core_grants": 2, "core_s": 0.805, "cpu_s": 0.005, "exceeded": 0, "grants": 2, "held_s": 0.805, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "rust_sanitize": {"children": 17, "core_grants": 9, "core_s": 0.957, "cpu_s": 0.0, "exceeded": 0, "grants": 9, "held_s": 0.957, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.004, "waited": 0}, "shared_surface:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "shim_build": {"children": 1, "core_grants": 1, "core_s": 0.718, "cpu_s": 0.564, "exceeded": 0, "grants": 1, "held_s": 0.718, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.include_units": {"children": 0, "core_grants": 1, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.includes": {"children": 1, "core_grants": 2, "core_s": 0.848, "cpu_s": 0.381, "exceeded": 0, "grants": 2, "held_s": 0.849, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "tree-of": {"children": 1, "core_grants": 1, "core_s": 0.004, "cpu_s": 0.002, "exceeded": 0, "grants": 1, "held_s": 0.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "type_coverage:record": {"children": 0, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "unsound_safe:record": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "workspace.recheck": {"children": 49, "core_grants": 48, "core_s": 0.525, "cpu_s": 0.212, "exceeded": 0, "grants": 48, "held_s": 0.525, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.005, "waited": 0}}, "label": "case", "launch_wall": {"?": {"launches": 258, "max_s": 0.312, "mean_s": 0.0221, "wall_s": 5.697}, "nm": {"launches": 17, "max_s": 0.004, "mean_s": 0.0033, "wall_s": 0.057}, "swap_tool": {"launches": 180, "max_s": 0.011, "mean_s": 0.0031, "wall_s": 0.559}, "worker_handback": {"launches": 97, "max_s": 0.085, "mean_s": 0.0255, "wall_s": 2.477}, "worker_reap": {"launches": 95, "max_s": 0.085, "mean_s": 0.008, "wall_s": 0.763}}, "launches": {"admitted": 157, "admitted_by_deadline": 0, "attributed_only": 21, "launched": 1441, "live": 2, "nested": 739, "trivial": 647, "unattributed": 4}, "parked": {"count": 0, "forced": 0, "seconds": 0.0, "waited": 0}, "provider": {"admission_wait_seconds": 202.27426651299902, "capacity": 2, "peak_reserved": 2, "reserved": 0}, "sum_repairs": 0, "unattributed_children": 4, "watch": {"claims": 1, "passes": 494}}
+[2026-12-24T16:13:33Z +10.8m] resources: {'samples': 23, 'cpus': 16, 'load1_p50': 0.46, 'load1_p90': 1.22, 'load1_max': 1.61, 'mem_used_pct_p90': 27.3, 'cg_mem_current_mb_max': 4478, 'cg_anon_mb_max': 1439, 'cg_mem_peak_mb_max': 4955, 'cg_oom_kill_max': 0, 'cg_working_set_mb_max': 1450}
+[2026-12-24T16:13:33Z +10.8m] workspace lock: {'acquisitions': 48, 'contended': 0, 'wait_seconds': 0.011, 'wait_max_seconds': 0.0, 'held_seconds': 0.522, 'held_max_seconds': 0.079}; longest-held sites: {'core/workspace/isolation:isolate:3198': {'holdings': 5, 'held_seconds': 0.193, 'held_max_seconds': 0.052, 'wait_seconds': 0.001, 'wait_max_seconds': 0.0}, 'core/agent_task/transaction:_install_packet:2798': {'holdings': 2, 'held_seconds': 0.148, 'held_max_seconds': 0.079, 'wait_seconds': 0.001, 'wait_max_seconds': 0.0}, 'core/safety/safety_obligations:update:1609': {'holdings': 2, 'held_seconds': 0.053, 'held_max_seconds': 0.045, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/source_publication:recover:100': {'holdings': 2, 'held_seconds': 0.045, 'held_max_seconds': 0.045, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/safety/safety_obligations:read_current:1987': {'holdings': 6, 'held_seconds': 0.014, 'held_max_seconds': 0.003, 'wait_seconds': 0.001, 'wait_max_seconds': 0.0}, 'core/interface/interface_record:_serialized.<locals>.write:135': {'holdings': 2, 'held_seconds': 0.013, 'held_max_seconds': 0.008, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/safety/safety_obligations:admit_catalogue:1823': {'holdings': 1, 'held_seconds': 0.013, 'held_max_seconds': 0.013, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'producers/lagged_rust:LaggedRustBuilder._snapshot:170': {'holdings': 1, 'held_seconds': 0.009, 'held_max_seconds': 0.009, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}}
+reference observations [run-end]: 0 hit(s) (memory 0, disk 0, shared 0), 6 miss(es), hit rate 0.0%; 38 C run(s) 1.8 s, ~0 s of C saved; since last: 0 hit(s), 0 miss(es); rejected 0 signature / 0 corrupt / 0 stale; bypassed 16; memory 6 entries 0.1 MiB (evicted 0), disk 6 entries 0.1 MiB (evicted 0); by lane: bineq -, case-c-qualification 0%, startup_smoke -
+Traceback (most recent call last):
+  File "/opt/forclift/scripts/aws_translate.py", line 404, in <module>
+    main()
+    ~~~~^^
+  File "/opt/forclift/scripts/aws_translate.py", line 400, in main
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 292, in run_path
+  File "<frozen runpy>", line 97, in _run_module_code
+  File "<frozen runpy>", line 87, in _run_code
+  File "/opt/forclift/scripts/run_project.py", line 12, in <module>
+    cli()
+    ~~~^^
+  File "/opt/forclift/forclift/pipelines/project/cli.py", line 421, in cli
+    raise SystemExit(_project_pipelines_project_run.main(_project_core_run_project_identity.Path(ns.project), **options))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/contextlib.py", line 116, in inner
+    return func(*args, **kwds)
+  File "/opt/forclift/forclift/pipelines/project/run.py", line 1117, in main
+    state = run_plan(plan, ctx, state)
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/review/review_overlap.py", line 174, in _run_overlap_plan
+    plan_handler(ResumableSeq(()))(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/run/plan_progress.py", line 3497, in _run_resumable
+    run_plan(tracker.stage_entry(index, child), ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1433, in _run_seq
+    run_plan(child, ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/review/measure_overlap.py", line 582, in _run_take
+    run_plan(node.controller.build(node.node, node.name, ctx, state), ctx, state)
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/review/measure_overlap.py", line 408, in build
+    verdict = self._judge(ctx, state, live)
+  File "/opt/forclift/forclift/core/review/measure_overlap.py", line 423, in _judge
+    live["thread"].join(BOUND_S)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1270, in join
+    self._os_thread_handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/forclift/forclift/core/run/run_pause.py", line 452, in _handle
+    raise KeyboardInterrupt(f"run paused by {self.signal_name}")
+[2026-12-24T16:13:34Z +10.8m] KeyboardInterrupt: run paused by SIGTERM

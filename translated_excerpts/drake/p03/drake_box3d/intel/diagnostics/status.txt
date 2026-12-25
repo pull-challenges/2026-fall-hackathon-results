@@ -1,0 +1,3 @@
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	2

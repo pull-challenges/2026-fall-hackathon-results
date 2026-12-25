@@ -1,0 +1,8 @@
+kernel                   exit 0
+status                   exit 0
+lsm                      exit 1
+codex                    exit 0
+landlock-abi             exit 0
+seccomp-install          exit 0
+sandbox-policy           exit 0
+sandbox-step             exit 0

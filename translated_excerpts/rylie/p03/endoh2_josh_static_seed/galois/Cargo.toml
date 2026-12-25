@@ -1,0 +1,29 @@
+[[bin]]
+path = "c2rust-bin-prog.rs"
+name = "driver"
+
+[package]
+name = "driver"
+authors = [ "C2Rust",]
+version = "0.0.0"
+publish = false
+edition = "2021"
+autobins = false
+
+[lib]
+name = "translated_rust"
+path = "lib.rs"
+crate-type = [ "staticlib", "rlib",]
+
+[dependencies]
+
+[workspace]
+members = []
+default-members = [ ".",]
+
+[profile.release]
+strip = "debuginfo"
+codegen-units = 1
+
+[profile.dev]
+codegen-units = 1

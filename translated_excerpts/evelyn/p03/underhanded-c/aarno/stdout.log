@@ -1,0 +1,256 @@
+/tmp/tmpboxr9q98/underhanded-c/test_case/build /tmp/tmpboxr9q98/underhanded-c/test_case
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpboxr9q98/underhanded-c/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 24 ms
+-- The C compiler identification is Clang 21.1.8
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 50%] Building C object CMakeFiles/driver.dir/luggage.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 1088 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 119 ms
+Preparation pass 3 (uniquify_built) took 25 ms
+Preparation pass 4 (demote_overridden_weak_fns) took 25 ms
+xj-hoist-embedded-tag-defs completed in 0.0 seconds
+xj-hoist-embedded-tag-defs stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/luggage.c
+
+==========================
+xj-hoist-embedded-tag-defs stdout:
+==========================
+
+==========================
+Preparation pass 5 (hoist_embedded_tag_definitions) took 83 ms
+xj-locate-joined-decls completed in 0.0 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/1] Processing file /tmp/xj-res/c_06_split_joined_decls/luggage.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 617
+Number of multi-declarator decl locs at user scope: 0
+Number of multi-declarator decl locations with global storage: 0
+Number of decl locations not yet handled: 0
+
+==========================
+Preparation pass 6 (split_joined_decls) took 83 ms
+Collected declarations after preprocessing: 1 TUs
+Preparation pass 7 (expand_preprocessor) took 323 ms
+K&R elimination: rewrote 0 site(s)
+Preparation pass 8 (eliminate_knr) took 90 ms
+Redirected 0 nexttoward calls to nextafter
+Preparation pass 9 (redirect_nexttoward) took 47 ms
+xj-prepare-unionbitcasts completed in 0.0 seconds
+xj-prepare-unionbitcasts stderr:
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/luggage.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+
+Preparation pass 10 (convert_union_bitcasts) took 73 ms
+xj-prepare-atomics completed in 0.0 seconds
+xj-prepare-atomics stderr:
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/luggage.nolines.i: promoted 0 global(s) to C11 atomics
+
+Preparation pass 11 (promote_atomics) took 76 ms
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform completed in 0.2 seconds
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform stderr:
+--- xj-prepare-pointertransform stderr ---
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/luggage.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+--- xj-prepare-baserewrite stderr ---
+[SUMMARY] xj-prepare-baserewrite: considered 0 pointers, reconstructed 0 (param 0, local 0, lvalue 0); 0 unresolved, 0 declined, 0 functions not analyzable
+
+Preparation pass 12 (pointertransform) took 199 ms
+Preparation pass 13 (uniquify_statics) took 75 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/luggage.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/luggage.nolines.i'], output='CMakeFiles/driver.dir/luggage.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/luggage.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/luggage.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/luggage.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/luggage.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/luggage.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/luggage.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/luggage.c.o',
+                                         '-o',
+                                         'driver'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/luggage.c.o'],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+Running PANGS disposition analysis; this can take a while for larger programs...
+. (0.30 s)
+Preparation pass 14 (run_pangs_disposition) took 509 ms
+Preparation pass 15 (localize_mutable_globals) took 27 ms
+Preparation pass 16 (prep_un_uniquify_static_inline_fns) took 48 ms
+Preparation pass 17 (context_guidance) took 26 ms
+Preparation pass 18 (pre_refold_consolidation) took 54 ms
+Refolding /tmp/xj-res/c_19_refold_preprocessor/luggage.nolines.i to /tmp/xj-res/c_19_refold_preprocessor/luggage.c
+['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/luggage.c.o', '-c', '/tmp/xj-res/c_19_refold_preprocessor/luggage.nolines.i']
+[    0.000][info ][log..................]  log level set to info
+[    0.718][info ][json.................]  refold JSON file '/tmp/xj-res/c_07_expand_preprocessor/luggage.nolines.refoldmap.json' validated
+[    0.769][info ][plan.................]  starting refold [production attempt 0]: tu=/tmp/xj-res/c_07_expand_preprocessor/luggage.c ppBytes=41972 ppModBytes=41972 ppTokens=8584 ppModTokens=8584
+[    2.995][info ][finished.............]  wrote refolded C source: /tmp/xj-res/c_19_refold_preprocessor/luggage.c
+[    2.995][info ][finished.............]  wrote materialized edit map: /tmp/xj-res/c_19_refold_preprocessor/luggage.nolines.editmap.json
+Preparation pass 19 (refold_preprocessor) took 3140 ms
+Found build target: BuildTarget(key='driver', type=<TargetType.EXECUTABLE: 'executable'>, stem_not_unique='driver')
+@@@@@@@@@@@@@@@@@@@@ targets.py Link info for driver : {'inputs': ['CMakeFiles/driver.dir/luggage_c.o'], 'c_files': [], 'libs': [], 'lib_dirs': [], 'type': 'exe'}
+Running Tenjin's c2rust translation...
+Improvement pass 1 synsub took 116 ms (then cleanup took another 0 ms)
+
+
+
+Improvement pass 2 lift-call-args took 9846 ms (then cleanup took another 451 ms)
+
+
+
+Improvement pass 3 fmt took 162 ms (then cleanup took another 390 ms)
+
+
+
+Improvement pass 4 fix took 270 ms (then cleanup took another 150 ms)
+
+
+
+Improvement pass 5 trimdead took 3631 ms (then cleanup took another 326 ms)
+
+
+
+Improvement pass 6 ununsafe took 3581 ms (then cleanup took another 168 ms)
+
+
+
+Improvement pass 7 fix took 255 ms (then cleanup took another 143 ms)
+
+
+
+TENJIN: Trivial numeric cast removal: Ran cargo clippy+build 2+1 times, with 0 failures.
+TENJIN: Trivial numeric cast removal: Removed 15 casts.
+Improvement pass 8 trivial-numeric-casts took 2260 ms (then cleanup took another 266 ms)
+
+
+
+Improvement pass 9 clippy-fix took 472 ms (then cleanup took another 345 ms)
+
+
+
+Improvement pass 10 clippy-whiteout-no-effect-paths took 2927 ms (then cleanup took another 349 ms)
+
+
+
+TENJIN WARNING: cargo check failed after trimming b'  unused_assignments,' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'  unused_mut,' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'  unused_mut' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![feature(extern_types)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(dead_code)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(unused_mut)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(mutable_transmutes)]' in /tmp/xj-res/11_trim-allows restoring original content.
+TENJIN WARNING: cargo check failed after trimming b'#![allow(unused_assignments)]' in /tmp/xj-res/11_trim-allows restoring original content.
+Improvement pass 11 trim-allows took 2435 ms (then cleanup took another 236 ms)
+
+
+
+Improvement pass 12 fmt took 156 ms (then cleanup took another 322 ms)
+
+
+
+Translation finished.
+Collecting static code quality measurements...
+Tenjin's initial, un-improved Rust output:
+{'clippy_lints': 13,
+ 'files_count': 3,
+ 'nonempty_lines_count': 268,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 9,
+ 'total_unsafe_fns_count': 6,
+ 'total_unsafe_fns_ratio': 0.667}
+Tenjin's final, improved Rust output:
+{'clippy_lints': 3,
+ 'files_count': 3,
+ 'nonempty_lines_count': 226,
+ 'rustc_errors': 0,
+ 'rustc_warnings': 3,
+ 'total_fns_count': 9,
+ 'total_unsafe_fns_count': 6,
+ 'total_unsafe_fns_ratio': 0.667}
+/tmp/driver /tmp/tmpboxr9q98/underhanded-c/test_case/build /tmp/tmpboxr9q98/underhanded-c/test_case

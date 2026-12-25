@@ -1,0 +1,258 @@
+task sizing: {"agent_bounds": {"cpu": 16, "disk": 370.27, "memory": 2.09}, "args": ["--dag-workers", "2", "--repair-workers", "2", "--integration-workers", "1"], "capacity": {"cpus": 16, "disk_gb": 723.7, "memory_mb": 11781, "sources": {"cpus": "affinity", "disk": "free on /work/job-ytx20ogc", "memory": "MemTotal"}}, "case_scale": 0.25, "env": {"FORCLIFT_AGENT_UID_COUNT": "128", "FORCLIFT_AGENT_WORK_ALERT_GB": "279", "FORCLIFT_DISK_FLOOR_GB": "108.6", "FORCLIFT_DISK_PRUNE_LIVE": "1", "FORCLIFT_EFFECTIVE_CPUS": "16", "FORCLIFT_EFFECTIVE_MEMORY_MB": "10757", "FORCLIFT_LANDING_GAP_SLOTS": "1", "FORCLIFT_LANDING_OWNERS": "2", "FORCLIFT_LANDING_SNAPSHOT_CPUS": "8", "FORCLIFT_RUN_AGENT_CAP": "1", "FORCLIFT_TASK_MEMORY_MB": "11781"}, "horizon_days": 0.0083, "light_agent_bounds": {"cpu": 32, "disk": 370.27, "memory": 2.09}, "light_agents": 2}
+shared build admission: 16 slot(s), private target caches; one job per worker build
+sandbox: ladder -> landlock (Landlock ABI 7; bwrap: cannot create its namespaces; no user namespaces; attested)
+[2026-12-24T09:02:09Z +0.0m] parallelism: checks_ceiling width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T09:02:09Z +0.0m] stalls:    reported after 600s without progress; 1200s with no agent and no check or measurement progress to stall.jsonl and stall-reports/
+[2026-12-24T09:02:20Z +0.2m] parallelism: build_jobs width=16 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy, 16 shared slot(s) free)
+[2026-12-24T09:02:23Z +0.2m] defn_graph: extractor revision 2 pinned for this run (first graph of the run)
+[2026-12-24T09:02:25Z +0.3m] parallelism: cslicer_tu width=1 (items=1, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T09:02:26Z +0.3m] defn_graph: cslicer 1 TU(s), one parse/TU, completed=1 cache_hits=0 elapsed=0.9s worker_peak_rss_mb=[136.1]
+[2026-12-24T09:02:26Z +0.3m] integration helpers: floor 4, ceiling 1 (max=16, dag_workers-1=1, run_cap=1, cpu=16); one helper per 8 Rust files or 96 symbols of a single-owner node
+[2026-12-24T09:02:27Z +0.3m] parallelism: agent.fill width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T09:02:27Z +0.3m] parallelism: agent.repair width=2 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T09:02:27Z +0.3m] parallelism: agent.integration width=1 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, flag (model-bound))
+[2026-12-24T09:02:27Z +0.3m] environment census: measuring to env_census.jsonl
+[2026-12-24T09:02:27Z +0.3m] resources: sampling every 30s to resource.jsonl (16 cpus, 2 dag workers)
+[2026-12-24T09:02:27Z +0.3m] elastic agents: base 2, ceiling 4 (x2), step 1; gate none (every width stays at its base)
+[2026-12-24T09:02:27Z +0.3m] FORCLIFT_WAKE_RESUME: a woken finished owner resumes its own provider session when it finished at most 900 s ago and its context fits 0.5 of the model window; otherwise a fresh repair with a handoff
+[2026-12-24T09:02:25Z +0.3m] agent checkpoints: every provider call's session checkpoint is kept under results/agent_sessions/ (cap 2 GiB, a task's latest never pruned); an interrupted task resumes its own session on --resume
+[2026-12-24T09:02:25Z +0.3m] provider rate limits: up to 4 retries per call, 20s base doubling with jitter, at most 300s waited per call (FORCLIFT_RATE_LIMIT_RETRIES / FORCLIFT_RATE_LIMIT_BASE_S / FORCLIFT_RATE_LIMIT_MAX_WAIT_S)
+[2026-12-24T09:02:25Z +0.3m] parallelism: 16 effective CPU(s) of 16 host (cgroup quota none), memory 10757 MiB; in-case widths follow the quota
+[2026-12-24T09:02:25Z +0.3m] CPU budget: 16 slot(s) shared by checks (one per CPU of the 16-CPU cgroup quota; Miri/native ASan hold 2, an audit replay 1, an ordinary case/sequence 0.5); past one unit, admission holds while CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20% (FORCLIFT_CPU_PRESSURE_PSI; now 0%)
+[2026-12-24T09:02:25Z +0.3m] case memory: ceiling 1024 MiB (boundary 11781 MiB / 16 slot(s)); at most 16 case program(s) at once, and past one only while the memory headroom holds one more at its reservation (recent peak RSS, at most the ceiling) (FORCLIFT_CASE_SLOTS)
+[2026-12-24T09:02:25Z +0.3m] env profile: forclift-env-v1
+[2026-12-24T09:02:25Z +0.3m] fuzz stop rules: after the minimum, at round end, a 180 s coverage plateau (running time); paused while CPU needed (2 consecutive polls; a CPU-slot waiter or CPU pressure (some avg10, /sys/fs/cgroup/cpu.pressure) > 20%); backstop 14400 s
+[2026-12-24T09:02:25Z +0.3m] reference observations: memory 262144 entries / 672 MiB (FORCLIFT_REFERENCE_OBS_MEMORY_ENTRIES, FORCLIFT_REFERENCE_OBS_MEMORY_MB); signed store results/reference_observations/ up to 2048 MiB (or a twentieth of the free disk, at most 32768) (FORCLIFT_REFERENCE_OBS_DISK_MB), reused on --resume; translated-side entries apart, up to 1024 MiB (FORCLIFT_REFERENCE_OBS_TRANSLATED_DISK_MB)
+[2026-12-24T09:02:25Z +0.3m] reference observations: C observation keys: 17 allowlisted setting(s) (FORCLIFT_REFERENCE_OBS_SETTINGS_ALLOWLIST); no frozen record (FORCLIFT_REFERENCE_OBS_FROZEN_ENVIRONMENT): a store written under the blanket rule is not served
+[2026-12-24T09:02:25Z +0.3m] parallelism: parse width=1 (items=1, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T09:02:26Z +0.3m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:02:26Z +0.3m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:02:26Z +0.3m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:02:26Z +0.3m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:02:26Z +0.3m] parallelism: checks width=8 (items=?, cpus=16 of 16 host [no quota], mem=10757 MiB, policy)
+[2026-12-24T09:02:55Z +0.8m] coordinator memory: VmRSS 304 MiB (peak 311 MiB), Python blocks 911876 (~349 B of RSS per block), 27 threads, collector on, 18 collection(s) so far freed 9683 object(s), 239506 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+[2026-12-24T09:04:49Z +2.7m] [pool-width] forclift-produce: queued 5 queued at width 2 (2 active)
+[2026-12-24T09:04:51Z +2.7m] measure-compiled-interface: 4 failure(s); 4 repairable before fill, 0 deferred to the owning fill, 0 outside the interface phase's writable files, 0 unavailable, 0 carried from the interface closure
+[2026-12-24T09:04:52Z +2.7m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:04:52Z +2.7m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:04:53Z +2.7m] divergence issues: no cause clusters (no diverging whole-tree lane)
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1: fan-out — 7 batch(es), 7 issue(s), 0 file(s), limits 6 issue(s) / 4 file(s)
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1: one closure worker for 7 batches — unlocated: all 7 batches are whole-lane symptoms with no anchor and no predicted write set
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane canonical_ownership GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane context_borrows GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane context_parameters GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane interface_coverage GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane representation_contract GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane canonical_ownership GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane context_borrows GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane context_parameters GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane interface_coverage GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] issue-assembly-interface-integrate-1-i01: red lane representation_contract GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:04:54Z +2.8m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:04:58Z +2.8m] [pool-width] forclift-produce: drained 0 queued at width 2 (2 active, peak 5, 11.2s queued)
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane architecture_decisions GATES this cluster (its divergent case(s)): its progress counts
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane canonical_ownership GATES this cluster (its divergent case(s)): its progress counts
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane context_borrows GATES this cluster (its divergent case(s)): its progress counts
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane context_parameters GATES this cluster (its divergent case(s)): its progress counts
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane interface_coverage GATES this cluster (its divergent case(s)): its progress counts
+issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: red lane representation_contract GATES this cluster (its divergent case(s)): its progress counts
+[2026-12-24T09:08:41Z +6.5m] validation memory: issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951 admitted at once (used 2681 + outstanding 0 + estimate 2356 MiB <= 8835 MiB (85% of the 11781 MiB limit less 1178 MiB room for items), 0 admitted)
+[2026-12-24T09:08:42Z +6.6m] crate_compiles: parent reading not shared (input rust.check has no reuse identity: no fingerprint)
+[2026-12-24T09:08:44Z +6.6m] validation scratch: issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951: unlinked 1 staged target(s), collected 2 leaf(s), removed 0 harness target(s), freed 0 MiB of native copies and 0 MiB in 1 build tree(s); removed 0 file(s) of 2 label working tree(s) (0 cited kept); 0 MiB remain (largest: {'baseline/signals': 27361, 'candidate/signals': 21756, 'candidate/corpus': 0, 'candidate/scratch': 0, 'baseline/corpus': 0})
+[2026-12-24T09:08:44Z +6.6m] CAPI ratchet arming: not armed on published generation 2 -- stub or trap bodies remain on the published tree (traps=5) [basis: raw trap sites 5 (reached 5, unreached 0); reachability: resolved-path reachability from the C exports and binary entries]; CAPI growth is admitted and carried as core-first findings, not refused
+[2026-12-24T09:08:44Z +6.6m] validation memory: issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951 released after 4s: its share of the coordinator's growth 50 MiB (estimate 2356 MiB), VmRSS 417 MiB, Python blocks 1207863 (+54541 since its admission, process-wide), 0 still admitted
+assembly prune (FORCLIFT_ASSEMBLY_PRUNE_DECIDED): removed 0 file(s) and 2 director(ies) of report overlays and label working trees of 1 ended assembl(ies)
+[2026-12-24T09:08:45Z +6.6m] review-interface-contracts: dispatching units as they are packed at width 2
+[2026-12-24T09:08:45Z +6.6m] review-interface-contracts: packed 1 unit(s) in 0.0s; 0 resumed from checkpoints, 1 dispatched
+[2026-12-24T09:08:45Z +6.6m] review-interface-contracts: budget omissions function_limit=0, function_bytes=0, type_bytes=0, c_layouts=0, c_field_accesses=0, c_unknown=0, c_effects=0, c_static_reads=0, call_sites=5
+[2026-12-24T09:08:45Z +6.6m] coordinator memory: malloc_trim after issue-assembly-interface-integrate-1-root-975b34efe4c44680b92e571ce6d9e951 returned 1 MiB (VmRSS 417 -> 416 MiB, 0.4s; FORCLIFT_JUDGMENT_MALLOC_TRIM)
+[2026-12-24T09:10:22Z +8.2m] review-interface-contracts: 5 function(s) reviewed (5 with a `C contract:` note), 6 major / 0 minor finding(s); 1 review unit(s), 0 additional split unit(s); 0 not reviewed; 0 not located; 0 unit(s) resumed from checkpoints at width 2
+[2026-12-24T09:10:22Z +8.2m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:10:22Z +8.2m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:10:22Z +8.2m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:10:22Z +8.2m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:10:23Z +8.2m] divergence issues: no cause clusters (no diverging whole-tree lane)
+[2026-12-24T09:10:23Z +8.2m] issue-assembly-interface-contract-1-2: one agent — 2 batch(es), 6 issue(s), 2 file(s), limits 6 issue(s) / 4 file(s): small: 6 issue(s) <= 6 and 2 file(s) <= 4 over 2 batch(es)
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared types (driver_core): 1 type(s) defined in 1 file(s) that no slice owns — adopted by shared__driver_core(1). Unowned names are E0425s no later phase can fix.
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices split on the by-value type graph: 1 piece(s) (driver_core: 1), at most 1 type(s) each (bound 39), by-value depth 1; 0 single-owner families (0 type(s)) declared by 0 module task(s).
+[2026-12-24T09:10:23Z +8.2m] dagplan: shared slices, whole plan: 1 slice(s) in 1 crate(s), critical path 1 (per depth: 1); weighted by owned C types 1 of 1, up to 1 at once, mean 1.0 (per tenth: 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0).
+[2026-12-24T09:12:14Z +10.1m] coordinator memory: VmRSS 421 MiB (peak 446 MiB), Python blocks 1293689 (~341 B of RSS per block), 27 threads, collector on, 18 collection(s) so far freed 9683 object(s), 461652 allocated since the last (FORCLIFT_COORDINATOR_MEMORY_TELEMETRY)
+pause: SIGTERM received; stopping 2 live agent process(es), in-flight work is retained for resume (join budget 25s); pause grace 45s (FORCLIFT_PAUSE_GRACE_SECONDS): the run records `paused` by then if its unwind has not; the container's stop timeout ends it
+[2026-12-24T09:13:14Z +11.1m] issue-assembly-interface-contract-1-2-i01: interrupted candidate retained as 6f15ccb25a01e7ec8144de6f08c4fb3907fdeb21
+[2026-12-24T09:13:14Z +11.1m] elastic agents: {"base": 2, "ceiling": 4, "gate_failures": 0, "gate_source": null, "grant": 2, "grows": 0, "mean": 2.0, "peak": 2, "reason": "model_ungated", "reason_seconds": {"model_ungated": 691.7, "no_ready_work": 2.0}, "seconds": 693.7, "settings": {"cpu_margin": 0.25, "model_margin": 0.1, "multiplier": 2.0}, "shrinks": 0}
+Exception in thread fuzz-lift-afl:
+[2026-12-24T09:13:14Z +11.1m] allocation: {"admitted_by_deadline": {"count": 0, "kinds": {}}, "capacity": {"agents": 2, "cores": 16, "headroom_mb": 9008, "pools": {"case_agents": 2, "case_programs": 16}}, "classes": {"background": {"by_reason": {}, "grants": 294, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "critical": {"by_reason": {}, "grants": 213, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "normal": {"by_reason": {}, "grants": 46, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}}, "in_use": {"agents": 0, "cores": 0.0, "cores_declared": 0.0, "grants": 0, "leaf_holders": 0, "memory_holders": 0, "pools": {}, "waiting": 0}, "kinds": {"afl_argv_build": {"children": 2, "core_grants": 2, "core_s": 0.721, "cpu_s": 0.492, "exceeded": 0, "grants": 2, "held_s": 0.721, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "afl_argv_probe": {"children": 1, "core_grants": 1, "core_s": 0.002, "cpu_s": 0.001, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "architecture_decisions:record": {"children": 0, "core_grants": 2, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "bounded_probe": {"children": 6, "core_grants": 6, "core_s": 9.57, "cpu_s": 0.79, "exceeded": 0, "grants": 6, "held_s": 9.57, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.002, "waited": 0}, "build": {"children": 69, "core_grants": 27, "core_s": 17.112, "cpu_s": 6.23, "exceeded": 0, "grants": 27, "held_s": 9.493, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.008, "waited": 0}, "c_contracts.units": {"children": 1, "core_grants": 6, "core_s": 0.51, "cpu_s": 0.472, "exceeded": 0, "grants": 6, "held_s": 0.51, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "c_facts.ast": {"children": 1, "core_grants": 1, "core_s": 0.586, "cpu_s": 0.538, "exceeded": 0, "grants": 1, "held_s": 0.586, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.001, "waited": 0}, "c_facts.backend": {"children": 0, "core_grants": 1, "core_s": 0.16, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.16, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.parse": {"children": 2, "core_grants": 2, "core_s": 0.579, "cpu_s": 0.523, "exceeded": 0, "grants": 2, "held_s": 0.579, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "c_facts.unit": {"children": 3, "core_grants": 3, "core_s": 2.895, "cpu_s": 2.364, "exceeded": 0, "grants": 3, "held_s": 2.895, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.001, "waited": 0}, "call": {"children": 0, "core_grants": 1, "core_s": 0.401, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.401, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "candidates": {"children": 4, "core_grants": 1, "core_s": 0.023, "cpu_s": 0.013, "exceeded": 0, "grants": 1, "held_s": 0.023, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "canonical_ownership:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cargo_lockfile": {"children": 1, "core_grants": 1, "core_s": 0.145, "cpu_s": 0.102, "exceeded": 0, "grants": 1, "held_s": 0.145, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "case": {"children": 0, "core_grants": 265, "core_s": 157.608, "cpu_s": 0.0, "exceeded": 0, "grants": 271, "held_s": 324.795, "nested_free": 0, "reasons": {}, "wait_max_s": 0.002, "wait_s": 0.117, "waited": 0}, "case_agents": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 3, "held_s": 429.646, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "check": {"children": 2, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.161, "exceeded": 0, "grants": 81, "held_s": 8.211, "nested_free": 0, "reasons": {}, "wait_max_s": 0.013, "wait_s": 0.066, "waited": 0}, "checker_preflight": {"children": 2, "core_grants": 2, "core_s": 0.593, "cpu_s": 0.552, "exceeded": 0, "grants": 2, "held_s": 0.593, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cli_probe": {"children": 5, "core_grants": 5, "core_s": 11.165, "cpu_s": 0.865, "exceeded": 0, "grants": 5, "held_s": 11.165, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.002, "waited": 0}, "cmake_configure": {"children": 5, "core_grants": 5, "core_s": 21.234, "cpu_s": 15.191, "exceeded": 0, "grants": 5, "held_s": 21.234, "nested_free": 0, "reasons": {}, "wait_max_s": 0.002, "wait_s": 0.003, "waited": 0}, "compile-base": {"children": 0, "core_grants": 2, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "composition-inputs": {"children": 0, "core_grants": 1, "core_s": 0.01, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.01, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "composition.git": {"children": 2, "core_grants": 1, "core_s": 0.009, "cpu_s": 0.006, "exceeded": 0, "grants": 1, "held_s": 0.009, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "context_borrows:record": {"children": 0, "core_grants": 2, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "context_parameters:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "core_boundary:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "crate_compiles:record": {"children": 0, "core_grants": 2, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cross_slice_visibility:record": {"children": 0, "core_grants": 2, "core_s": 0.004, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.004, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.function_graph": {"children": 0, "core_grants": 1, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.graph": {"children": 0, "core_grants": 1, "core_s": 0.021, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.021, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.map_graph": {"children": 0, "core_grants": 1, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer.parse_inputs": {"children": 6, "core_grants": 3, "core_s": 0.548, "cpu_s": 0.509, "exceeded": 0, "grants": 3, "held_s": 0.548, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "cslicer_tu": {"children": 1, "core_grants": 1, "core_s": 0.866, "cpu_s": 0.805, "exceeded": 0, "grants": 1, "held_s": 0.866, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "declaration-checks:ledger": {"children": 0, "core_grants": 2, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "defn_graph.clang_identity": {"children": 0, "core_grants": 10, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 10, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.002, "waited": 0}, "entry_visibility:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "generated-files": {"children": 0, "core_grants": 2, "core_s": 0.002, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_coverage:record": {"children": 0, "core_grants": 2, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_shape:record": {"children": 0, "core_grants": 2, "core_s": 0.007, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.007, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "interface_traps:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "isolate": {"children": 20, "core_grants": 2, "core_s": 0.198, "cpu_s": 0.058, "exceeded": 0, "grants": 2, "held_s": 0.198, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "isolate.cleanup": {"children": 0, "core_grants": 1, "core_s": 0.003, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.003, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "join": {"children": 0, "core_grants": 0, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.002, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "native": {"children": 3, "core_grants": 1, "core_s": 524.029, "cpu_s": 0.01, "exceeded": 0, "grants": 1, "held_s": 524.029, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.001, "waited": 0}, "native_library:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "phase": {"children": 122, "core_grants": 19, "core_s": 693.245, "cpu_s": 0.564, "exceeded": 0, "grants": 19, "held_s": 693.245, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.002, "waited": 0}, "provider": {"children": 21, "core_grants": 0, "core_s": 0.0, "cpu_s": 34.035, "exceeded": 0, "grants": 5, "held_s": 716.904, "nested_free": 0, "reasons": {}, "wait_max_s": 0.001, "wait_s": 0.002, "waited": 0}, "representation_contract:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "root-judgment-key": {"children": 1, "core_grants": 1, "core_s": 0.005, "cpu_s": 0.003, "exceeded": 0, "grants": 1, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "root-judgment-recall": {"children": 0, "core_grants": 1, "core_s": 0.001, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.001, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "root-task": {"children": 4, "core_grants": 3, "core_s": 1.22, "cpu_s": 0.01, "exceeded": 0, "grants": 3, "held_s": 1.22, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "shared_surface:record": {"children": 0, "core_grants": 2, "core_s": 0.005, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.005, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "shim_build": {"children": 1, "core_grants": 1, "core_s": 0.796, "cpu_s": 0.65, "exceeded": 0, "grants": 1, "held_s": 0.796, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.include_units": {"children": 0, "core_grants": 1, "core_s": 0.0, "cpu_s": 0.0, "exceeded": 0, "grants": 1, "held_s": 0.0, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "structure.includes": {"children": 1, "core_grants": 2, "core_s": 0.798, "cpu_s": 0.365, "exceeded": 0, "grants": 2, "held_s": 0.799, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "tree-of": {"children": 2, "core_grants": 2, "core_s": 0.01, "cpu_s": 0.006, "exceeded": 0, "grants": 2, "held_s": 0.01, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "type_coverage:record": {"children": 0, "core_grants": 2, "core_s": 0.007, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.007, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "unsound_safe:record": {"children": 0, "core_grants": 2, "core_s": 0.006, "cpu_s": 0.0, "exceeded": 0, "grants": 2, "held_s": 0.006, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.0, "waited": 0}, "workspace.recheck": {"children": 48, "core_grants": 37, "core_s": 0.514, "cpu_s": 0.245, "exceeded": 0, "grants": 37, "held_s": 0.514, "nested_free": 0, "reasons": {}, "wait_max_s": 0.0, "wait_s": 0.005, "waited": 0}}, "label": "case", "launch_wall": {"?": {"launches": 235, "max_s": 0.303, "mean_s": 0.0166, "wall_s": 3.905}, "nm": {"launches": 9, "max_s": 0.014, "mean_s": 0.0043, "wall_s": 0.039}, "worker_handback": {"launches": 30, "max_s": 0.033, "mean_s": 0.0219, "wall_s": 0.656}, "worker_reap": {"launches": 29, "max_s": 0.043, "mean_s": 0.0087, "wall_s": 0.252}}, "launches": {"admitted": 71, "admitted_by_deadline": 0, "attributed_only": 12, "launched": 641, "live": 3, "nested": 304, "trivial": 303, "unattributed": 4}, "parked": {"count": 0, "forced": 0, "seconds": 0.0, "waited": 0}, "provider": {"admission_wait_seconds": 0.001556465998874046, "capacity": 2, "peak_reserved": 2, "reserved": 0}, "sum_repairs": 0, "unattributed_children": 4, "watch": {"claims": 0, "passes": 0}}
+[2026-12-24T09:13:14Z +11.1m] resources: {'samples': 23, 'cpus': 16, 'load1_p50': 1.68, 'load1_p90': 2.14, 'load1_max': 2.26, 'mem_used_pct_p90': 25.6, 'cg_mem_current_mb_max': 2941, 'cg_anon_mb_max': 670, 'cg_mem_peak_mb_max': 2989, 'cg_oom_kill_max': 0, 'cg_working_set_mb_max': 680}
+[2026-12-24T09:13:14Z +11.1m] workspace lock: {'acquisitions': 37, 'contended': 0, 'wait_seconds': 0.01, 'wait_max_seconds': 0.001, 'held_seconds': 0.512, 'held_max_seconds': 0.144}; longest-held sites: {'core/workspace/isolation:isolate:3198': {'holdings': 6, 'held_seconds': 0.244, 'held_max_seconds': 0.063, 'wait_seconds': 0.002, 'wait_max_seconds': 0.001}, 'core/agent_task/transaction:_install_packet:2798': {'holdings': 1, 'held_seconds': 0.144, 'held_max_seconds': 0.144, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/source_publication:recover:100': {'holdings': 2, 'held_seconds': 0.045, 'held_max_seconds': 0.045, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/safety/safety_obligations:update:1609': {'holdings': 1, 'held_seconds': 0.044, 'held_max_seconds': 0.044, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/issues/repair_queue:Queue._locked:125': {'holdings': 5, 'held_seconds': 0.01, 'held_max_seconds': 0.004, 'wait_seconds': 0.001, 'wait_max_seconds': 0.0}, 'core/ownership/ownership_record:bind_plan:860': {'holdings': 1, 'held_seconds': 0.009, 'held_max_seconds': 0.009, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'producers/lagged_rust:LaggedRustBuilder._snapshot:170': {'holdings': 1, 'held_seconds': 0.006, 'held_max_seconds': 0.006, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}, 'core/workspace/isolation:_advance_workspace_generation:570': {'holdings': 1, 'held_seconds': 0.003, 'held_max_seconds': 0.003, 'wait_seconds': 0.0, 'wait_max_seconds': 0.0}}
+Traceback (most recent call last):
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/evidence/growth/fuzz_codec.py", line 755, in _run
+    done = run_c_reference(runner, self._command(), cwd=self.root, timeout=self.timeout,
+                  env=self.env, writable_root=self.root)
+  File "/opt/forclift/forclift/core/hostexec/c_reference.py", line 52, in run_c_reference
+    return runner(args, **kwargs)
+  File "/opt/forclift/forclift/core/hostexec/untrusted.py", line 405, in run_untrusted_command
+    return _run_untrusted_command(args, **options)
+  File "/opt/forclift/forclift/core/hostexec/untrusted.py", line 986, in _run_untrusted_command
+    raise _agent_hostexec_errors.AgentShutdownRequested(
+        "untrusted command cancelled: run shutdown requested")
+[2026-12-24T09:13:14Z +11.1m] forclift.core.hostexec.errors.AgentShutdownRequested: untrusted command cancelled: run shutdown requested
+Traceback (most recent call last):
+  File "/opt/forclift/scripts/aws_translate.py", line 404, in <module>
+    main()
+    ~~~~^^
+  File "/opt/forclift/scripts/aws_translate.py", line 400, in main
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 292, in run_path
+  File "<frozen runpy>", line 97, in _run_module_code
+  File "<frozen runpy>", line 87, in _run_code
+  File "/opt/forclift/scripts/run_project.py", line 12, in <module>
+    cli()
+    ~~~^^
+  File "/opt/forclift/forclift/pipelines/project/cli.py", line 421, in cli
+    raise SystemExit(_project_pipelines_project_run.main(_project_core_run_project_identity.Path(ns.project), **options))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/contextlib.py", line 116, in inner
+    return func(*args, **kwds)
+  File "/opt/forclift/forclift/pipelines/project/run.py", line 1117, in main
+    state = run_plan(plan, ctx, state)
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/review/review_overlap.py", line 174, in _run_overlap_plan
+    plan_handler(ResumableSeq(()))(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/run/plan_progress.py", line 3497, in _run_resumable
+    run_plan(tracker.stage_entry(index, child), ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 3828, in _run_when
+    run_plan(node.node, ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1433, in _run_seq
+    run_plan(child, ctx, state)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 1417, in run_plan
+    plan_handler(node)(node, ctx, state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/plan.py", line 2276, in _run_agent_phase
+    node.fn(ctx, state)  # raises on failure; the plan author wraps if optional
+    ~~~~~~~^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/assembly/issue_assembly.py", line 8270, in run
+    return self._run_waves(ctx, state)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/assembly/issue_assembly.py", line 8285, in _run_waves
+    result = self._run(ctx, state)
+  File "/opt/forclift/forclift/core/assembly/issue_assembly.py", line 8696, in _run
+    return run_assembly(self, ctx, state, helpers=sys.modules[__name__])
+  File "/opt/forclift/forclift/core/flow/fan_in.py", line 7947, in run_assembly
+    return run_program(executor, 'issue-assembly', assembly_program(
+        self, ctx, state, helpers=helpers, _probe_program=_initial_probe_program),
+        public_authority=open_head(ctx.workspace.project_dir))
+  File "/opt/forclift/forclift/core/flow/lib/program.py", line 382, in run_program
+    outcome = executor.run(root)
+  File "/opt/forclift/forclift/core/flow/executor.py", line 1021, in run
+    outcome = self.control.run(super().run, root)
+  File "/opt/forclift/forclift/core/cancellation.py", line 102, in run
+    return fn(*args)
+  File "/opt/forclift/forclift/core/flow/reference.py", line 407, in run
+    return self._run(root)
+           ~~~~~~~~~^^^^^^
+  File "/opt/forclift/forclift/core/flow/reference.py", line 485, in _run
+    self._pop_events()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/flow/executor.py", line 1484, in _pop_events
+    self._wake.wait(timeout)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 665, in wait
+    signaled = self._cond.wait(timeout)
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/threading.py", line 370, in wait
+    gotit = waiter.acquire(True, timeout)
+  File "/opt/forclift/forclift/core/run/run_pause.py", line 452, in _handle
+    raise KeyboardInterrupt(f"run paused by {self.signal_name}")
+[2026-12-24T09:13:14Z +11.1m] KeyboardInterrupt: run paused by SIGTERM
+[2026-12-24T09:13:14Z +11.1m] corpus growth: campaign growth-26e57b9689e8-round-0 stopped: cancelled after 530.0 s of fuzzing (minimum 120 s, backstop 14400 s); edges 138, corpus 245, finds 35, instances 1
+background producer corpus.exec.stage?campaign=growth-26e57b9689e8-round-0: failed; producer raised Cancelled: optional producer stopped: the run is stopping
+Traceback (most recent call last):
+  File "/opt/forclift/forclift/core/artifact.py", line 1120, in _produce
+    result = self._build_outside_fingerprint(ref, ctx, slot)
+  File "/opt/forclift/forclift/core/artifact.py", line 1760, in _build_outside_fingerprint
+    result = self._build(ref, ctx, slot=slot, outer_roots=outer_roots)
+  File "/opt/forclift/forclift/core/artifact.py", line 1862, in _build
+    result = producer.build(ref, deps, ctx)
+  File "/opt/forclift/forclift/producers/corpus.py", line 4200, in _stage_corpus
+    return _grow_corpus(ref, deps, ctx, staged=True)
+  File "/opt/forclift/forclift/producers/corpus.py", line 3944, in _grow_corpus
+    run = _afl_engine(ctx, seeds + advisory, scratch, fuzz_seconds, as_file=as_file,
+                      leftovers=afl_leftovers, adaptive=adaptive, retain=retain,
+                      sources=seed_sources + ["advisory"] * len(advisory),
+                      not_run=afl_not_run)
+  File "/opt/forclift/forclift/producers/corpus.py", line 2033, in _afl_engine
+    admission, report = FC.run_campaign(
+                        ~~~~~~~~~~~~~~~^
+        codec, contexts, tagged, _afl_jail(ctx, scratch), adaptive,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        tree_store=_load_tree_store(store_path) if store_path else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        served=served)
+        ^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/evidence/growth/fuzz_codec.py", line 1614, in run_campaign
+    ran = afl_run(env, instances, out_dir, adaptive, root=root, launcher=launcher,
+                  binds=tuple(loader_binds(staged, target_dir)))
+  File "/opt/forclift/forclift/core/evidence/growth/fuzz_codec.py", line 867, in afl_run
+    check_cancelled()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/forclift/forclift/core/cancellation.py", line 147, in check
+    raise Cancelled(stop_reason(control))
+forclift.core.cancellation.Cancelled: optional producer stopped: the run is stopping
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/forclift/forclift/core/plan.py", line 1909, in _record_background_producer
+    resolved = future.result()
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/a8ywy048yld3gbsm4wx6snzmkq22qjjz-python3-3.15.2-env/lib/python3.15t/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/forclift/forclift/core/flow/lib/jobs.py", line 149, in call
+    value = run_fn(*args, **kwargs)
+  File "/opt/forclift/forclift/core/cancellation.py", line 102, in run
+    return fn(*args)
+  File "/opt/forclift/forclift/core/plan.py", line 1807, in produce_with_dispatch
+    return producer_ctx.store.produce(ref, producer_ctx)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/forclift/forclift/core/artifact.py", line 1006, in produce
+    result = self._produce(ref, ctx)
+  File "/opt/forclift/forclift/core/artifact.py", line 1135, in _produce
+    raise err
+forclift.core.artifact.ArtifactError: corpus.exec.stage?campaign=growth-26e57b9689e8-round-0: producer raised Cancelled: optional producer stopped: the run is stopping

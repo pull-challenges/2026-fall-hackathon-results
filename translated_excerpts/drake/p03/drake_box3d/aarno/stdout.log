@@ -1,0 +1,718 @@
+/tmp/tmpnsdzsi3g/drake_box3d/test_case/build /tmp/tmpnsdzsi3g/drake_box3d/test_case
+-- The C compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmpnsdzsi3g/drake_box3d/test_case/build
+unlimited
+8192
+31000
+Preparation pass 0 (copy_pristine_codebase) took 13 ms
+-- The C compiler identification is Clang 21.1.8
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /local_wrapper/tenjin/_local/xj-llvm/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/xj-res/_build_1
+((( Building via `cmake --build`
+[ 16%] Building C object CMakeFiles/driver.dir/main.c.o
+[ 33%] Building C object CMakeFiles/driver.dir/types.c.o
+[ 50%] Building C object CMakeFiles/driver.dir/core.c.o
+[ 66%] Building C object CMakeFiles/driver.dir/arena_allocator.c.o
+[ 83%] Building C object CMakeFiles/driver.dir/math_functions.c.o
+[100%] Linking C executable driver
+[100%] Built target driver
+Preparation pass 1 (intercept_build) took 849 ms
+Running command for executable output: driver
+  Command arguments: ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-Xlinker', '--dependency-file=CMakeFiles/driver.dir/link.d', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-o', '/tmp/xj-res/_build_1/driver', '-lm', '-fprofile-instr-generate', '-fcoverage-mapping']
+Preparation pass 2 (build_coverage) took 401 ms
+Preparation pass 3 (uniquify_built) took 15 ms
+Preparation pass 4 (demote_overridden_weak_fns) took 17 ms
+xj-hoist-embedded-tag-defs completed in 0.2 seconds
+xj-hoist-embedded-tag-defs stderr:
+==========================
+[1/5] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/types.c
+[2/5] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/core.c
+[3/5] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/math_functions.c
+[4/5] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/main.c
+[5/5] Processing file /tmp/xj-res/c_05_hoist_embedded_tag_definitions/arena_allocator.c
+
+==========================
+xj-hoist-embedded-tag-defs stdout:
+==========================
+
+==========================
+Preparation pass 5 (hoist_embedded_tag_definitions) took 185 ms
+xj-locate-joined-decls completed in 0.2 seconds
+xj-locate-joined-decls stderr:
+==========================
+[1/5] Processing file /tmp/xj-res/c_06_split_joined_decls/arena_allocator.c
+[2/5] Processing file /tmp/xj-res/c_06_split_joined_decls/core.c
+[3/5] Processing file /tmp/xj-res/c_06_split_joined_decls/math_functions.c
+[4/5] Processing file /tmp/xj-res/c_06_split_joined_decls/main.c
+[5/5] Processing file /tmp/xj-res/c_06_split_joined_decls/types.c
+
+==========================
+xj-locate-joined-decls stdout:
+==========================
+
+=== Tool Results: ===
+Number of decl locations visited/revisited: 5442
+Number of multi-declarator decl locs at user scope: 12
+Number of multi-declarator decl locations with global storage: 0
+Number of decl locations not yet handled: 0
+  Failed decl splits for reason 'macro_multi_stmt': 4
+
+==========================
+Preparation pass 6 (split_joined_decls) took 190 ms
+Collected declarations after preprocessing: 5 TUs
+Preparation pass 7 (expand_preprocessor) took 11483 ms
+K&R elimination: rewrote 0 site(s)
+Preparation pass 8 (eliminate_knr) took 740 ms
+Redirected 0 nexttoward calls to nextafter
+Preparation pass 9 (redirect_nexttoward) took 289 ms
+xj-prepare-unionbitcasts completed in 0.1 seconds
+xj-prepare-unionbitcasts stderr:
+[1/5] Processing file /tmp/xj-res/c_10_convert_union_bitcasts/main.nolines.i.
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/main.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[2/5] Processing file /tmp/xj-res/c_10_convert_union_bitcasts/core.nolines.i.
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/core.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[3/5] Processing file /tmp/xj-res/c_10_convert_union_bitcasts/arena_allocator.nolines.i.
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/arena_allocator.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[4/5] Processing file /tmp/xj-res/c_10_convert_union_bitcasts/types.nolines.i.
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/types.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+[5/5] Processing file /tmp/xj-res/c_10_convert_union_bitcasts/math_functions.nolines.i.
+[SUMMARY] /tmp/xj-res/c_10_convert_union_bitcasts/math_functions.nolines.i: # unions found: 0, # unions replaced: 0
+union NOT FOUND
+
+Preparation pass 10 (convert_union_bitcasts) took 172 ms
+xj-prepare-atomics completed in 0.1 seconds
+xj-prepare-atomics stderr:
+[1/5] Processing file /tmp/xj-res/c_11_promote_atomics/main.nolines.i.
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/main.nolines.i: promoted 0 global(s) to C11 atomics
+[2/5] Processing file /tmp/xj-res/c_11_promote_atomics/core.nolines.i.
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/core.nolines.i: promoted 0 global(s) to C11 atomics
+[3/5] Processing file /tmp/xj-res/c_11_promote_atomics/arena_allocator.nolines.i.
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/arena_allocator.nolines.i: promoted 0 global(s) to C11 atomics
+[4/5] Processing file /tmp/xj-res/c_11_promote_atomics/types.nolines.i.
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/types.nolines.i: promoted 0 global(s) to C11 atomics
+[5/5] Processing file /tmp/xj-res/c_11_promote_atomics/math_functions.nolines.i.
+[SUMMARY] /tmp/xj-res/c_11_promote_atomics/math_functions.nolines.i: promoted 0 global(s) to C11 atomics
+
+Preparation pass 11 (promote_atomics) took 179 ms
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform completed in 0.5 seconds
+xj-prepare-pointertransform+xj-prepare-baserewrite+xj-prepare-slicetransform stderr:
+--- xj-prepare-pointertransform stderr ---
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/main.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/core.nolines.i: # pointers found: 9, # pointers replaced: 9
+pointer FOUND and REPLACED
+[REPLACED] core.nolines.i line 760:24 pointer var 'plast' in rapidhash_internal
+[REPLACED] core.nolines.i line 756:24 pointer var 'plast' in rapidhash_internal
+[REPLACED] core.nolines.i line 748:18 pointer var 'p' in rapidhash_internal
+[REPLACED] core.nolines.i line 830:26 pointer var 'plast' in rapidhashMicro_internal
+[REPLACED] core.nolines.i line 826:26 pointer var 'plast' in rapidhashMicro_internal
+[REPLACED] core.nolines.i line 818:20 pointer var 'p' in rapidhashMicro_internal
+[REPLACED] core.nolines.i line 889:26 pointer var 'plast' in rapidhashNano_internal
+[REPLACED] core.nolines.i line 885:26 pointer var 'plast' in rapidhashNano_internal
+[REPLACED] core.nolines.i line 877:20 pointer var 'p' in rapidhashNano_internal
+[FAILED] core.nolines.i line 2239:14 pointer var 'b3AssertHandler': file-scope pointer has external linkage (visible to other translation units)
+[FAILED] core.nolines.i line 2258:11 pointer var 'b3LogHandler': file-scope pointer has external linkage (visible to other translation units)
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/arena_allocator.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/types.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+[SUMMARY] /tmp/xj-res/c_12_pointertransform/math_functions.nolines.i: # pointers found: 0, # pointers replaced: 0
+pointer NOT FOUND
+--- xj-prepare-baserewrite stderr ---
+[SUMMARY] xj-prepare-baserewrite: considered 9 pointers, reconstructed 6 (param 0, local 6, lvalue 0); 3 unresolved, 0 declined, 0 functions not analyzable
+
+Preparation pass 12 (pointertransform) took 528 ms
+Preparation pass 13 (uniquify_statics) took 2366 ms
+compdb for target: driver
+CompileCommands(commands=[CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/main.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/main.nolines.i'], output='CMakeFiles/driver.dir/main.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/types.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/types.nolines.i'], output='CMakeFiles/driver.dir/types.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/core.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/core.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/core.nolines.i'], output='CMakeFiles/driver.dir/core.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/arena_allocator.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/arena_allocator.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/arena_allocator.nolines.i'], output='CMakeFiles/driver.dir/arena_allocator.c.o'), CompileCommand(directory='/tmp/xj-res/_build_1', file='/tmp/xj-res/c_14_run_pangs_disposition/math_functions.nolines.i', command=None, arguments=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/math_functions.c.o', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/math_functions.nolines.i'], output='CMakeFiles/driver.dir/math_functions.c.o')])
+
+
+BuildInfo(implicit_target=None, intercepted_commands=[InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/main.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/main.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/main.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/main.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/main.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/main.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/core.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/core.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/core.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/core.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/core.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/core.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/arena_allocator.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/arena_allocator.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/arena_allocator.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/arena_allocator.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/arena_allocator.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/types.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/types.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/types.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/types.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/types.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/types.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-std=gnu17',
+                                         '-MD',
+                                         '-MT',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-MF',
+                                         'CMakeFiles/driver.dir/math_functions.c.o.d',
+                                         '-o',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-c',
+                                         '/tmp/xj-res/c_01_intercept_build/math_functions.c'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'cc'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-std=gnu17',
+                                                        '-MD',
+                                                        '-MF',
+                                                        'CMakeFiles/driver.dir/math_functions.c.o.d',
+                                                        '-o',
+                                                        'CMakeFiles/driver.dir/math_functions.c.o'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=['/tmp/xj-res/c_01_intercept_build/math_functions.c'],
+                    rest_inputs=[],
+                    libs=[],
+                    lib_dirs=[],
+                    compile_only=True,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='CMakeFiles/driver.dir/math_functions.c.o'),
+ InterceptedCommand(entry={'arguments': ['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                         '-Xlinker',
+                                         '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                         'CMakeFiles/driver.dir/main.c.o',
+                                         'CMakeFiles/driver.dir/types.c.o',
+                                         'CMakeFiles/driver.dir/core.c.o',
+                                         'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                         'CMakeFiles/driver.dir/math_functions.c.o',
+                                         '-o',
+                                         'driver',
+                                         '-lm'],
+                           'directory': '/tmp/xj-res/_build_1',
+                           'file': None,
+                           'output': None,
+                           'type': 'ld'},
+                    args=CategorizedCommandArgs(shared=['/local_wrapper/tenjin/_local/xj-llvm/bin/cc',
+                                                        '-Xlinker',
+                                                        '--dependency-file=CMakeFiles/driver.dir/link.d',
+                                                        '-o',
+                                                        'driver'],
+                                                compile_only=[],
+                                                link_only=[]),
+                    c_inputs=[],
+                    rest_inputs=['CMakeFiles/driver.dir/main.c.o',
+                                 'CMakeFiles/driver.dir/types.c.o',
+                                 'CMakeFiles/driver.dir/core.c.o',
+                                 'CMakeFiles/driver.dir/arena_allocator.c.o',
+                                 'CMakeFiles/driver.dir/math_functions.c.o'],
+                    libs=['m'],
+                    lib_dirs=[],
+                    compile_only=False,
+                    shared_lib=False,
+                    static_lib=False,
+                    output='driver')])
+Running PANGS disposition analysis; this can take a while for larger programs...
+. (0.30 s)
+Preparation pass 14 (run_pangs_disposition) took 717 ms
+Applying PANGS source edits...
+... PANGS source edits applied, elapsed: 0.0
+
+================================================================================
+STEP 2b: Finding struct/union dependencies
+================================================================================
+
+================================================================================
+SUMMARY
+================================================================================
+
+Found 3 localized global definitions:
+  - b3_lengthUnitsPerMeter: float at /tmp/xj-res/pangs-materialize-dyk54ei3/stage/core.nolines.i:2228
+  - b3_allocFcn: b3AllocFcn * at /tmp/xj-res/pangs-materialize-dyk54ei3/stage/core.nolines.i:2289
+  - b3_freeFcn: b3FreeFcn * at /tmp/xj-res/pangs-materialize-dyk54ei3/stage/core.nolines.i:2290
+================================================================================
+
+================================================================================
+STEPS 5 & 6: Modifying function signatures and call sites
+================================================================================
+
+Context functions to modify: {'b3SetAllocator', 'b3ArenaOverflowAlloc', 'b3ArenaSync', 'b3IsSaneAABB', 'b3GrowAlloc', 'b3DestroyArena', 'b3CreateArena', 'b3DefaultWorldDef', 'b3DestroyStack', 'b3GrowAllocZeroed', 'b3Alloc', 'b3Free', 'b3GrowStack', 'b3CreateStack', 'b3DefaultBodyDef', 'b3AllocZero', 'b3GetLengthUnitsPerMeter', 'b3IsValidRay', 'b3DefaultDebugDraw', 'b3IsBoundedAABB', 'b3StackFree', 'b3DefaultShapeDef', 'b3SetLengthUnitsPerMeter', 'b3StackAlloc'}
+
+  --- Step 8: Replacing global variable accesses ---
+
+  --- Step 3: Creating xj_globals.h ---
+  Creating full definition header at /tmp/xj-res/pangs-materialize-dyk54ei3/stage/xj_globals.h
+
+  --- Step 4: Initializing xjgv in main() ---
+
+  Globals to copy into main before xjgv: set()
+  Found main() at /tmp/xj-res/pangs-materialize-dyk54ei3/stage/main.nolines.i:363
+  Added xjgv initialization in main()
+
+  --- Step 7: Blanking original global definitions ---
+
+  --- Step 9: Adding includes and type definitions ---
+================================================================================
+Preparation pass 15 (localize_mutable_globals) took 2305 ms
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Atan2' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Length' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Distance' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Perp' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3IsNormalized' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Abs' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Min' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Max' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Clamp' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3SafeScale' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3RotateVector' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvRotateVector' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MulQuat' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvMulQuat' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3NormalizeQuat' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MakeQuatFromAxisAngle' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3GetAxisAngle' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3GetQuatAngle' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3GetTwistAngle' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3GetSwingAngle' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3NLerp' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MulTransforms' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvMulTransforms' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvertTransform' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3TransformPoint' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvTransformPoint' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3TransformWorldPoint' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvTransformWorldPoint' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MulWorldTransforms' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvMulWorldTransforms' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MakeWorldTransform' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3OffsetAABB' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Det' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MulMM' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvertMatrix' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3Solve3' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3InvertT' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AbsMatrix3' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3MakeAABB' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Area' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Center' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Extents' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Union' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Inflate' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3AABB_Transform' due to differing definitions across source files.
+TENJIN: NOTE: Skipping un-uniquification of static inline function 'b3ClosestPointToAABB' due to differing definitions across source files.
+Preparation pass 16 (prep_un_uniquify_static_inline_fns) took 311 ms
+Preparation pass 17 (context_guidance) took 512 ms
+PPRC: Declaration modified differently between TUs for QUSS: b3Free
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 1770 1807 with modified version: b3Stack b3CreateStack(struct XjGlobals *xjg,  int capacity )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 1809 1846 with modified version: void b3DestroyStack(struct XjGlobals *xjg,  b3Stack* stack )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 1849 1913 with modified version: void* b3StackAlloc(struct XjGlobals *xjg,  b3Stack* stack, int size, const char* name )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 1915 1960 with modified version: void b3StackFree(struct XjGlobals *xjg,  b3Stack* stack, void* mem )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 1996 2030 with modified version: void b3GrowStack(struct XjGlobals *xjg,  b3Stack* stack )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 2167 2204 with modified version: b3Arena b3CreateArena(struct XjGlobals *xjg,  int capacity )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 2206 2243 with modified version: void b3DestroyArena(struct XjGlobals *xjg,  b3Arena* arena )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 2326 2380 with modified version: void* b3ArenaOverflowAlloc(struct XjGlobals *xjg,  b3Arena* arena, int size )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/arena_allocator.h  offsets: 2547 2581 with modified version: void b3ArenaSync(struct XjGlobals *xjg,  b3Arena* arena )
+PPRC: Declaration modified differently between TUs for QUSS: b3IsBoundedAABB
+PPRC: Declaration modified differently between TUs for QUSS: b3IsSaneAABB
+PPRC: Declaration modified differently between TUs for QUSS: b3GetLengthUnitsPerMeter
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/collision.h  offsets: 19227 19275 with modified version: _Bool b3IsValidRay(struct XjGlobals *xjg,  const b3RayCastInput* input )
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 4580 4976 with modified version: static inline b3Quat b3QuatFromExponentialMap( b3Vec3 v )
+{
+ float threshold = 0.018581361f;
+ float angle = b3Length_xjtr_1( v );
+ if ( angle < threshold )
+ {
+  b3Quat out;
+  out.v = b3MulSV( 0.5f + angle * angle / 48.0f, v );
+  out.s = b3Cos( 0.5f * angle );
+  return out;
+ }
+ return b3MakeQuatFromAxisAngle_xjtr_1( b3MulSV( 1.0f / angle, v ), angle );
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 5200 5630 with modified version: static inline b3Quat b3IntegrateRotation( b3Quat q1, b3Vec3 deltaRotation )
+{
+ b3Quat qd = { b3MulSV( 0.5f, deltaRotation ), 0.0f };
+ qd = b3MulQuat_xjtr_1( qd, q1 );
+ b3Quat q2 = { b3Add( q1.v, qd.v ), qd.s + q1.s };
+ q2 = b3NormalizeQuat_xjtr_1( q2 );
+ return q2;
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 5718 6048 with modified version: static inline b3Vec3 b3DeltaQuatToRotation( b3Quat q, b3Quat target )
+{
+ b3Quat s = q;
+ if ( b3DotQuat( q, target ) < 0.0f )
+ {
+  s = b3NegateQuat( q );
+ }
+ b3Quat diff = { b3Sub( target.v, s.v ), target.s - s.s };
+ b3Quat product = b3MulQuat_xjtr_1( diff, b3Conjugate( s ) );
+ return b3MulSV( 2.0f, product.v );
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 9552 9746 with modified version: static inline b3Plane b3NormalizePlane( b3Plane plane )
+{
+ float invLength = 1.0f / b3Length_xjtr_1( plane.normal );
+ return (b3Plane){ b3MulSV( invLength, plane.normal ), invLength * plane.offset };
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 10454 10684 with modified version: static inline b3Plane b3TransformPlane( b3Transform transform, b3Plane plane )
+{
+ b3Vec3 normal = b3RotateVector_xjtr_1( transform.q, plane.normal );
+ return (b3Plane){ normal, plane.offset + b3Dot( normal, transform.p ) };
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 11361 11620 with modified version: static inline b3Matrix3 b3RotateInertia( b3Quat q, b3Matrix3 centralInertia )
+{
+ b3Matrix3 rotationMatrix = b3MakeMatrixFromQuat( q );
+ b3Matrix3 inertia = b3MulMM_xjtr_1( rotationMatrix, b3MulMM_xjtr_1( centralInertia, b3Transpose( rotationMatrix ) ) );
+ return inertia;
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/math_internal.h  offsets: 11909 12055 with modified version: static inline b3AABB b3AABB_AddPoint( b3AABB a, b3Vec3 point )
+{
+ return (b3AABB){ b3Min_xjtr_1( a.lowerBound, point ), b3Max_xjtr_1( a.upperBound, point ) };
+}
+PPRC: Declaration modified differently between TUs for QUSS: b3Alloc
+PPRC: Declaration modified differently between TUs for QUSS: b3SetAllocator
+PPRC: Declaration modified differently between TUs for QUSS: b3AllocZero
+PPRC: Declaration modified differently between TUs for QUSS: b3GrowAlloc
+PPRC: Declaration modified differently between TUs for QUSS: b3GrowAllocZeroed
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/rapidhash.h  offsets: 8202 12920 with modified version: static inline __attribute__((__always_inline__)) uint64_t rapidhash_internal(const void *key, size_t len, uint64_t seed, const uint64_t* secret) {
+  const uint8_t *p=(const uint8_t *)key;
+  int p_index_xj = 0;
+  seed ^= rapid_mix(seed ^ secret[2], secret[1]);
+  uint64_t a=0, b=0;
+  size_t i = len;
+  if (__builtin_expect(len <= 16,1)) {
+    if (len >= 4) {
+      seed ^= len;
+      if (len >= 8) {
+        int plast_index_xj = p_index_xj + len - 8;
+        a = rapid_read64((p + p_index_xj));
+        b = rapid_read64((p + plast_index_xj));
+      } else {
+        int plast_index_xj_1 = p_index_xj + len - 4;
+        a = rapid_read32((p + p_index_xj));
+        b = rapid_read32((p + plast_index_xj_1));
+      }
+    } else if (len > 0) {
+      a = (((uint64_t)p[p_index_xj])<<45)|p[p_index_xj + (long)(len-1)];
+      b = p[p_index_xj + (long)(len>>1)];
+    } else
+      a = b = 0;
+  } else {
+    if (len > 112) {
+      uint64_t see1 = seed, see2 = seed;
+      uint64_t see3 = seed, see4 = seed;
+      uint64_t see5 = seed, see6 = seed;
+      do {
+        seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[0], rapid_read64((p + p_index_xj) + 8) ^ seed);
+        see1 = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[1], rapid_read64((p + p_index_xj) + 24) ^ see1);
+        see2 = rapid_mix(rapid_read64((p + p_index_xj) + 32) ^ secret[2], rapid_read64((p + p_index_xj) + 40) ^ see2);
+        see3 = rapid_mix(rapid_read64((p + p_index_xj) + 48) ^ secret[3], rapid_read64((p + p_index_xj) + 56) ^ see3);
+        see4 = rapid_mix(rapid_read64((p + p_index_xj) + 64) ^ secret[4], rapid_read64((p + p_index_xj) + 72) ^ see4);
+        see5 = rapid_mix(rapid_read64((p + p_index_xj) + 80) ^ secret[5], rapid_read64((p + p_index_xj) + 88) ^ see5);
+        see6 = rapid_mix(rapid_read64((p + p_index_xj) + 96) ^ secret[6], rapid_read64((p + p_index_xj) + 104) ^ see6);
+        p_index_xj += 112;
+        i -= 112;
+      } while(i > 112);
+      seed ^= see1;
+      see2 ^= see3;
+      see4 ^= see5;
+      seed ^= see6;
+      see2 ^= see4;
+      seed ^= see2;
+    }
+    if (i > 16) {
+      seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[2], rapid_read64((p + p_index_xj) + 8) ^ seed);
+      if (i > 32) {
+          seed = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[2], rapid_read64((p + p_index_xj) + 24) ^ seed);
+          if (i > 48) {
+              seed = rapid_mix(rapid_read64((p + p_index_xj) + 32) ^ secret[1], rapid_read64((p + p_index_xj) + 40) ^ seed);
+              if (i > 64) {
+                  seed = rapid_mix(rapid_read64((p + p_index_xj) + 48) ^ secret[1], rapid_read64((p + p_index_xj) + 56) ^ seed);
+                  if (i > 80) {
+                      seed = rapid_mix(rapid_read64((p + p_index_xj) + 64) ^ secret[2], rapid_read64((p + p_index_xj) + 72) ^ seed);
+                      if (i > 96) {
+                          seed = rapid_mix(rapid_read64((p + p_index_xj) + 80) ^ secret[1], rapid_read64((p + p_index_xj) + 88) ^ seed);
+                      }
+                  }
+              }
+          }
+      }
+    }
+    a=rapid_read64((p + p_index_xj)+i-16) ^ i; b=rapid_read64((p + p_index_xj)+i-8);
+  }
+  a ^= secret[1];
+  b ^= seed;
+  rapid_mum(&a, &b);
+  return rapid_mix(a ^ secret[7], b ^ secret[1] ^ i);
+}
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/rapidhash.h  offsets: 13248 15455 with modified version: static inline __attribute__((__always_inline__)) uint64_t rapidhashMicro_internal(const void *key, size_t len, uint64_t seed, const uint64_t* secret) {
+    const uint8_t *p=(const uint8_t *)key;
+    int p_index_xj = 0;
+    seed ^= rapid_mix(seed ^ secret[2], secret[1]);
+    uint64_t a=0, b=0;
+    size_t i = len;
+    if (__builtin_expect(len <= 16,1)) {
+      if (len >= 4) {
+        seed ^= len;
+        if (len >= 8) {
+          int plast_index_xj = p_index_xj + len - 8;
+          a = rapid_read64((p + p_index_xj));
+          b = rapid_read64((p + plast_index_xj));
+        } else {
+          int plast_index_xj_1 = p_index_xj + len - 4;
+          a = rapid_read32((p + p_index_xj));
+          b = rapid_read32((p + plast_index_xj_1));
+        }
+      } else if (len > 0) {
+        a = (((uint64_t)p[p_index_xj])<<45)|p[p_index_xj + (long)(len-1)];
+        b = p[p_index_xj + (long)(len>>1)];
+      } else
+        a = b = 0;
+    } else {
+      if (i > 80) {
+        uint64_t see1 = seed, see2 = seed;
+        uint64_t see3 = seed, see4 = seed;
+        do {
+          seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[0], rapid_read64((p + p_index_xj) + 8) ^ seed);
+          see1 = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[1], rapid_read64((p + p_index_xj) + 24) ^ see1);
+          see2 = rapid_mix(rapid_read64((p + p_index_xj) + 32) ^ secret[2], rapid_read64((p + p_index_xj) + 40) ^ see2);
+          see3 = rapid_mix(rapid_read64((p + p_index_xj) + 48) ^ secret[3], rapid_read64((p + p_index_xj) + 56) ^ see3);
+          see4 = rapid_mix(rapid_read64((p + p_index_xj) + 64) ^ secret[4], rapid_read64((p + p_index_xj) + 72) ^ see4);
+          p_index_xj += 80;
+          i -= 80;
+        } while(i > 80);
+        seed ^= see1;
+        see2 ^= see3;
+        seed ^= see4;
+        seed ^= see2;
+      }
+      if (i > 16) {
+        seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[2], rapid_read64((p + p_index_xj) + 8) ^ seed);
+        if (i > 32) {
+            seed = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[2], rapid_read64((p + p_index_xj) + 24) ^ seed);
+            if (i > 48) {
+                seed = rapid_mix(rapid_read64((p + p_index_xj) + 32) ^ secret[1], rapid_read64((p + p_index_xj) + 40) ^ seed);
+                if (i > 64) {
+                    seed = rapid_mix(rapid_read64((p + p_index_xj) + 48) ^ secret[1], rapid_read64((p + p_index_xj) + 56) ^ seed);
+                }
+            }
+        }
+      }
+      a=rapid_read64((p + p_index_xj)+i-16) ^ i; b=rapid_read64((p + p_index_xj)+i-8);
+    }
+    a ^= secret[1];
+    b ^= seed;
+    rapid_mum(&a, &b);
+    return rapid_mix(a ^ secret[7], b ^ secret[1] ^ i);
+  }
+PPRC: Updating header: /tmp/xj-res/c_18_pre_refold_consolidation/rapidhash.h  offsets: 15783 17434 with modified version: static inline __attribute__((__always_inline__)) uint64_t rapidhashNano_internal(const void *key, size_t len, uint64_t seed, const uint64_t* secret) {
+    const uint8_t *p=(const uint8_t *)key;
+    int p_index_xj = 0;
+    seed ^= rapid_mix(seed ^ secret[2], secret[1]);
+    uint64_t a=0, b=0;
+    size_t i = len;
+    if (__builtin_expect(len <= 16,1)) {
+      if (len >= 4) {
+        seed ^= len;
+        if (len >= 8) {
+          int plast_index_xj = p_index_xj + len - 8;
+          a = rapid_read64((p + p_index_xj));
+          b = rapid_read64((p + plast_index_xj));
+        } else {
+          int plast_index_xj_1 = p_index_xj + len - 4;
+          a = rapid_read32((p + p_index_xj));
+          b = rapid_read32((p + plast_index_xj_1));
+        }
+      } else if (len > 0) {
+        a = (((uint64_t)p[p_index_xj])<<45)|p[p_index_xj + (long)(len-1)];
+        b = p[p_index_xj + (long)(len>>1)];
+      } else
+        a = b = 0;
+    } else {
+      if (i > 48) {
+        uint64_t see1 = seed, see2 = seed;
+        do {
+          seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[0], rapid_read64((p + p_index_xj) + 8) ^ seed);
+          see1 = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[1], rapid_read64((p + p_index_xj) + 24) ^ see1);
+          see2 = rapid_mix(rapid_read64((p + p_index_xj) + 32) ^ secret[2], rapid_read64((p + p_index_xj) + 40) ^ see2);
+          p_index_xj += 48;
+          i -= 48;
+        } while(i > 48);
+        seed ^= see1;
+        seed ^= see2;
+      }
+      if (i > 16) {
+        seed = rapid_mix(rapid_read64((p + p_index_xj)) ^ secret[2], rapid_read64((p + p_index_xj) + 8) ^ seed);
+        if (i > 32) {
+            seed = rapid_mix(rapid_read64((p + p_index_xj) + 16) ^ secret[2], rapid_read64((p + p_index_xj) + 24) ^ seed);
+        }
+      }
+      a=rapid_read64((p + p_index_xj)+i-16) ^ i; b=rapid_read64((p + p_index_xj)+i-8);
+    }
+    a ^= secret[1];
+    b ^= seed;
+    rapid_mum(&a, &b);
+    return rapid_mix(a ^ secret[7], b ^ secret[1] ^ i);
+  }
+PPRC: Declaration modified differently between TUs for QUSS: b3SetLengthUnitsPerMeter
+PPRC: Declaration modified differently between TUs for QUSS: b3DefaultWorldDef
+PPRC: Declaration modified differently between TUs for QUSS: b3DefaultBodyDef
+PPRC: Declaration modified differently between TUs for QUSS: b3DefaultShapeDef
+PPRC: Declaration modified differently between TUs for QUSS: b3DefaultDebugDraw
+Preparation pass 18 (pre_refold_consolidation) took 240 ms
+Refolding /tmp/xj-res/c_19_refold_preprocessor/main.nolines.i to /tmp/xj-res/c_19_refold_preprocessor/main.c
+['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/main.c.o', '-c', '/tmp/xj-res/c_19_refold_preprocessor/main.nolines.i']
+[    0.000][info ][log..................]  log level set to info
+[    0.236][info ][json.................]  refold JSON file '/tmp/xj-res/c_07_expand_preprocessor/main.nolines.refoldmap.json' validated
+[    0.266][info ][plan.................]  starting refold [production attempt 0]: tu=/tmp/xj-res/c_07_expand_preprocessor/main.c ppBytes=16059 ppModBytes=16435 ppTokens=3044 ppModTokens=3119
+[    0.847][info ][fallback.............]  attempt 0 is limited by alignment ambiguity, and 1 of 1 certified window(s) carry it; probing resolution, which replans this translation unit once and then realizes each window's enumerated candidate maps as a complete refold apiece
+[    0.858][info ][plan.................]  starting refold [alignment resolution probe]: tu=/tmp/xj-res/c_07_expand_preprocessor/main.c ppBytes=16059 ppModBytes=16435 ppTokens=3044 ppModTokens=3119
+[    0.923][info ][plan.................]  starting refold [alignment candidate map simulation 1]: window 0 A=[0,3044) B=[0,3119): enumerated map 1 of 2
+[    0.996][info ][plan.................]  starting refold [alignment candidate map simulation 2]: window 0 A=[0,3044) B=[0,3119): enumerated map 2 of 2
+[    1.039][info ][plan.................]  starting refold [alignment candidate map simulation 3]: window 0 A=[0,3044) B=[0,3119): legacy boundary proposal without its anchor A[2839]->B[2857]
+[    1.073][info ][fallback.............]  alignment resolution probe finished: realized 3 candidate map(s) as complete refolds
+[    1.073][info ][fallback.............]  attempt 0 is limited by alignment ambiguity; resolution committed 1 window witness(es), re-planning against them
+[    1.093][info ][plan.................]  starting refold [production attempt 1]: tu=/tmp/xj-res/c_07_expand_preprocessor/main.c ppBytes=16059 ppModBytes=16435 ppTokens=3044 ppModTokens=3119
+[    1.177][info ][finished.............]  wrote refolded C source: /tmp/xj-res/c_19_refold_preprocessor/main.c
+[    1.177][info ][finished.............]  wrote materialized edit map: /tmp/xj-res/c_19_refold_preprocessor/main.nolines.editmap.json
+Refolding /tmp/xj-res/c_19_refold_preprocessor/types.nolines.i to /tmp/xj-res/c_19_refold_preprocessor/types.c
+['/local_wrapper/tenjin/_local/xj-llvm/bin/cc', '-std=gnu17', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o.d', '-o', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/types.c.o', '-c', '/tmp/xj-res/c_19_refold_preprocessor/types.nolines.i']
+[    0.000][info ][log..................]  log level set to info
+[    1.444][info ][json.................]  refold JSON file '/tmp/xj-res/c_07_expand_preprocessor/types.nolines.refoldmap.json' validated
+[    1.624][info ][plan.................]  starting refold [production attempt 0]: tu=/tmp/xj-res/c_07_expand_preprocessor/types.c ppBytes=99023 ppModBytes=99937 ppTokens=21042 ppModTokens=21076
+[    6.823][info ][fallback.............]  terminal fallback names include 1102 ("base.h"); expanding it and retrying instead of the whole translation unit
+[    6.823][info ][fallback.............]  terminal fallback names include 1162 ("base.h"); expanding it and retrying instead of the whole translation unit
+[    6.823][info ][fallback.............]  terminal fallback names include 5274 ("base.h"); expanding it and retrying instead of the whole translation unit
+[    6.823][info ][fallback.............]  terminal fallback names include 5332 ("constants.h"); expanding it and retrying instead of the whole translation unit
+[    6.863][info ][plan.................]  starting refold [production attempt 1]: tu=/tmp/xj-res/c_07_expand_preprocessor/types.c ppBytes=99023 ppModBytes=99937 ppTokens=21042 ppModTokens=21076
+[    7.063][info ][fallback.............]  no terminal request names a region the ladder can still give up: requests=4 namingNoRegion=0 namingOnlyGivenUpRegions=4; taking the carrier
+[    7.063][warn ][fallback/carrier.....]  emitting the raw edited preprocessed stream for the whole translation unit (99937 bytes): requests=4 attributed=4 unattributed=0
+[    7.063][warn ][fallback/carrier.....]    request obligation=IncludeRealizationBEnvelopeMapped reason=UnmappableIncludeBEnvelope stage=include/mat namesRegion=yes ownerId=1102 hunk=- source=- aTokens=- bTokens=- detail=include realization from B failed to resolve a canonical-or-consensus-resolvable B envelope for A cover [0,0) for inc#1102; reason=inc#1102 could not authorize once pragma rewrite at [76,88) in '/tmp/xj-res/c_07_expand_preprocessor/base.h'
+[    7.063][warn ][fallback/carrier.....]    request obligation=IncludeRealizationBEnvelopeMapped reason=UnmappableIncludeBEnvelope stage=include/mat namesRegion=yes ownerId=1162 hunk=- source=- aTokens=- bTokens=- detail=include realization from B failed to resolve a canonical-or-consensus-resolvable B envelope for A cover [0,0) for inc#1162; reason=inc#1162 could not authorize once pragma rewrite at [76,88) in '/tmp/xj-res/c_07_expand_preprocessor/base.h'
+[    7.063][warn ][fallback/carrier.....]    request obligation=IncludeRealizationBEnvelopeMapped reason=UnmappableIncludeBEnvelope stage=include/mat namesRegion=yes ownerId=5274 hunk=- source=- aTokens=- bTokens=- detail=include realization from B failed to resolve a canonical-or-consensus-resolvable B envelope for A cover [0,0) for inc#5274; reason=inc#5274 could not authorize once pragma rewrite at [76,88) in '/tmp/xj-res/c_07_expand_preprocessor/base.h'
+[    7.063][warn ][fallback/carrier.....]    request obligation=IncludeRealizationBEnvelopeMapped reason=UnmappableIncludeBEnvelope stage=include/mat namesRegion=yes ownerId=5332 hunk=- source=- aTokens=- bTokens=- detail=include realization from B failed to resolve a canonical-or-consensus-resolvable B envelope for A cover [0,0) for inc#5332; reason=inc#5332 could not authorize once pragma rewrite at [76,88) in '/tmp/xj-res/c_07_expand_preprocessor/constants.h'

@@ -1,0 +1,25 @@
+[[bin]]
+path = "src/convert.rs"
+name = "driver"
+
+[package]
+name = "driver"
+authors = [ "C2Rust",]
+version = "0.0.0"
+publish = false
+edition = "2021"
+autobins = false
+
+[lib]
+name = "driver"
+path = "lib.rs"
+crate-type = [ "rlib",]
+
+[dependencies]
+xj_zstr = "*"
+
+[dependencies.xj_cio]
+version = "0.1.1"
+
+[profile.release]
+strip = "debuginfo"

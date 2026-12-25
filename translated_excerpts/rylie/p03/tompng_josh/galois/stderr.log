@@ -1,0 +1,37 @@
++ set -u
++ set -o pipefail
++ id
++ '[' -z http://litellm-proxy:4000/v1 ']'
++ echo CRISP_API_BASE=http://litellm-proxy:4000/v1
++ echo CRISP_API_MODEL=
++++ dirname /usr/c2rust_execution/c2rust_commands.sh
+++ cd /usr/c2rust_execution
+++ pwd
++ local_upload_py=/usr/c2rust_execution/local_upload.py
+++ cd /tmp/tmppspup2hx
+++ pwd
++ export CRISP_LOG_DIR=/tmp/tmppspup2hx
++ CRISP_LOG_DIR=/tmp/tmppspup2hx
++ uv run --project /opt/tractor-crisp /opt/tractor-crisp/scripts/test_eval.py --no-git --relax-implicit-none /tmp/tmplvtxj9ax/tompng_josh/test_case -- --on-accept /usr/c2rust_execution/local_upload.py
+   Building crisp @ file:///opt/tractor-crisp
+      Built crisp @ file:///opt/tractor-crisp
+Uninstalled 1 package in 3ms
+Installed 1 package in 3ms
+error: transpile of driver failed
++ cd /tmp/tmplvtxj9ax/tompng_josh/test_case
++ crisp checkout
+Traceback (most recent call last):
+  File "/opt/tractor-crisp/.venv/bin/crisp", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/opt/tractor-crisp/crisp/__main__.py", line 897, in main
+    do_checkout(args, cfg)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/__main__.py", line 790, in do_checkout
+    node_id = parse_node_id_arg(mvir, args.node)
+  File "/opt/tractor-crisp/crisp/__main__.py", line 194, in parse_node_id_arg
+    node_id, _ = parse_node_id_arg_and_check_tag(mvir, s)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/tractor-crisp/crisp/__main__.py", line 265, in parse_node_id_arg_and_check_tag
+    raise ValueError('node %r not found' % s)
+ValueError: node 'current' not found

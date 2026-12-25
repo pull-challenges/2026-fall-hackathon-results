@@ -1,0 +1,14 @@
+[LANDLOCK] env HOME=/tmp/landlock.jv327yaa/home TMPDIR=/tmp/landlock.jv327yaa/tmp CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup UV_PYTHON_INSTALL_DIR=/home/user/.local/share/uv/python UV_CACHE_DIR=/tmp/landlock.jv327yaa/uv-cache UV_NO_SYNC=1 sh -c '
+    f=0
+    check() { [ "$1" -eq 0 ] && got=allowed || got=denied; [ $got = "$2" ] && echo "PASS $3 $2" || { echo "FAIL $3 $got"; f=1; }; }
+    echo ok 2>/dev/null > w/new; check $? allowed "write w/new"
+    echo x 2>/dev/null > new; check $? denied "write ./new"
+    cat h/s >/dev/null 2>&1; check $? denied "read hidden h/s"
+    cat r/f >/dev/null 2>&1; check $? allowed "read r/f"
+    truncate -s 0 r/f 2>/dev/null; check $? denied "truncate r/f"
+    exit $f'
+PASS write w/new allowed
+PASS write ./new denied
+PASS read hidden h/s denied
+PASS read r/f allowed
+PASS truncate r/f denied

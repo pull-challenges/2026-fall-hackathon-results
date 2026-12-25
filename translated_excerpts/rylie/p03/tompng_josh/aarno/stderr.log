@@ -1,0 +1,113 @@
++ mkdir build
++ pushd build
++ TENJIN=/local_wrapper/tenjin/cli/10j
++ mkdir -p .cmake/api/v1/query
++ touch .cmake/api/v1/query/codemodel-v2
++ /local_wrapper/tenjin/cli/10j exec cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 /tmp/tmpmd6i77dx/tompng_josh/test_case
+++ python3 /usr/c2rust_execution/get_target.py . name
++ target_name=driver
+++ python3 /usr/c2rust_execution/get_target.py . type
++ target_type=EXECUTABLE
++ RESULTSDIR=/tmp/xj-res
++ mkdir /tmp/xj-res
++ mv compile_commands.json /tmp/tmpmd6i77dx/tompng_josh/test_case
++ ulimit -Hs
++ ulimit -s
++ ulimit -s 31000
++ ulimit -s
++ '[' -f /tmp/tmpmd6i77dx/tompng_josh/test_case/CMakePresets.json ']'
++ '[' -f /tmp/tmpmd6i77dx/tompng_josh/test_case/test_case/configuration.json ']'
++ '[' -f /tmp/tmpmd6i77dx/tompng_josh/test_case/configuration.json ']'
++ /local_wrapper/tenjin/cli/10j translate --resultsdir /tmp/xj-res --codebase /tmp/tmpmd6i77dx/tompng_josh/test_case --guidance '' --cratename driver
+   Compiling c2rust-ast-exporter v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-ast-exporter)
+   Compiling c2rust-transpile v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust-transpile)
+   Compiling c2rust v0.22.1 (/local_wrapper/tenjin/c2rust/c2rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.46s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+    Finished `release` profile [optimized] target(s) in 0.67s
+Traceback (most recent call last):
+  File "/local_wrapper/tenjin/cli/main.py", line 700, in <module>
+    cli()
+    ~~~^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/.venv/lib/python3.14/site-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/local_wrapper/tenjin/cli/main.py", line 244, in translate
+    translation.do_translate(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation.py", line 228, in do_translate
+    do_translate_with_tracker(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+        tracker,
+        ^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation.py", line 255, in do_translate_with_tracker
+    final_prepared_codebase, build_info = run_preparation_passes(
+                                          ~~~~~~~~~~~~~~~~~~~~~~^
+        translation_flags,
+        ^^^^^^^^^^^^^^^^^^
+        guidance,
+        ^^^^^^^^^
+        tracker,
+        ^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/translation_preparation.py", line 2660, in run_preparation_passes
+    cp_or_None: CompletedProcess | None = func(prev, newdir, store)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/local_wrapper/tenjin/cli/translation_preparation.py", line 1499, in prep_run_pangs_disposition
+    llvm_bitcode_linking.compile_and_link_bitcode(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        curr_compdb,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        source_compdb_path=current_codebase / "pangs-source-commands.json",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/llvm_bitcode_linking.py", line 108, in compile_and_link_bitcode
+    hermetic.run(
+    ~~~~~~~~~~~~^
+        clang_args,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        env_ext={"XJ_USE_LLVM14": "1"} if use_llvm14 else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/cli/hermetic.py", line 286, in run
+    return subprocess.run(
+           ~~~~~~~~~~~~~~^
+        cmd,
+        ^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/local_wrapper/tenjin/_local/uv_python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/local_wrapper/tenjin/_local/xj-llvm-14/bin/clang', '-MD', '-MT', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o', '-MF', '/tmp/xj-res/_build_1/CMakeFiles/driver.dir/src/prog.c.o.d', '-c', '/tmp/xj-res/c_14_run_pangs_disposition/src/prog.nolines.i', '-emit-llvm', '-g', '-O0', '-Xclang', '-disable-O0-optnone', '-c', '-o', '/tmp/tmp8ri5zeuu/unit_0_prog.nolines.bc', '--config', '/local_wrapper/tenjin/_local/xj-llvm-14/bin/clang.cfg']' returned non-zero exit status 1.

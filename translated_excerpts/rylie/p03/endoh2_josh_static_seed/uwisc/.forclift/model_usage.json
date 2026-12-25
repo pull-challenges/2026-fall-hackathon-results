@@ -1,0 +1,18 @@
+{
+  "by_model": {
+    "claude/?": {
+      "cost_usd": 5.244249,
+      "dispatches": 9,
+      "input_tokens": 44188,
+      "output_tokens": 46669,
+      "unmetered": 4
+    }
+  },
+  "escalated_dispatches": 0,
+  "escalation_model": null,
+  "escalation_used": false,
+  "ledger": "agent_attempts.jsonl",
+  "ledger_present": true,
+  "schema": 1,
+  "total_cost_usd": 5.244249
+}

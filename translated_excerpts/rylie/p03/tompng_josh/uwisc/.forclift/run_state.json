@@ -1,0 +1,43 @@
+{
+ "configuration": "dag: enabled | parallel | workers=2 | repair_workers=2 | integration_workers=1 | integration_subagents=4 | fill_integration=post-fill | target_modules=auto | min_module_nodes=1 | granularity=hybrid | max_shared_items=78 | max_task_lines=3090 | wait=shared | boundary_wait=shared | interface_pass=on | interface_adopted=off | interface_strategy=global-bounded(3 functions,220 inventory-bytes) | terminal_repair_cycles=3 | architecture=safe_core(default) | file_atoms=none | file_atom_max_fns=78 | atom_max_lines=600 | max_module_fns=20 | partition_size_exponent=1.0 | chain_merge=on\nrepair_composition=fan-in repair_fan_in=4 policy=issue-fan-in-v1",
+ "container_launch_id": null,
+ "env_profile": "forclift-env-v1",
+ "env_profile_digest": "cb117b5f28157ea72e880e96fc4d4a9f7a0721351f3976a682e8caa9b7bd1a0a",
+ "invocation_id": "1798140720941099-7",
+ "phase": "execution",
+ "pid": 7,
+ "reason": "KeyboardInterrupt: run paused by SIGTERM (SIGTERM)",
+ "resolved_policy": {
+  "invocation_id": "1798140720941099-7",
+  "policy_version": "pipeline-policy-v1",
+  "record": "RunConfig",
+  "sha256": "4dee6cdb781e4877660ab1643c778ef5bcfda09960d7ef295308092cd02a1262"
+ },
+ "runtime": {
+  "manifest_sha256": "80098e91ac67899973b08c0d98ea64b6b7338cb5705e4942b639bfdddf5562a8",
+  "pipeline_commit": "cffb638c8d3260982d07091c4e2e97b10963cb6f38933ecb2fee8e38d2b62821",
+  "root": "/opt/forclift"
+ },
+ "sandbox": {
+  "attestation": "attested",
+  "backend": "landlock",
+  "gaps": [
+   "no pid namespace: other processes are visible (ptrace refused)",
+   "the real uid (capabilities dropped), no uid mapping",
+   "shared hostname and ipc namespaces",
+   "/tmp not writable (a per-run TMPDIR inside the run's root instead)",
+   "pathname unix sockets outside the root can be connected to"
+  ],
+  "jailed": true,
+  "landlock_abi": 7,
+  "landlock_shared_tmp": false,
+  "reason": "Landlock ABI 7; bwrap: cannot create its namespaces; no user namespaces",
+  "requested": "ladder",
+  "signed": true,
+  "unattested_ok": true
+ },
+ "started_unix": 1798140720.9411125,
+ "status": "paused",
+ "terminal": false,
+ "updated_unix": 1798141367.0537553
+}

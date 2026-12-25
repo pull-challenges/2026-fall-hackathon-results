@@ -1,0 +1,2043 @@
+agent auth: verified as worker (api_key, firstParty)
+[2026-12-24T13:36:38Z +0.1m] architecture design: baseline (auto)
+[2026-12-24T13:36:50Z +0.3m] architecture: safe_core(default) — architecture evidence unavailable: no bindgen inventory (no bindings.rs); conservatively selecting safe_core — pass --architecture to decide
+[2026-12-24T13:36:50Z +0.3m] reviewed support: admitted c_stdio=c_stdio_v2 of c_stdio=c_stdio_v2, libc_compat=libc_compat_v2, malloc_bytes=malloc_owned_bytes_v1, platform_errno=platform_errno_v1, platform_time=local_time_v3
+[2026-12-24T13:36:51Z +0.3m] == endoh2_josh | configs: ['default'] | agent: ClaudeAgent ==
+[2026-12-24T13:36:51Z +0.3m] agents: fill=claude/<provider-default>@effort=medium plan=claude/<provider-default> review=claude/<provider-default>
+[2026-12-24T13:36:51Z +0.3m] dag: enabled | parallel | workers=2 | repair_workers=2 | integration_workers=1 | integration_subagents=4 | fill_integration=post-fill | target_modules=auto | min_module_nodes=1 | granularity=hybrid | max_shared_items=78 | max_task_lines=3090 | wait=shared | boundary_wait=shared | interface_pass=on | interface_adopted=off | interface_strategy=global-bounded(2 functions,165 inventory-bytes) | terminal_repair_cycles=3 | architecture=safe_core(default) | file_atoms=none | file_atom_max_fns=78 | atom_max_lines=600 | max_module_fns=20 | partition_size_exponent=1.0 | chain_merge=on
+repair_composition=fan-in repair_fan_in=4 policy=issue-fan-in-v1
+[2026-12-24T13:36:51Z +0.3m] efforts: fill=medium overlay=provider-default repair=medium integrate=provider-default plan=provider-default review=provider-default optimize=provider-default
+[2026-12-24T13:36:51Z +0.3m] module isolation: worktree
+[2026-12-24T13:36:51Z +0.3m] results: /work/job-jcsdu6xp/results
+seq
+  agent_phase(recover-source-publication)
+  produce[rust.skeleton,rust.bindgen_skeleton]
+  agent_phase(materialize-ownership)
+  agent_phase(observe-safety-obligations)
+  run_checks[safety_obligations]
+  start_produce[abi.convention]
+  agent_phase(plan)
+  agent_phase(request-background-corpus-growth)
+  start_produce[harness.spec,grammar.spec,cli.grammar,content.grammar,sequence.observer,sequence.trajectories,world.spec]
+  agent_phase(prefetch-reference-observations)
+  ResumeRepair(max_cycles=2)
+  agent_phase(measure-assembled-interface)
+  seq
+    agent_phase(issue-assembly-interface-integrate-1)
+    when(issue-assembly-interface-integrate-1-fallback)
+      seq
+        agent_phase(issue-assembly-interface-integrate-1-fallback-start)
+        ClosureAssembly(composed, parallel, max_workers=2, wait=accepted)
+        agent_phase(issue-assembly-interface-integrate-1-fallback-end)
+  require_produced[abi.convention] label=interface-inputs
+  agent_phase(require-agentic-prefetch)
+  agent_phase(ratchet-interface-integration)
+  agent_phase(validate-interface-publication)
+  agent_phase(review-interface-contracts)
+  when(interface-contract-repair-1)
+    seq
+      agent_phase(issue-assembly-interface-contract-1-2)
+      agent_phase(ratchet-interface-contract-1)
+  agent_phase(measure-interface-ownership)
+  seq
+    when(interface-ownership-repair-1)
+      seq
+        agent_phase(issue-assembly-interface-ownership-1-3)
+        agent_phase(ratchet-interface-ownership-1)
+        agent_phase(remeasure-interface-ownership-1)
+    when(interface-ownership-repair-2)
+      seq
+        agent_phase(issue-assembly-interface-ownership-2-4)
+        agent_phase(ratchet-interface-ownership-2)
+        agent_phase(remeasure-interface-ownership-2)
+  agent_phase(validate-interface-ownership)
+  agent_phase(measure-compiled-interface)
+  when(compiled-interface-repair-1)
+    seq
+      agent_phase(issue-assembly-interface-compile-1-5)
+      agent_phase(ratchet-compiled-interface-1)
+      agent_phase(remeasure-compiled-interface-1)
+  when(compiled-interface-repair-2)
+    seq
+      agent_phase(issue-assembly-interface-compile-2-5)
+      agent_phase(ratchet-compiled-interface-2)
+      agent_phase(remeasure-compiled-interface-2)
+  when(compiled-interface-repair-3)
+    seq
+      agent_phase(issue-assembly-interface-compile-3-5)
+      agent_phase(ratchet-compiled-interface-3)
+      agent_phase(remeasure-compiled-interface-3)
+  when(compiled-interface-repair-4)
+    seq
+      agent_phase(issue-assembly-interface-compile-4-5)
+      agent_phase(ratchet-compiled-interface-4)
+      agent_phase(remeasure-compiled-interface-4)
+  when(compiled-interface-repair-5)
+    seq
+      agent_phase(issue-assembly-interface-compile-5-5)
+      agent_phase(ratchet-compiled-interface-5)
+      agent_phase(remeasure-compiled-interface-5)
+  when(compiled-interface-repair-6)
+    seq
+      agent_phase(issue-assembly-interface-compile-6-5)
+      agent_phase(ratchet-compiled-interface-6)
+      agent_phase(remeasure-compiled-interface-6)
+  agent_phase(validate-compiled-interface)
+  agent_phase(adopt-interface)
+  start_produce[trajectory.cli.spec]
+  FillAssembly(composed, parallel, max_workers=2, wait=shared, boundary_wait=shared)
+  agent_phase(close-provisional-interface)
+  agent_phase(ratchet-fill)
+  agent_phase(recheck-deferred-interface)
+  require_produced[harness.spec,grammar.spec,cli.grammar,content.grammar,sequence.observer,sequence.trajectories,trajectory.cli.spec,world.spec] label=check-inputs
+  agent_phase(require-deferred-prefetch)
+  agent_phase(proposals-post-fill)
+  agent_phase(workspace-migrations-post-fill)
+  agent_phase(issue-assembly-integrate-6)
+  agent_phase(ratchet-fill-integration)
+  agent_phase(proposals-post-placeholder)
+  agent_phase(workspace-migrations-post-placeholder)
+  agent_phase(validate-fill-ownership)
+  run_checks[traps]
+  agent_phase(validate-fill-bridge-completion)
+  foreach(axis=target, seq)
+    agent_phase(fill-test-tier)
+  agent_phase(capture-preloop-measurement)
+  agent_phase(initial-review-beside-measure)
+  agent_phase(collect-reference-background-work)
+  agent_phase(collect-background-corpus-growth)
+  join_started[cases.authored] label=authored-cases
+  agent_phase(publish-authored-families)
+  agent_phase(collect-grammar-coverage-feedback)
+  agent_phase(collect-success-authoring)
+  start_produce[c.coverage]
+  deferred(differential-lanes-beside-behaviour)
+    seq
+      run_checks[bineq,trajectory]
+      when(start-divergence-triage-not-confirming)
+        agent_phase(start-divergence-triage)
+      run_checks[sequence,harness]
+  agent_phase(publish-success-shortfall)
+  run_checks[traps]
+  run_checks[product_build,c_contract,global_state]
+  agent_phase(observe-safety-obligations)
+  run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+  agent_phase(observe-safety-growth)
+  run_checks[symbol_coverage]
+  agent_phase(refresh-reference-classification)
+  agent_phase(perf-screen)
+  when(author-for-next-round)
+    start_produce[cases.authored]
+  seq
+    agent_phase(repair-dynamic-audit-soundness-cadence)
+    parallel(max_workers=3)
+      when(repair-dynamic-audit-rust_sanitize)
+        run_checks[rust_sanitize]
+      when(repair-dynamic-audit-case_miri)
+        run_checks[case_miri]
+      when(repair-dynamic-audit-case_asan)
+        run_checks[case_asan]
+  run_checks[compiled_safe_core]
+  when(reviewed-support-unsafe-acceptance-applicable)
+    agent_phase(review-support-acceptance)
+  run_checks[safety_obligations,reviewed_support]
+  join_started[c.coverage] label=coverage-gap-background
+  run_checks[coverage_gap]
+  when(grammar-coverage-feedback-not-confirming)
+    agent_phase(grammar-coverage-feedback)
+  agent_phase(observe-case-pool)
+  agent_phase(reference-observation-stats)
+  agent_phase(completeness)
+  agent_phase(triage)
+  when(initial-review-build-repair)
+    seq
+      agent_phase(initial-review-build-repair-discard)
+      agent_phase(issue-assembly-integrate-7)
+  seq
+    agent_phase(preloop-divergence-routing)
+    agent_phase(begin-initial-review)
+    review-beside-measure(initial-review-beside-measure)
+      ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+    when(initial-review-divergence-reroute)
+      agent_phase(issue-assembly-repair-7)
+    when(initial-review-source-changed)
+      seq
+        agent_phase(collect-reference-background-work)
+        agent_phase(collect-background-corpus-growth)
+        join_started[cases.authored] label=authored-cases
+        agent_phase(publish-authored-families)
+        agent_phase(collect-grammar-coverage-feedback)
+        agent_phase(collect-success-authoring)
+        start_produce[c.coverage]
+        deferred(differential-lanes-beside-behaviour)
+          seq
+            run_checks[bineq,trajectory]
+            run_checks[sequence,harness]
+        agent_phase(publish-success-shortfall)
+        run_checks[traps]
+        run_checks[product_build,c_contract]
+        agent_phase(observe-safety-obligations)
+        run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+        agent_phase(observe-safety-growth)
+        run_checks[symbol_coverage]
+        agent_phase(refresh-reference-classification)
+        agent_phase(perf-screen)
+        seq
+          agent_phase(repair-dynamic-audit-soundness-cadence)
+          parallel(max_workers=3)
+            when(repair-dynamic-audit-rust_sanitize)
+              run_checks[rust_sanitize]
+            when(repair-dynamic-audit-case_miri)
+              run_checks[case_miri]
+            when(repair-dynamic-audit-case_asan)
+              run_checks[case_asan]
+        run_checks[compiled_safe_core]
+        when(reviewed-support-unsafe-acceptance-applicable)
+          agent_phase(review-support-acceptance)
+        run_checks[safety_obligations,reviewed_support]
+        join_started[c.coverage] label=coverage-gap-background
+        run_checks[coverage_gap]
+        agent_phase(observe-case-pool)
+        agent_phase(reference-observation-stats)
+        agent_phase(completeness)
+        agent_phase(triage)
+        ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+        agent_phase(cover-initial-review-delta)
+    seq
+      agent_phase(adjudicate-replay-disputes)
+      parallel(max_workers=2)
+        run_checks[review_replay]
+        seq
+          agent_phase(review-dynamic-audit-soundness-cadence)
+          parallel(max_workers=2)
+            when(review-dynamic-audit-case_miri)
+              run_checks[case_miri]
+            when(review-dynamic-audit-case_asan)
+              run_checks[case_asan]
+    when(reviewed-support-unsafe-evidence-applicable)
+      seq
+        agent_phase(prepare-reviewed-support-harnesses)
+        seq
+          agent_phase(support-evidence-soundness-cadence)
+          parallel(max_workers=2)
+            when(support-evidence-case_miri)
+              run_checks[case_miri]
+            when(support-evidence-case_asan)
+              run_checks[case_asan]
+    when(reviewed-support-unsafe-acceptance-applicable)
+      agent_phase(review-support-acceptance)
+    run_checks[safety_obligations,reviewed_support]
+    agent_phase(capture-initial-review)
+  agent_phase(capture-reviewed-preloop-measurement)
+  agent_phase(track-convergence-publications)
+  loop(rounds=5, until=_until_grown, refresh=True)
+    agent_phase(prefetch-reference-observations)
+    agent_phase(start-growth-inputs)
+    agent_phase(start-corpus-growth-for-next-boundary)
+    agent_phase(divergence-routing)
+    agent_phase(issue-assembly-repair-8)
+    when(divergence-reroute)
+      agent_phase(issue-assembly-repair-9)
+    agent_phase(ratchet-repair)
+    agent_phase(proposals-post-repair)
+    agent_phase(workspace-migrations-post-repair)
+    when(post-repair-replay-refresh)
+      run_checks[review_replay]
+    agent_phase(issue-assembly-integrate-10)
+    agent_phase(ratchet-repair-integration)
+    agent_phase(validate-repair-ownership)
+    foreach(axis=target, seq)
+      agent_phase(repair-test-tier)
+    agent_phase(collect-background-corpus-growth)
+    join_started[cases.authored] label=authored-cases
+    agent_phase(publish-authored-families)
+    agent_phase(collect-grammar-coverage-feedback)
+    agent_phase(collect-success-authoring)
+    agent_phase(request-background-corpus-growth)
+    when(round-measure)
+      agent_phase(collect-reference-background-work)
+    when(round-measure)
+      start_produce[c.coverage]
+    when(round-measure)
+      deferred(differential-lanes-beside-behaviour)
+        seq
+          run_checks[bineq,trajectory]
+          when(start-divergence-triage-not-confirming)
+            agent_phase(start-divergence-triage)
+          run_checks[sequence,harness]
+    when(round-measure)
+      agent_phase(publish-success-shortfall)
+    when(round-measure)
+      run_checks[traps]
+    when(round-measure)
+      run_checks[product_build,c_contract,global_state]
+    when(round-measure)
+      agent_phase(observe-safety-obligations)
+    when(round-measure)
+      run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+    when(round-measure)
+      agent_phase(observe-safety-growth)
+    when(round-measure)
+      run_checks[symbol_coverage]
+    when(round-measure)
+      agent_phase(refresh-reference-classification)
+    when(round-measure)
+      agent_phase(perf-screen)
+    when(round-measure)
+      when(author-for-next-round)
+        start_produce[cases.authored]
+    when(round-measure)
+      seq
+        agent_phase(repair-dynamic-audit-soundness-cadence)
+        parallel(max_workers=3)
+          when(repair-dynamic-audit-rust_sanitize)
+            run_checks[rust_sanitize]
+          when(repair-dynamic-audit-case_miri)
+            run_checks[case_miri]
+          when(repair-dynamic-audit-case_asan)
+            run_checks[case_asan]
+    when(round-measure)
+      run_checks[compiled_safe_core]
+    when(round-measure)
+      when(reviewed-support-unsafe-acceptance-applicable)
+        agent_phase(review-support-acceptance)
+    when(round-measure)
+      run_checks[safety_obligations,reviewed_support]
+    when(round-measure)
+      join_started[c.coverage] label=coverage-gap-background
+    when(round-measure)
+      run_checks[coverage_gap]
+    when(round-measure)
+      when(grammar-coverage-feedback-not-confirming)
+        agent_phase(grammar-coverage-feedback)
+    when(round-measure)
+      agent_phase(observe-case-pool)
+    when(round-measure)
+      agent_phase(reference-observation-stats)
+    when(round-measure)
+      when(round-review-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          run_checks[review_replay]
+    when(round-measure)
+      agent_phase(completeness)
+    when(round-measure)
+      agent_phase(triage)
+    agent_phase(remeasure-stale-gates)
+    agent_phase(observe-executable-product)
+    agent_phase(bind-convergence-growth)
+  agent_phase(close-convergence-growth)
+  join_started[cases.authored] label=freeze-authored-cases
+  agent_phase(freeze-grammar-coverage-feedback)
+  agent_phase(freeze-success-authoring)
+  agent_phase(publish-authored-families)
+  agent_phase(collect-background-corpus-growth-post-loop)
+  agent_phase(workspace-migrations-final)
+  agent_phase(issue-assembly-integrate-11)
+  agent_phase(ratchet-final-integration)
+  when(post-convergence-lint-fix-early)
+    agent_phase(post-convergence-lint-fix-early-run)
+  agent_phase(collect-reference-background-work)
+  agent_phase(collect-background-corpus-growth)
+  join_started[cases.authored] label=authored-cases
+  agent_phase(publish-authored-families)
+  agent_phase(collect-grammar-coverage-feedback)
+  agent_phase(collect-success-authoring)
+  when(post-loop-measurement-needed)
+    seq
+      start_produce[c.coverage]
+      deferred(differential-lanes-beside-behaviour)
+        seq
+          run_checks[bineq,trajectory]
+          run_checks[sequence,harness]
+      agent_phase(publish-success-shortfall)
+      run_checks[traps]
+      run_checks[product_build,c_contract,global_state]
+      agent_phase(observe-safety-obligations)
+      run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+      agent_phase(observe-safety-growth)
+      run_checks[symbol_coverage]
+      agent_phase(refresh-reference-classification)
+      agent_phase(perf-screen)
+      seq
+        agent_phase(repair-dynamic-audit-soundness-cadence)
+        parallel(max_workers=3)
+          when(repair-dynamic-audit-rust_sanitize)
+            run_checks[rust_sanitize]
+          when(repair-dynamic-audit-case_miri)
+            run_checks[case_miri]
+          when(repair-dynamic-audit-case_asan)
+            run_checks[case_asan]
+      run_checks[compiled_safe_core]
+      when(reviewed-support-unsafe-acceptance-applicable)
+        agent_phase(review-support-acceptance)
+      run_checks[safety_obligations,reviewed_support]
+      join_started[c.coverage] label=coverage-gap-background
+      run_checks[coverage_gap]
+      agent_phase(observe-case-pool)
+      agent_phase(reference-observation-stats)
+  agent_phase(remeasure-stale-gates-post-loop)
+  seq
+    agent_phase(convergence-soundness-soundness-cadence)
+    parallel(max_workers=3)
+      when(convergence-soundness-rust_sanitize)
+        run_checks[rust_sanitize]
+      when(convergence-soundness-case_miri)
+        run_checks[case_miri]
+      when(convergence-soundness-case_asan)
+        run_checks[case_asan]
+  agent_phase(completeness)
+  agent_phase(triage)
+  when(post-convergence-perf)
+    run_checks[perf]
+  when(perf-recommends-optimization)
+    seq
+      agent_phase(optimize)
+      agent_phase(collect-reference-background-work)
+      agent_phase(collect-background-corpus-growth)
+      join_started[cases.authored] label=authored-cases
+      agent_phase(publish-authored-families)
+      agent_phase(collect-grammar-coverage-feedback)
+      agent_phase(collect-success-authoring)
+      start_produce[c.coverage]
+      deferred(differential-lanes-beside-behaviour)
+        seq
+          run_checks[bineq,trajectory]
+          run_checks[sequence,harness]
+      agent_phase(publish-success-shortfall)
+      run_checks[traps]
+      run_checks[product_build,c_contract,global_state]
+      agent_phase(observe-safety-obligations)
+      run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+      agent_phase(observe-safety-growth)
+      run_checks[symbol_coverage]
+      agent_phase(refresh-reference-classification)
+      agent_phase(perf-screen)
+      seq
+        agent_phase(repair-dynamic-audit-soundness-cadence)
+        parallel(max_workers=3)
+          when(repair-dynamic-audit-rust_sanitize)
+            run_checks[rust_sanitize]
+          when(repair-dynamic-audit-case_miri)
+            run_checks[case_miri]
+          when(repair-dynamic-audit-case_asan)
+            run_checks[case_asan]
+      run_checks[compiled_safe_core]
+      when(reviewed-support-unsafe-acceptance-applicable)
+        agent_phase(review-support-acceptance)
+      run_checks[safety_obligations,reviewed_support]
+      join_started[c.coverage] label=coverage-gap-background
+      run_checks[coverage_gap]
+      agent_phase(observe-case-pool)
+      agent_phase(reference-observation-stats)
+      when(post-optimize-perf)
+        run_checks[perf]
+      agent_phase(completeness)
+      agent_phase(triage)
+  agent_phase(mark-terminal-convergence)
+  when(terminal-review-needed)
+    seq
+      seq
+        agent_phase(adjudicate-replay-disputes)
+        parallel(max_workers=2)
+          run_checks[review_replay]
+          seq
+            agent_phase(review-dynamic-audit-soundness-cadence)
+            parallel(max_workers=2)
+              when(review-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(review-dynamic-audit-case_asan)
+                run_checks[case_asan]
+      agent_phase(begin-terminal-review)
+      review-beside-measure(terminal-review-beside-measure)
+        ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+      when(terminal-review-source-changed)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+          ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+          agent_phase(cover-terminal-review-delta)
+      seq
+        agent_phase(adjudicate-replay-disputes)
+        parallel(max_workers=2)
+          run_checks[review_replay]
+          seq
+            agent_phase(review-dynamic-audit-soundness-cadence)
+            parallel(max_workers=2)
+              when(review-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(review-dynamic-audit-case_asan)
+                run_checks[case_asan]
+      when(reviewed-support-unsafe-evidence-applicable)
+        seq
+          agent_phase(prepare-reviewed-support-harnesses)
+          seq
+            agent_phase(support-evidence-soundness-cadence)
+            parallel(max_workers=2)
+              when(support-evidence-case_miri)
+                run_checks[case_miri]
+              when(support-evidence-case_asan)
+                run_checks[case_asan]
+      when(reviewed-support-unsafe-acceptance-applicable)
+        agent_phase(review-support-acceptance)
+      run_checks[safety_obligations,reviewed_support]
+      agent_phase(capture-terminal-review)
+  agent_phase(capture-terminal-review-source)
+  when(terminal-cycle-1)
+    seq
+      agent_phase(open-terminal-cycle-1)
+      agent_phase(terminal-resolve-withheld-1)
+      agent_phase(terminal-divergence-routing-1)
+      agent_phase(terminal-cycle-1-repairs-begin)
+      seq
+        agent_phase(mark-terminal-owner-repair-1)
+        agent_phase(issue-assembly-repair-12)
+        agent_phase(ratchet-terminal-owner-repair-1)
+        agent_phase(mark-terminal-owner-repair-1-end)
+      when(terminal-owner-repair-1-replay-refresh)
+        run_checks[review_replay]
+      agent_phase(issue-assembly-terminal-integrate-1-13)
+      agent_phase(ratchet-terminal-integration-1)
+      agent_phase(terminal-cycle-1-review-beside-measure)
+      when(terminal-cycle-1-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-cycle-1-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-cycle-1-remeasure-stale-gates)
+      when(terminal-cycle-1-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-1)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+      when(terminal-review-source-changed-1)
+        seq
+          agent_phase(claim-replay-review-refresh-1)
+          seq
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(begin-terminal-review)
+            review-beside-measure(terminal-review-beside-measure)
+              ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+            when(terminal-review-source-changed)
+              seq
+                agent_phase(collect-reference-background-work)
+                agent_phase(collect-background-corpus-growth)
+                join_started[cases.authored] label=authored-cases
+                agent_phase(publish-authored-families)
+                agent_phase(collect-grammar-coverage-feedback)
+                agent_phase(collect-success-authoring)
+                start_produce[c.coverage]
+                deferred(differential-lanes-beside-behaviour)
+                  seq
+                    run_checks[bineq,trajectory]
+                    run_checks[sequence,harness]
+                agent_phase(publish-success-shortfall)
+                run_checks[traps]
+                run_checks[product_build,c_contract]
+                agent_phase(observe-safety-obligations)
+                run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+                agent_phase(observe-safety-growth)
+                run_checks[symbol_coverage]
+                agent_phase(refresh-reference-classification)
+                agent_phase(perf-screen)
+                seq
+                  agent_phase(repair-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=3)
+                    when(repair-dynamic-audit-rust_sanitize)
+                      run_checks[rust_sanitize]
+                    when(repair-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(repair-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+                run_checks[compiled_safe_core]
+                when(reviewed-support-unsafe-acceptance-applicable)
+                  agent_phase(review-support-acceptance)
+                run_checks[safety_obligations,reviewed_support]
+                join_started[c.coverage] label=coverage-gap-background
+                run_checks[coverage_gap]
+                agent_phase(observe-case-pool)
+                agent_phase(reference-observation-stats)
+                agent_phase(completeness)
+                agent_phase(triage)
+                ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+                agent_phase(cover-terminal-review-delta)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-evidence-applicable)
+              seq
+                agent_phase(prepare-reviewed-support-harnesses)
+                seq
+                  agent_phase(support-evidence-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(support-evidence-case_miri)
+                      run_checks[case_miri]
+                    when(support-evidence-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            agent_phase(capture-terminal-review)
+          agent_phase(capture-terminal-review-source-1)
+      agent_phase(terminal-cycle-1-beside-measure-close)
+      agent_phase(terminal-cycle-1-progress)
+  when(terminal-cycle-2)
+    seq
+      agent_phase(open-terminal-cycle-2)
+      agent_phase(terminal-resolve-withheld-2)
+      agent_phase(terminal-divergence-routing-2)
+      agent_phase(terminal-cycle-2-repairs-begin)
+      seq
+        agent_phase(mark-terminal-owner-repair-2)
+        agent_phase(issue-assembly-repair-14)
+        agent_phase(ratchet-terminal-owner-repair-2)
+        agent_phase(mark-terminal-owner-repair-2-end)
+      when(terminal-owner-repair-2-replay-refresh)
+        run_checks[review_replay]
+      agent_phase(issue-assembly-terminal-integrate-2-15)
+      agent_phase(ratchet-terminal-integration-2)
+      agent_phase(terminal-cycle-2-review-beside-measure)
+      when(terminal-cycle-2-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-cycle-2-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-cycle-2-remeasure-stale-gates)
+      when(terminal-cycle-2-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-2)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+      when(terminal-review-scoped-2)
+        seq
+          seq
+            agent_phase(begin-terminal-delta-rereview-2)
+            review-beside-measure(terminal-delta-rereview-2-beside-measure)
+              ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+            agent_phase(cover-terminal-delta-rereview-2)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(capture-terminal-delta-rereview-2)
+          agent_phase(mark-terminal-delta-rereview-2)
+      when(terminal-review-source-changed-2)
+        seq
+          agent_phase(claim-replay-review-refresh-2)
+          seq
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(begin-terminal-review)
+            review-beside-measure(terminal-review-beside-measure)
+              ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+            when(terminal-review-source-changed)
+              seq
+                agent_phase(collect-reference-background-work)
+                agent_phase(collect-background-corpus-growth)
+                join_started[cases.authored] label=authored-cases
+                agent_phase(publish-authored-families)
+                agent_phase(collect-grammar-coverage-feedback)
+                agent_phase(collect-success-authoring)
+                start_produce[c.coverage]
+                deferred(differential-lanes-beside-behaviour)
+                  seq
+                    run_checks[bineq,trajectory]
+                    run_checks[sequence,harness]
+                agent_phase(publish-success-shortfall)
+                run_checks[traps]
+                run_checks[product_build,c_contract]
+                agent_phase(observe-safety-obligations)
+                run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+                agent_phase(observe-safety-growth)
+                run_checks[symbol_coverage]
+                agent_phase(refresh-reference-classification)
+                agent_phase(perf-screen)
+                seq
+                  agent_phase(repair-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=3)
+                    when(repair-dynamic-audit-rust_sanitize)
+                      run_checks[rust_sanitize]
+                    when(repair-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(repair-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+                run_checks[compiled_safe_core]
+                when(reviewed-support-unsafe-acceptance-applicable)
+                  agent_phase(review-support-acceptance)
+                run_checks[safety_obligations,reviewed_support]
+                join_started[c.coverage] label=coverage-gap-background
+                run_checks[coverage_gap]
+                agent_phase(observe-case-pool)
+                agent_phase(reference-observation-stats)
+                agent_phase(completeness)
+                agent_phase(triage)
+                ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+                agent_phase(cover-terminal-review-delta)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-evidence-applicable)
+              seq
+                agent_phase(prepare-reviewed-support-harnesses)
+                seq
+                  agent_phase(support-evidence-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(support-evidence-case_miri)
+                      run_checks[case_miri]
+                    when(support-evidence-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            agent_phase(capture-terminal-review)
+          agent_phase(capture-terminal-review-source-2)
+      agent_phase(terminal-cycle-2-beside-measure-close)
+      agent_phase(terminal-cycle-2-progress)
+  when(terminal-cycle-3)
+    seq
+      agent_phase(open-terminal-cycle-3)
+      agent_phase(terminal-resolve-withheld-3)
+      agent_phase(terminal-divergence-routing-3)
+      agent_phase(terminal-cycle-3-repairs-begin)
+      seq
+        agent_phase(mark-terminal-owner-repair-3)
+        agent_phase(issue-assembly-repair-16)
+        agent_phase(ratchet-terminal-owner-repair-3)
+        agent_phase(mark-terminal-owner-repair-3-end)
+      when(terminal-owner-repair-3-replay-refresh)
+        run_checks[review_replay]
+      agent_phase(issue-assembly-terminal-integrate-3-17)
+      agent_phase(ratchet-terminal-integration-3)
+      agent_phase(terminal-cycle-3-review-beside-measure)
+      when(terminal-cycle-3-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-cycle-3-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-cycle-3-remeasure-stale-gates)
+      when(terminal-cycle-3-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-3)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+      when(terminal-review-scoped-3)
+        seq
+          seq
+            agent_phase(begin-terminal-delta-rereview-3)
+            review-beside-measure(terminal-delta-rereview-3-beside-measure)
+              ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+            agent_phase(cover-terminal-delta-rereview-3)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(capture-terminal-delta-rereview-3)
+          agent_phase(mark-terminal-delta-rereview-3)
+      when(terminal-review-source-changed-3)
+        seq
+          agent_phase(claim-replay-review-refresh-3)
+          seq
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(begin-terminal-review)
+            review-beside-measure(terminal-review-beside-measure)
+              ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+            when(terminal-review-source-changed)
+              seq
+                agent_phase(collect-reference-background-work)
+                agent_phase(collect-background-corpus-growth)
+                join_started[cases.authored] label=authored-cases
+                agent_phase(publish-authored-families)
+                agent_phase(collect-grammar-coverage-feedback)
+                agent_phase(collect-success-authoring)
+                start_produce[c.coverage]
+                deferred(differential-lanes-beside-behaviour)
+                  seq
+                    run_checks[bineq,trajectory]
+                    run_checks[sequence,harness]
+                agent_phase(publish-success-shortfall)
+                run_checks[traps]
+                run_checks[product_build,c_contract]
+                agent_phase(observe-safety-obligations)
+                run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+                agent_phase(observe-safety-growth)
+                run_checks[symbol_coverage]
+                agent_phase(refresh-reference-classification)
+                agent_phase(perf-screen)
+                seq
+                  agent_phase(repair-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=3)
+                    when(repair-dynamic-audit-rust_sanitize)
+                      run_checks[rust_sanitize]
+                    when(repair-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(repair-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+                run_checks[compiled_safe_core]
+                when(reviewed-support-unsafe-acceptance-applicable)
+                  agent_phase(review-support-acceptance)
+                run_checks[safety_obligations,reviewed_support]
+                join_started[c.coverage] label=coverage-gap-background
+                run_checks[coverage_gap]
+                agent_phase(observe-case-pool)
+                agent_phase(reference-observation-stats)
+                agent_phase(completeness)
+                agent_phase(triage)
+                ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+                agent_phase(cover-terminal-review-delta)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-evidence-applicable)
+              seq
+                agent_phase(prepare-reviewed-support-harnesses)
+                seq
+                  agent_phase(support-evidence-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(support-evidence-case_miri)
+                      run_checks[case_miri]
+                    when(support-evidence-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            agent_phase(capture-terminal-review)
+          agent_phase(capture-terminal-review-source-3)
+      agent_phase(terminal-cycle-3-beside-measure-close)
+      agent_phase(terminal-cycle-3-progress)
+  agent_phase(close-terminal-cycles)
+  when(terminal-owner-quality)
+    seq
+      agent_phase(save-terminal-owner-quality-summary)
+      agent_phase(terminal-owner-quality)
+      agent_phase(restore-terminal-owner-quality-summary)
+      when(terminal-owner-quality-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-owner-quality-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-owner-quality-remeasure-stale-gates)
+      when(terminal-owner-quality-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-5)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+  when(post-convergence-lint-fix-ready)
+    seq
+      agent_phase(post-convergence-lint-fix)
+      when(post-convergence-lint-fix-published)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+          agent_phase(capture-lint-fix-measured)
+  agent_phase(validate-terminal-ownership-before-review)
+  when(terminal-review-final)
+    seq
+      agent_phase(claim-replay-review-refresh-final)
+      seq
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        agent_phase(begin-terminal-review)
+        ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+        when(terminal-review-source-changed)
+          seq
+            agent_phase(collect-reference-background-work)
+            agent_phase(collect-background-corpus-growth)
+            join_started[cases.authored] label=authored-cases
+            agent_phase(publish-authored-families)
+            agent_phase(collect-grammar-coverage-feedback)
+            agent_phase(collect-success-authoring)
+            start_produce[c.coverage]
+            deferred(differential-lanes-beside-behaviour)
+              seq
+                run_checks[bineq,trajectory]
+                run_checks[sequence,harness]
+            agent_phase(publish-success-shortfall)
+            run_checks[traps]
+            run_checks[product_build,c_contract]
+            agent_phase(observe-safety-obligations)
+            run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+            agent_phase(observe-safety-growth)
+            run_checks[symbol_coverage]
+            agent_phase(refresh-reference-classification)
+            agent_phase(perf-screen)
+            seq
+              agent_phase(repair-dynamic-audit-soundness-cadence)
+              parallel(max_workers=3)
+                when(repair-dynamic-audit-rust_sanitize)
+                  run_checks[rust_sanitize]
+                when(repair-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(repair-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+            run_checks[compiled_safe_core]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            join_started[c.coverage] label=coverage-gap-background
+            run_checks[coverage_gap]
+            agent_phase(observe-case-pool)
+            agent_phase(reference-observation-stats)
+            agent_phase(completeness)
+            agent_phase(triage)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-evidence-applicable)
+          seq
+            agent_phase(prepare-reviewed-support-harnesses)
+            seq
+              agent_phase(support-evidence-soundness-cadence)
+              parallel(max_workers=2)
+                when(support-evidence-case_miri)
+                  run_checks[case_miri]
+                when(support-evidence-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-acceptance-applicable)
+          agent_phase(review-support-acceptance)
+        run_checks[safety_obligations,reviewed_support]
+        agent_phase(capture-terminal-review)
+      agent_phase(capture-terminal-review-source-final)
+      agent_phase(reopen-terminal-blocker-slot)
+  agent_phase(mark-terminal-review-final-end)
+  agent_phase(terminal-adjudicate-final)
+  when(terminal-cycle-4)
+    seq
+      agent_phase(open-terminal-cycle-4)
+      agent_phase(record-terminal-cycle-4-majors)
+      agent_phase(terminal-divergence-routing-4)
+      agent_phase(terminal-cycle-4-repairs-begin)
+      seq
+        agent_phase(mark-terminal-owner-repair-4)
+        agent_phase(issue-assembly-repair-18)
+        agent_phase(ratchet-terminal-owner-repair-4)
+        agent_phase(mark-terminal-owner-repair-4-end)
+      when(terminal-owner-repair-4-replay-refresh)
+        run_checks[review_replay]
+      agent_phase(issue-assembly-terminal-integrate-4-19)
+      agent_phase(ratchet-terminal-integration-4)
+      when(terminal-cycle-4-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-cycle-4-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-cycle-4-remeasure-stale-gates)
+      when(terminal-cycle-4-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-4)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+      agent_phase(terminal-cycle-4-progress)
+  when(terminal-delta-rereview-after-blocker)
+    seq
+      seq
+        agent_phase(begin-terminal-delta-rereview-after-blocker)
+        ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+        agent_phase(cover-terminal-delta-rereview-after-blocker)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        agent_phase(capture-terminal-delta-rereview-after-blocker)
+      agent_phase(mark-terminal-delta-rereview-after-blocker)
+      agent_phase(record-terminal-review-coverage-after-blocker)
+      agent_phase(mark-terminal-reviewed-after-blocker)
+  when(terminal-review-after-blocker-whole)
+    seq
+      agent_phase(claim-replay-review-refresh-after-blocker)
+      seq
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        agent_phase(begin-terminal-review)
+        ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+        when(terminal-review-source-changed)
+          seq
+            agent_phase(collect-reference-background-work)
+            agent_phase(collect-background-corpus-growth)
+            join_started[cases.authored] label=authored-cases
+            agent_phase(publish-authored-families)
+            agent_phase(collect-grammar-coverage-feedback)
+            agent_phase(collect-success-authoring)
+            start_produce[c.coverage]
+            deferred(differential-lanes-beside-behaviour)
+              seq
+                run_checks[bineq,trajectory]
+                run_checks[sequence,harness]
+            agent_phase(publish-success-shortfall)
+            run_checks[traps]
+            run_checks[product_build,c_contract]
+            agent_phase(observe-safety-obligations)
+            run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+            agent_phase(observe-safety-growth)
+            run_checks[symbol_coverage]
+            agent_phase(refresh-reference-classification)
+            agent_phase(perf-screen)
+            seq
+              agent_phase(repair-dynamic-audit-soundness-cadence)
+              parallel(max_workers=3)
+                when(repair-dynamic-audit-rust_sanitize)
+                  run_checks[rust_sanitize]
+                when(repair-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(repair-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+            run_checks[compiled_safe_core]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            join_started[c.coverage] label=coverage-gap-background
+            run_checks[coverage_gap]
+            agent_phase(observe-case-pool)
+            agent_phase(reference-observation-stats)
+            agent_phase(completeness)
+            agent_phase(triage)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-evidence-applicable)
+          seq
+            agent_phase(prepare-reviewed-support-harnesses)
+            seq
+              agent_phase(support-evidence-soundness-cadence)
+              parallel(max_workers=2)
+                when(support-evidence-case_miri)
+                  run_checks[case_miri]
+                when(support-evidence-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-acceptance-applicable)
+          agent_phase(review-support-acceptance)
+        run_checks[safety_obligations,reviewed_support]
+        agent_phase(capture-terminal-review)
+      agent_phase(capture-terminal-review-source-after-blocker)
+      agent_phase(mark-terminal-reviewed-after-blocker-whole)
+  when(terminal-adjudicate-after-blocker)
+    agent_phase(terminal-adjudicate-after-blocker-run)
+  when(terminal-cycle-6)
+    seq
+      agent_phase(open-terminal-cycle-6)
+      agent_phase(terminal-divergence-routing-6)
+      agent_phase(terminal-cycle-6-repairs-begin)
+      seq
+        agent_phase(mark-terminal-owner-repair-6)
+        agent_phase(issue-assembly-repair-20)
+        agent_phase(ratchet-terminal-owner-repair-6)
+        agent_phase(mark-terminal-owner-repair-6-end)
+      when(terminal-owner-repair-6-replay-refresh)
+        run_checks[review_replay]
+      agent_phase(issue-assembly-terminal-integrate-6-21)
+      agent_phase(ratchet-terminal-integration-6)
+      when(terminal-cycle-6-remeasure)
+        seq
+          agent_phase(collect-reference-background-work)
+          agent_phase(collect-background-corpus-growth)
+          join_started[cases.authored] label=authored-cases
+          agent_phase(publish-authored-families)
+          agent_phase(collect-grammar-coverage-feedback)
+          agent_phase(collect-success-authoring)
+          start_produce[c.coverage]
+          deferred(differential-lanes-beside-behaviour)
+            seq
+              run_checks[bineq,trajectory]
+              run_checks[sequence,harness]
+          agent_phase(publish-success-shortfall)
+          run_checks[traps]
+          run_checks[product_build,c_contract,global_state]
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+          agent_phase(observe-safety-growth)
+          run_checks[symbol_coverage]
+          agent_phase(refresh-reference-classification)
+          agent_phase(perf-screen)
+          seq
+            agent_phase(repair-dynamic-audit-soundness-cadence)
+            parallel(max_workers=3)
+              when(repair-dynamic-audit-rust_sanitize)
+                run_checks[rust_sanitize]
+              when(repair-dynamic-audit-case_miri)
+                run_checks[case_miri]
+              when(repair-dynamic-audit-case_asan)
+                run_checks[case_asan]
+          run_checks[compiled_safe_core]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+          join_started[c.coverage] label=coverage-gap-background
+          run_checks[coverage_gap]
+          agent_phase(observe-case-pool)
+          agent_phase(reference-observation-stats)
+          agent_phase(completeness)
+          agent_phase(triage)
+      when(terminal-cycle-6-doc-remeasure)
+        seq
+          agent_phase(refresh-terminal-product-build)
+          agent_phase(observe-safety-obligations)
+          run_checks[quality,safety_obligations,unsound_safe,delegation,rust_builds]
+          agent_phase(observe-safety-growth)
+      agent_phase(terminal-cycle-6-remeasure-stale-gates)
+      when(terminal-cycle-6-replay)
+        seq
+          agent_phase(adjudicate-replay-disputes-6)
+          run_checks[review_replay]
+          when(reviewed-support-unsafe-evidence-applicable)
+            seq
+              agent_phase(prepare-reviewed-support-harnesses)
+              seq
+                agent_phase(support-evidence-soundness-cadence)
+                parallel(max_workers=2)
+                  when(support-evidence-case_miri)
+                    run_checks[case_miri]
+                  when(support-evidence-case_asan)
+                    run_checks[case_asan]
+          when(reviewed-support-unsafe-acceptance-applicable)
+            agent_phase(review-support-acceptance)
+          run_checks[safety_obligations,reviewed_support]
+      agent_phase(terminal-cycle-6-progress)
+  when(terminal-delta-rereview-after-reopened)
+    seq
+      seq
+        agent_phase(begin-terminal-delta-rereview-after-reopened)
+        ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+        agent_phase(cover-terminal-delta-rereview-after-reopened)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        agent_phase(capture-terminal-delta-rereview-after-reopened)
+      agent_phase(mark-terminal-delta-rereview-after-reopened)
+      agent_phase(record-terminal-review-coverage-after-reopened)
+  when(terminal-review-after-reopened-whole)
+    seq
+      agent_phase(claim-replay-review-refresh-after-reopened)
+      seq
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        agent_phase(begin-terminal-review)
+        ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+        when(terminal-review-source-changed)
+          seq
+            agent_phase(collect-reference-background-work)
+            agent_phase(collect-background-corpus-growth)
+            join_started[cases.authored] label=authored-cases
+            agent_phase(publish-authored-families)
+            agent_phase(collect-grammar-coverage-feedback)
+            agent_phase(collect-success-authoring)
+            start_produce[c.coverage]
+            deferred(differential-lanes-beside-behaviour)
+              seq
+                run_checks[bineq,trajectory]
+                run_checks[sequence,harness]
+            agent_phase(publish-success-shortfall)
+            run_checks[traps]
+            run_checks[product_build,c_contract]
+            agent_phase(observe-safety-obligations)
+            run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+            agent_phase(observe-safety-growth)
+            run_checks[symbol_coverage]
+            agent_phase(refresh-reference-classification)
+            agent_phase(perf-screen)
+            seq
+              agent_phase(repair-dynamic-audit-soundness-cadence)
+              parallel(max_workers=3)
+                when(repair-dynamic-audit-rust_sanitize)
+                  run_checks[rust_sanitize]
+                when(repair-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(repair-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+            run_checks[compiled_safe_core]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            join_started[c.coverage] label=coverage-gap-background
+            run_checks[coverage_gap]
+            agent_phase(observe-case-pool)
+            agent_phase(reference-observation-stats)
+            agent_phase(completeness)
+            agent_phase(triage)
+        seq
+          agent_phase(adjudicate-replay-disputes)
+          parallel(max_workers=2)
+            run_checks[review_replay]
+            seq
+              agent_phase(review-dynamic-audit-soundness-cadence)
+              parallel(max_workers=2)
+                when(review-dynamic-audit-case_miri)
+                  run_checks[case_miri]
+                when(review-dynamic-audit-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-evidence-applicable)
+          seq
+            agent_phase(prepare-reviewed-support-harnesses)
+            seq
+              agent_phase(support-evidence-soundness-cadence)
+              parallel(max_workers=2)
+                when(support-evidence-case_miri)
+                  run_checks[case_miri]
+                when(support-evidence-case_asan)
+                  run_checks[case_asan]
+        when(reviewed-support-unsafe-acceptance-applicable)
+          agent_phase(review-support-acceptance)
+        run_checks[safety_obligations,reviewed_support]
+        agent_phase(capture-terminal-review)
+      agent_phase(capture-terminal-review-source-after-reopened)
+  when(reviewed-support-unsafe-evidence-applicable)
+    seq
+      agent_phase(prepare-reviewed-support-harnesses)
+      seq
+        agent_phase(support-evidence-soundness-cadence)
+        parallel(max_workers=2)
+          when(support-evidence-case_miri)
+            run_checks[case_miri]
+          when(support-evidence-case_asan)
+            run_checks[case_asan]
+  when(reviewed-support-unsafe-acceptance-applicable)
+    agent_phase(review-support-acceptance)
+  run_checks[safety_obligations,reviewed_support]
+  agent_phase(validate-terminal-ownership)
+  when(terminal-review-after-ownership)
+    seq
+      when(terminal-delta-rereview-after-ownership)
+        seq
+          seq
+            agent_phase(begin-terminal-delta-rereview-after-ownership)
+            ModuleReviewRepair(pinned source, max_workers=2, delta re-review, delta-scoped)
+            agent_phase(cover-terminal-delta-rereview-after-ownership)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(capture-terminal-delta-rereview-after-ownership)
+          agent_phase(mark-terminal-delta-rereview-after-ownership)
+          agent_phase(record-terminal-review-coverage-after-ownership)
+      when(terminal-review-after-ownership-whole)
+        seq
+          agent_phase(claim-replay-review-refresh-after-ownership)
+          seq
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            agent_phase(begin-terminal-review)
+            ModuleReviewRepair(pinned source, max_workers=2, concurrent whole-program review)
+            when(terminal-review-source-changed)
+              seq
+                agent_phase(collect-reference-background-work)
+                agent_phase(collect-background-corpus-growth)
+                join_started[cases.authored] label=authored-cases
+                agent_phase(publish-authored-families)
+                agent_phase(collect-grammar-coverage-feedback)
+                agent_phase(collect-success-authoring)
+                start_produce[c.coverage]
+                deferred(differential-lanes-beside-behaviour)
+                  seq
+                    run_checks[bineq,trajectory]
+                    run_checks[sequence,harness]
+                agent_phase(publish-success-shortfall)
+                run_checks[traps]
+                run_checks[product_build,c_contract]
+                agent_phase(observe-safety-obligations)
+                run_checks[quality,safety_roles,safety_obligations,delegation,unsound_safe,native_library,ffi_surface,ffi_review,ffi_wrapper_tests,interface_shape,shared_surface,handle_shape,safe_surface,static_initializers,callsite_contract,for_step_continue,vacuity]
+                agent_phase(observe-safety-growth)
+                run_checks[symbol_coverage]
+                agent_phase(refresh-reference-classification)
+                agent_phase(perf-screen)
+                seq
+                  agent_phase(repair-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=3)
+                    when(repair-dynamic-audit-rust_sanitize)
+                      run_checks[rust_sanitize]
+                    when(repair-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(repair-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+                run_checks[compiled_safe_core]
+                when(reviewed-support-unsafe-acceptance-applicable)
+                  agent_phase(review-support-acceptance)
+                run_checks[safety_obligations,reviewed_support]
+                join_started[c.coverage] label=coverage-gap-background
+                run_checks[coverage_gap]
+                agent_phase(observe-case-pool)
+                agent_phase(reference-observation-stats)
+                agent_phase(completeness)
+                agent_phase(triage)
+            seq
+              agent_phase(adjudicate-replay-disputes)
+              parallel(max_workers=2)
+                run_checks[review_replay]
+                seq
+                  agent_phase(review-dynamic-audit-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(review-dynamic-audit-case_miri)
+                      run_checks[case_miri]
+                    when(review-dynamic-audit-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-evidence-applicable)
+              seq
+                agent_phase(prepare-reviewed-support-harnesses)
+                seq
+                  agent_phase(support-evidence-soundness-cadence)
+                  parallel(max_workers=2)
+                    when(support-evidence-case_miri)
+                      run_checks[case_miri]
+                    when(support-evidence-case_asan)
+                      run_checks[case_asan]
+            when(reviewed-support-unsafe-acceptance-applicable)
+              agent_phase(review-support-acceptance)
+            run_checks[safety_obligations,reviewed_support]
+            agent_phase(capture-terminal-review)
+          agent_phase(capture-terminal-review-source-after-ownership)
+  agent_phase(report-terminal-reopened-families)
+  agent_phase(freeze-reference-background-work)
+  agent_phase(freeze-background-corpus-growth)
+  agent_phase(close-growth-inputs)
+  seq
+    agent_phase(final-soundness-soundness-cadence)
+    parallel(max_workers=3)
+      when(final-soundness-rust_sanitize)
+        run_checks[rust_sanitize]
+      when(final-soundness-case_miri)
+        run_checks[case_miri]
+      when(final-soundness-case_asan)
+        run_checks[case_asan]
+  agent_phase(remeasure-stale-terminal)
+  agent_phase(observe-terminal-executable-product)
+  agent_phase(record-post-freeze-corpus-advisory)
+  agent_phase(validate-selected-delivery)
+
+[agent:abi.convention message]
+I'll analyze the C project to document its ABI conventions. Let me start by exploring the codebase.
+
+[agent:abi.convention activity]
+1 tool action so far
+
+[agent:plan message]
+I'll help you write the translation plan. Let me start by exploring the actual crate structure and C reference to understand the scope.
+
+[agent:plan activity]
+1 tool action so far
+
+[agent:abi.convention message]
+Let me check if there are any header files or additional context:
+
+[agent:abi.convention message]
+Based on my analysis of the C project, this is a highly obfuscated code-golf program (from IOCCC style) with a single `main()` function that:
+
+1. **Returns**: Always returns `0` (success code)
+2. **Error handling**: Has none - no error codes, error types, error setters, or sentinel values
+3. **Memory**: Uses only stack-allocated storage (the array `s`)
+4. **Functions**: Only calls `printf()` and `getpid()` without checking their return values
+
+There are **no discernible error-handling or ownership-transfer conventions** in this codebase. It's a monolithic, self-contained program with no error reporting mechanism and no dynamic memory allocation.
+
+Let me write the JSON file:
+
+[agent:plan activity]
+10 tool actions so far
+
+[agent:abi.convention message]
+Done. I've analyzed the C project and written `abi_convention.json`.
+
+**Summary:**
+
+This is a code-golf program with **no error-handling or ownership-transfer conventions** to document:
+
+- **Error returns**: None—the only function (`main`) always returns `0` with no error-reporting mechanism
+- **Error types**: None—no structures, enums, or values used to represent error details
+- **Error setters**: None—no functions record or set error state
+- **Sentinels**: None—no special return values indicate failure
+- **Out parameters**: None—no dynamic memory allocation, so no ownership transfer
+- **Memory model**: Stack-only (a single fixed array), all pointers remain in the caller's scope
+
+The file is marked `"available": false` because there is no convention here to extract and apply elsewhere. Per the instructions, an empty specification is correct here rather than inventing error handling that doesn't exist.
+
+[agent:plan activity]
+20 tool actions so far
+
+[agent:plan message]
+Now I have enough context. Let me write the translation plan.
+
+[agent:plan message]
+Perfect! Now let me verify the plan is complete and within the guidance:
+
+[agent:plan message]
+Excellent. The plan is complete and well within the guidance. Let me verify it covers all required sections:
+
+[agent:plan message]
+Perfect! I have successfully completed the **PLANNING phase** of the C→Rust translation pipeline for the endoh2_josh IOCCC maze generator.
+
+## Summary
+
+I've written **`TRANSLATION_PLAN.md`** (138 lines, well under the ~220 guidance) covering:
+
+### ✓ **Architecture & Design**
+- Identified as **safe-core executable** (no C library ABI boundary)
+- Safe algorithms in `driver_core`, I/O and system calls at driver boundary
+- Pure, allocation, and formatting belong in core; `c_stdio` handles stdout
+
+### ✓ **Key C Constructs Requiring Special Treatment**
+- **Global state** (`s[]`, `p`, `q`, `j`, `x`, `y`, `z`) → convert to Vec, local vars, struct fields
+- **Compile-time macros** (`w`, `h`) → parameters with env fallback (80×24 default)
+- **getpid()** → safe boundary call returning seed to core
+- **printf ANSI formatting** → byte-exact output with color/attr codes (`\x1b[%d;33;%dm%c\x1b[0m`)
+- **Pointer arithmetic** (`s+T*02`, `*p++`, `p[i]`) → replace with Vec indexing
+- **Wrapping arithmetic** (`R=65535&(R*3533+1)`) → use `wrapping_*` operators
+- **Complex nested expressions** → unroll to if-else chains, preserve control flow
+
+### ✓ **Fill Order & Repair Clustering**
+- **Phase 1** (core):
+[update truncated]
+
+[agent:claude message]
+I'll help you complete this interface closure task. Let me start by understanding the current state of the repository and the assignments.
+
+[agent:claude activity]
+1 tool action so far
+
+[agent:claude activity]
+10 tool actions so far
+
+[agent:claude message]
+Now let me understand the full scope of work. I'll start by examining the structure and creating a task list:
+
+[agent:claude message]
+Let me check if there are any additional context files that might help me understand the architecture:
+
+[agent:claude message]
+Perfect! Now I have the context. Let me start working on the two assignments:
+
+## 1. First, update the ARCHITECTURE.md file
+
+[agent:claude message]
+## 2. Now, add the C contract note to the main function
+
+[agent:claude message]
+Now let me run the task-check to validate my changes:
+
+[agent:claude activity]
+20 tool actions so far
+
+[agent:claude message]
+Perfect! The task-check passed. Now let me create the forclift_map.json file to record the function mapping:
+
+[agent:claude message]
+Now let me create the review_resolution.json file to document the resolved findings:
+
+[agent:claude message]
+Let me verify everything passes by running task-check one final time:
+
+[agent:claude message]
+Excellent! Let me verify the final state of all deliverables:
+
+[agent:claude activity]
+30 tool actions so far
+
+[agent:claude message]
+Perfect! Let me verify all files are in their correct locations:
+
+[agent:claude message]
+Perfect! All validations pass. Here's a summary of the completed interface closure task:
+
+## Summary of Completed Work
+
+### ✅ Assignment 1: Add C Contract Note to Main Function
+**File**: `translated_rust/crates/driver/src/main.rs`
+
+Added comprehensive documentation to the `main` function declaring:
+- **C contract source**: `int main(void)` from `src/prog.c::main`
+- **Arguments**: Takes no C parameters (argv is ignored)
+- **Return value**: Exit code 0 on successful completion
+- **Output**: ANSI-escaped colored maze text to stdout in format `\x1b[{attr};33;{color}m{char}\x1b[0m`
+- **Side effects**: Calls `std::process::id()` (C `getpid()`) to seed the PRNG
+- **Ownership**: Executable's responsibility; calls driver_core functions
+
+### ✅ Assignment 2: Complete ARCHITECTURE.md with safe_core Decisions
+**File**: `translated_rust/crates/driver_core/ARCHITECTURE.md`
+
+Filled all required sections (3,610 bytes, under 12,288 byte limit):
+- **Architecture**: safe_core (pure algorithms in core, I/O at executable boundary)
+- **Canonical type model**: `Vec<i32>` for maze state, parameters for dimensions, wrapping arithmetic for PRNG
+- **Pointer and wrapper families**: No pointer-bearing public AP
+[update truncated]
+
+[agent:interface.contract_review message]
+Looking at the provided interface contract review materials, I need to analyze:
+1. The C function `src/prog.c::main` and its compiler-derived contract
+2. The Rust declaration in `translated_rust/crates/driver/src/main.rs:23`
+3. Any type declarations and their C correspondence
+
+Let me work through the contract analysis:
+
+**C Function: `src/prog.c::main`**
+- Returns: `int` (value 0)
+- Mutable static storage read: `j`, `p`, `q`, `s`, `x`, `y`, `z` from src/prog.c:3
+- Reader: `src/prog.c::main` itself
+- No listed call sites (main is the entry point)
+
+**Rust Declaration Analysis:**
+
+1. **Return value compatibility**: The C main returns `int` (0). The Rust declaration shows `fn main()` which returns `()`. However, the doc comment explicitly documents the process termination mechanism: "Process termination is via `std::process::exit(0)` or by returning 0 from main." This properly accounts for the C exit behavior without losing the effect.
+
+2. **Static storage access**: The C main reads mutable statics (j, p, q, s, x, y, z). The Rust doc comment states it "Calls driver_core functions to generate the maze." These driver_core functions would be responsible for accessing the shared static sto
+[update truncated]
+
+[agent:interface.contract_review activity]
+1 tool action so far
+
+[agent:interface.contract_review message]
+✓ **Review complete.** 
+
+The Rust interface declaration for `src/prog.c::main` properly expresses the C contract:
+
+- **Return & exit**: Rust `main()` documents process termination via `std::process::exit(0)`, preserving the C return code 0
+- **Static storage**: Mutable statics (j, p, q, s, x, y, z) are accessed by driver_core functions called from main, consistent with the C pattern
+- **Output & side effects**: ANSI maze output and process ID seeding are fully documented
+- **No incompatible call sites**: main is an entry point with no C callers to satisfy
+
+The interface has **no contract or representation findings**. All listed C behavior can be written against this Rust declaration. Parallel fill agents can safely implement against it.
+[2026-12-24T13:42:20Z +5.8m] adopted existing interface: 48 project files and 194 artifact files authenticated
+[2026-12-24T13:42:20Z +5.8m] module plan: source=function_no_owned_scaffold | granularity=hybrid | target_modules=auto | min_module_nodes=1 | realised_core_modules=0 | driver_nodes=1 | shared_nodes=0 | capi_nodes=0 | realised_nodes=1
+  driver__driver: kind=driver | c_target=driver | c_sources=1 | source_members=0 [-] | symbols=0 | rust_files=1 | depends_on=0
+
+[agent:fill-module-driver__driver message]
+I'll help you translate the C executable `driver` to Rust. Let me start by reading the C source code and the current Rust skeleton.
+
+[agent:fill-module-driver__driver activity]
+1 tool action so far
+
+[agent:fill-module-driver__driver message]
+Let me check if there's any context about what should be in driver_core or if I need to implement everything in the executable:
+
+[agent:fill-module-driver__driver activity]
+10 tool actions so far
+
+[agent:fill-module-driver__driver activity]
+20 tool actions so far
+
+[agent:fill-module-driver__driver message]
+Based on my analysis, I need to implement the entire maze generator in `main.rs` since `driver_core` is currently just a skeleton and I can only edit the executable's `main.rs`. Let me translate the C obfuscated code to idiomatic Rust:
+
+[agent:fill-module-driver__driver message]
+Let me verify my implementation with the task check command:
+
+[agent:fill-module-driver__driver message]
+Good! The task passes, but I have an index-out-of-bounds error. I need to implement the maze generation logic more carefully by translating the C code more faithfully. Let me study the C code more carefully and reimplement it:
+
+[agent:fill-module-driver__driver message]
+Let me check what the current error is:
+
+[agent:fill-module-driver__driver message]
+I see the issue - I'm outputting a newline first, and the attributes are wrong. This is because I haven't properly implemented the maze generation algorithm. Let me study the C code more carefully and implement it correctly:
+
+[agent:fill-module-driver__driver activity]
+30 tool actions so far
+
+[agent:fill-module-driver__driver message]
+Let me take a step back and implement the maze generation more carefully by closely studying the C code structure. The issue is the complex pointer arithmetic in the C code. Let me rewrite with a faithful translation:
+
+[agent:fill-module-driver__driver activity]
+40 tool actions so far
+
+[agent:fill-module-driver__driver message]
+Good! The task passes. Now let me compare the output more carefully and fix the issues. The main problems I see are:
+
+1. Extra newline at the start
+2. Attribute 0 instead of 1-2
+3. Need to implement the actual maze generation algorithm
+
+Let me extract and examine the actual test case output to understand the algorithm better:
+Allocation fidelity (unattributed process CPU conservatively unadmitted)
+kind / check / label: granted core-s | child CPU-s | own CPU-s | unadmitted CPU-s | CPU/grant | RSS KiB
+orchestrator / _outside_checks / _unattributed_threads: 0.00 | 0.00 | 44.61 | 44.61 | n/a | 0
+agent / _outside_checks / claude: 0.00 | 39.25 | 0.00 | 39.25 | n/a | 457600
+spawn:gcc / _outside_checks / gcc: 0.72 | 1.48 | 0.00 | 0.76 | 2.06 | 457600
+spawn:cc / _outside_checks / cc: 0.00 | 0.46 | 0.00 | 0.46 | n/a | 283096
+spawn:clang / _outside_checks / clang: 0.00 | 0.33 | 0.00 | 0.33 | 107.16 | 416632
+agent_work_guard / _outside_checks / python3.15t: 0.00 | 0.23 | 0.00 | 0.23 | n/a | 457600
+worker_handback / _outside_checks / rusage-launcher: 0.12 | 0.27 | 0.00 | 0.16 | 2.36 | 457600
+check / interface_shape / interface_shape: 0.31 | 0.00 | 0.32 | 0.15 | 1.01 | 0
+check / context_parameters / context_parameters: 0.00 | 0.00 | 0.11 | 0.11 | 94.35 | 0
+spawn:cargo / crate_compiles / cargo: 0.08 | 0.17 | 0.00 | 0.09 | 2.16 | 457600
+spawn:python3.15t / _outside_checks / python3.15t: 0.13 | 0.22 | 0.00 | 0.09 | 1.67 | 457600
+check / type_coverage / type_coverage: 0.02 | 0.00 | 0.09 | 0.08 | 6.16 | 0
+deadline=0; unattributed=4; unknown child CPU=428; accounting errors=0; live launches=1; live grants=0

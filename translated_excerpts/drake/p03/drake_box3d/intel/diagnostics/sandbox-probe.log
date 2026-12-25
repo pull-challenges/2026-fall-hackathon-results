@@ -1,0 +1,97 @@
+2026-12-24 10:36:57,765 [89] step: sh -c '
+    f=0
+    check() { [ "$1" -eq 0 ] && got=allowed || got=denied; [ $got = "$2" ] && echo "PASS $3 $2" || { echo "FAIL $3 $got"; f=1; }; }
+    echo ok 2>/dev/null > w/new; check $? allowed "write w/new"
+    echo x 2>/dev/null > new; check $? denied "write ./new"
+    cat h/s >/dev/null 2>&1; check $? denied "read hidden h/s"
+    cat r/f >/dev/null 2>&1; check $? allowed "read r/f"
+    truncate -s 0 r/f 2>/dev/null; check $? denied "truncate r/f"
+    exit $f'
+2026-12-24 10:36:57,765 [89] landlock: root /tmp/ideas-sandbox-probe.ySwjtr, workdir /tmp/ideas-sandbox-probe.ySwjtr
+2026-12-24 10:36:57,765 [89] landlock: ABI 7, handled access 0xffff
+2026-12-24 10:36:57,770 [89] landlock: hidden     /home/user
+2026-12-24 10:36:57,770 [89] landlock: hidden     /tmp/ideas-sandbox-probe.ySwjtr/h
+2026-12-24 10:36:57,770 [89] landlock: read-only  /usr (access 0xd)
+2026-12-24 10:36:57,770 [89] landlock: read-only  /usr/bin (access 0xd)
+2026-12-24 10:36:57,770 [89] landlock: read-only  /usr/sbin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/lib (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/lib32 (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/lib64 (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /etc (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /opt (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /proc (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /sys (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /tmp/ideas-sandbox-probe.ySwjtr/r (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-write /tmp/ideas-sandbox-probe.ySwjtr/w (access 0xffff)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/local/rustup (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/local/cargo (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/.local/share/uv/python (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /etc/resolv.conf (access 0x5)
+2026-12-24 10:36:57,771 [89] landlock: read-write /dev (access 0xffff)
+2026-12-24 10:36:57,771 [89] landlock: read-write /usr/local/cargo/registry (access 0xffff)
+2026-12-24 10:36:57,771 [89] landlock: read-write /usr/local/cargo/git (access 0xffff)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df/bin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df/lib (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/.local/share/uv/python/cpython-3.13.17-linux-x86_64-gnu/bin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/IDEAS/.venv/bin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /home/user/IDEAS/.venv/lib (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/local/cargo/bin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/local/sbin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-only  /usr/local/bin (access 0xd)
+2026-12-24 10:36:57,771 [89] landlock: read-write /tmp/landlock.jv327yaa (access 0xffff)
+2026-12-24 10:36:58,061 [101] step: sh -c 'uv run --no-sync python -c "import ideas, sys; print(sys.version)" && cargo --version && clang --version && codex --version'
+2026-12-24 10:36:58,061 [101] landlock: root /home/user/IDEAS, workdir /home/user/IDEAS
+2026-12-24 10:36:58,061 [101] landlock: ABI 7, handled access 0xffff
+2026-12-24 10:36:58,064 [101] landlock: hidden     /home/user
+2026-12-24 10:36:58,064 [101] landlock: hidden     /home/user/IDEAS/examples
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/sbin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/lib (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/lib32 (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/lib64 (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /etc (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /opt (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /proc (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /sys (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.gitmodules (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/CONTRIBUTING.md (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/VARIABLES.mk (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/src (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/Makefile (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.pre-commit-config.yaml (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/uv.lock (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.git (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/test (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/IDEAS.mk (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.gitignore (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/SECURITY.md (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/tools (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.dockerignore (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/LICENSE (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/INSTALL.mk (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.github (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/docker (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/scripts (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/pyproject.toml (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/README.md (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/CODE_OF_CONDUCT.md (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.venv (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/local_wrapper.py (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/ideas_commands.sh (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/local/rustup (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/local/cargo (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/.local/share/uv/python (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /etc/resolv.conf (access 0x5)
+2026-12-24 10:36:58,065 [101] landlock: read-write /dev (access 0xffff)
+2026-12-24 10:36:58,065 [101] landlock: read-write /usr/local/cargo/registry (access 0xffff)
+2026-12-24 10:36:58,065 [101] landlock: read-write /usr/local/cargo/git (access 0xffff)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/.cache/uv/environments-v2/sandbox-5a98b2148e6c68df/lib (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/.local/share/uv/python/cpython-3.13.17-linux-x86_64-gnu/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.venv/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /home/user/IDEAS/.venv/lib (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/local/cargo/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/local/sbin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-only  /usr/local/bin (access 0xd)
+2026-12-24 10:36:58,065 [101] landlock: read-write /tmp/landlock.rbk2n_ak (access 0xffff)

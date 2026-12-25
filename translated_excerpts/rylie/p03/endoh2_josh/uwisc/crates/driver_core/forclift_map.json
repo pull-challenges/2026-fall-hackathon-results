@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "src/prog.c::main": "main"
+  }
+}
